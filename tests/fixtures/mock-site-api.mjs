@@ -138,6 +138,32 @@ const platformGuide = {
   updated_at: "2026-08-09T00:00:00Z",
 };
 
+const localizedPlatformGuide = (locale, title, excerpt, text) => ({
+  ...platformGuide,
+  blocks: [{ type: "text", data: { text } }],
+  excerpt,
+  locale_id: `locale-${locale}`,
+  seo: { description: excerpt, title },
+  title,
+  translation_id: `translation-platform-${locale}`,
+});
+
+const platformGuides = {
+  en: platformGuide,
+  th: localizedPlatformGuide(
+    "th",
+    "คู่มือแพลตฟอร์ม",
+    "คู่มือการเผยแพร่เนื้อหาบนแพลตฟอร์ม",
+    "เวิร์กโฟลว์การเผยแพร่ที่ชัดเจนช่วยกำหนดสถานะฉบับร่าง การตรวจทาน การตั้งเวลา การแก้ไข และการเผยแพร่สู่สาธารณะ ตัวอย่างเนื้อหาฉบับยาวนี้ใช้ตรวจสอบว่าข้อความอ่านง่ายและตัดบรรทัดได้บนหน้าจอขนาดเล็ก โดยไม่ทำให้หน้าเว็บล้นในแนวนอน",
+  ),
+  ar: localizedPlatformGuide(
+    "ar",
+    "دليل المنصة",
+    "دليل عملي لسير نشر المحتوى على المنصة.",
+    "يساعد سير النشر الواضح على تحديد حالات المسودة والمراجعة والجدولة والتحرير والإتاحة العامة. يتحقق هذا المثال الطويل من التفاف النص بسهولة على الشاشات الصغيرة دون إنشاء تمرير أفقي.",
+  ),
+};
+
 const server = createServer((request, response) => {
   const url = new URL(request.url ?? "/", "http://127.0.0.1");
   response.setHeader("content-type", "application/json; charset=utf-8");
@@ -164,10 +190,17 @@ const server = createServer((request, response) => {
     );
     return;
   }
-  if (url.pathname === "/api/v1/public/content/en/guides/platform") {
-    response.setHeader("etag", '"content-v2"');
+  const platformGuideMatch = url.pathname.match(
+    /^\/api\/v1\/public\/content\/(en|th|ar)\/guides\/platform$/,
+  );
+  if (platformGuideMatch) {
+    const locale = platformGuideMatch[1];
+    response.setHeader(
+      "etag",
+      locale === "en" ? '"content-v2"' : `"content-v2-${locale}"`,
+    );
     response.setHeader("cache-control", "public, max-age=60, stale-while-revalidate=120");
-    response.end(JSON.stringify(platformGuide));
+    response.end(JSON.stringify(platformGuides[locale]));
     return;
   }
   response.statusCode = 404;

@@ -42,7 +42,7 @@
   --radius-lg: 1.25rem;
   --radius-pill: 999px;
   --shadow-surface: 0 1rem 3rem rgb(24 33 27 / 8%);
-  --focus-ring: 0 0 0 3px color-mix(in srgb, var(--color-focus) 38%, transparent);
+  --focus-ring: 0 0 0 3px var(--color-focus);
   --motion-fast: 150ms;
   --motion-standard: 220ms;
   --content-reading: 48rem;

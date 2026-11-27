@@ -40,6 +40,7 @@
 .desktop-navigation a:hover,
 .mobile-navigation a:hover { background: var(--color-action-soft); }
 .language-switcher { justify-self: end; }
+.language-switcher a { min-width: var(--touch-target); justify-content: center; }
 .language-switcher a[aria-current="page"] {
   color: var(--color-action);
   background: var(--color-action-soft);

@@ -1,7 +1,18 @@
 import { expect, test } from "@playwright/test";
 import { resolve } from "node:path";
 
-import { expectReadableBody, visualDirectory } from "./visual-helpers";
+import {
+  auditVisualPage,
+  visualDirectory,
+  writeSiteAuditResults,
+  type VisualAudit,
+} from "./visual-helpers";
+
+const shellAudits: VisualAudit[] = [];
+
+test.afterAll(async () => {
+  await writeSiteAuditResults("shell", shellAudits);
+});
 
 test("header renders one desktop navigation model", async ({ page }) => {
   await page.setViewportSize({ width: 1024, height: 900 });
@@ -60,35 +71,97 @@ test("landmarks and SEO metadata pass through the shared site layout", async ({ 
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", "index, follow, max-image-preview:large");
 });
 
-test("captures localized home and mobile-menu visual approval matrices", async ({ page }) => {
-  test.setTimeout(180_000);
+test("captures localized home and mobile-menu visual approval matrices", async ({
+  page,
+}) => {
+  test.setTimeout(300_000);
   const output = await visualDirectory("site");
   const locales = [
     { code: "en", direction: "ltr" },
     { code: "th", direction: "ltr" },
     { code: "ar", direction: "rtl" },
-  ];
+  ] as const;
   for (const theme of ["light", "dark"] as const) {
-    await page.emulateMedia({ colorScheme: theme });
+    await page.emulateMedia({ colorScheme: theme, reducedMotion: "reduce" });
     for (const width of [320, 375, 768, 1440]) {
       await page.setViewportSize({ width, height: 900 });
       for (const locale of locales) {
         await page.goto(`/${locale.code}/`, { waitUntil: "networkidle" });
-        await expect(page.locator("html")).toHaveAttribute("dir", locale.direction);
-        await expectReadableBody(page);
+        await page.evaluate(async () => {
+          await document.fonts.ready;
+        });
+        await expect(page.locator("html")).toHaveAttribute(
+          "dir",
+          locale.direction,
+        );
+        const artifactName = `home-${width}-${theme}-${locale.code}-${locale.direction}.png`;
+        const audit = await auditVisualPage(
+          page,
+          {
+            surface: "home",
+            viewport: width,
+            theme,
+            locale: locale.code,
+            direction: locale.direction,
+            artifact: `site/${artifactName}`,
+          },
+          "header nav a, header summary, .home-view .primary-action",
+        );
+        shellAudits.push(audit);
+        await page.evaluate(() =>
+          (document.activeElement as HTMLElement | null)?.blur(),
+        );
         await page.screenshot({
-          path: resolve(output, `home-${locale.code}-${locale.direction}-${width}-${theme}.png`),
+          path: resolve(output, artifactName),
           fullPage: true,
+          animations: "disabled",
+          caret: "hide",
+          scale: "css",
         });
       }
-      if (width < 1024) {
-        await page.goto("/en/", { waitUntil: "networkidle" });
-        await page.locator(".mobile-navigation summary").click();
-        await page.screenshot({
-          path: resolve(output, `mobile-menu-en-${width}-${theme}.png`),
-          fullPage: true,
-        });
+      if (width <= 768) {
+        for (const locale of locales) {
+          await page.goto(`/${locale.code}/`, { waitUntil: "networkidle" });
+          await page.evaluate(async () => {
+            await document.fonts.ready;
+          });
+          await expect(page.locator("html")).toHaveAttribute(
+            "dir",
+            locale.direction,
+          );
+          await page.locator(".mobile-navigation summary").click();
+          await expect(page.locator(".mobile-navigation nav")).toBeVisible();
+          const artifactName = `mobile-menu-${width}-${theme}-${locale.code}-${locale.direction}.png`;
+          const audit = await auditVisualPage(
+            page,
+            {
+              surface: "mobile-menu",
+              viewport: width,
+              theme,
+              locale: locale.code,
+              direction: locale.direction,
+              artifact: `site/${artifactName}`,
+            },
+            "header nav a, header summary",
+          );
+          shellAudits.push(audit);
+          await page.evaluate(() =>
+            (document.activeElement as HTMLElement | null)?.blur(),
+          );
+          await page.screenshot({
+            path: resolve(output, artifactName),
+            fullPage: true,
+            animations: "disabled",
+            caret: "hide",
+            scale: "css",
+          });
+        }
       }
     }
   }
+
+  const failures = shellAudits.flatMap(({ artifact, failures: rowFailures }) =>
+    rowFailures.map((failure) => `${artifact}: ${failure}`),
+  );
+  expect(failures, failures.join("\n")).toEqual([]);
 });
