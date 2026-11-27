@@ -1,0 +1,91 @@
+/* Mosaic — the page as one bento board: cool paper, cobalt action, candy-colored tiles. */
+[data-theme-preset="mosaic"] {
+  color-scheme: light;
+  --color-canvas: #eef1f6;
+  --color-canvas-accent: #e3e8f0;
+  --color-surface: #ffffff;
+  --color-surface-strong: #d9e0ea;
+  --color-text: #12151c;
+  --color-text-muted: #4d5566;
+  --color-text-inverse: #ffffff;
+  --color-border: #d5dbe5;
+  --color-border-strong: #757f92;
+  --color-action: #2448ff;
+  --color-action-hover: #1733d6;
+  --color-action-text: #2140e6;
+  --color-action-soft: #dde4ff;
+  --color-on-action: #ffffff;
+  --color-accent: #b8391a;
+  --color-accent-soft: #ffe0d6;
+  --color-focus: #2448ff;
+  --color-danger: #b3261e;
+  --color-danger-soft: #fde7e6;
+  --color-band: #12151c;
+  --color-on-band: #f4f6fa;
+  --color-on-band-muted: #aab2c2;
+  --color-band-border: #2b3140;
+  --tone-0: #ff7a59;
+  --tone-0-ink: #1a0d08;
+  --tone-1: #ffd25e;
+  --tone-1-ink: #1d1600;
+  --tone-2: #8fe3c2;
+  --tone-2-ink: #04241a;
+  --tone-3: #c9b8ff;
+  --tone-3-ink: #160d33;
+  --font-sans: "Outfit", "Noto Sans Thai", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Outfit", "Noto Sans Thai", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+  --eyebrow-font: "Outfit", "Noto Sans Thai", ui-sans-serif, sans-serif;
+  --display-weight: 700;
+  --display-tracking: -0.04em;
+  --display-transform: none;
+  --display-style: normal;
+  --eyebrow-tracking: 0.06em;
+  --eyebrow-transform: uppercase;
+  --text-hero: clamp(2.6rem, 5.6vw, 4.8rem);
+  --text-xl: clamp(1.7rem, 3vw, 2.4rem);
+  --line-tight: 1.02;
+  --radius-sm: 0.625rem;
+  --radius-md: 1rem;
+  --radius-lg: 1.75rem;
+  --radius-action: 999px;
+  --border-width: 1px;
+  --shadow-surface: none;
+  --shadow-raised: 0 30px 60px -30px rgb(18 21 28 / 35%);
+  --shadow-action: none;
+  --hero-backdrop: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  [data-theme-preset="mosaic"] {
+    color-scheme: dark;
+    --color-canvas: #0e1016;
+    --color-canvas-accent: #151923;
+    --color-surface: #181c26;
+    --color-surface-strong: #232938;
+    --color-text: #eef1f7;
+    --color-text-muted: #a2abbc;
+    --color-text-inverse: #0e1016;
+    --color-border: #262c3a;
+    --color-border-strong: #66718a;
+    --color-action: #7d93ff;
+    --color-action-hover: #a2b2ff;
+    --color-action-text: #93a5ff;
+    --color-action-soft: #1c2550;
+    --color-on-action: #070b24;
+    --color-accent: #ff9b7d;
+    --color-accent-soft: #3a1d14;
+    --color-focus: #a2b2ff;
+    --color-danger: #ff9a92;
+    --color-danger-soft: #45171a;
+    --color-band: #eef1f7;
+    --color-on-band: #0e1016;
+    --color-on-band-muted: #474f60;
+    --color-band-border: #c8cfdc;
+    --tone-0: #f0704f;
+    --tone-1: #f2c548;
+    --tone-2: #6fd3ad;
+    --tone-3: #b4a2f5;
+    --shadow-raised: 0 30px 60px -30px rgb(0 0 0 / 70%);
+  }
+}

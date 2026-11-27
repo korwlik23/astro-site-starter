@@ -6,6 +6,10 @@
 @import "./themes/brutal.css";
 @import "./themes/corporate.css";
 @import "./themes/midnight.css";
+@import "./themes/mosaic.css";
+@import "./themes/duo.css";
+@import "./themes/atlas.css";
+@import "./themes/console.css";
 @import "./base.css";
 @import "./components/actions.css";
 @import "./components/shell.css";
@@ -18,4 +22,8 @@
 @import "./sections/stack.css";
 @import "./sections/stats-principle.css";
 @import "./sections/profiles-faq-cta.css";
+@import "./layouts/rail.css";
+@import "./layouts/split.css";
+@import "./layouts/mosaic.css";
+@import "./layouts/console.css";
 @import "./sections/theme-gallery.css";

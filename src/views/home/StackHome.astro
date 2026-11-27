@@ -1,0 +1,46 @@
+---
+import type { HomeSection, ThemeLayout } from "../../themes/registry";
+import CtaBand from "../../components/sections/CtaBand.astro";
+import FaqSection from "../../components/sections/FaqSection.astro";
+import FeaturesBento from "../../components/sections/FeaturesBento.astro";
+import FeaturesCards from "../../components/sections/FeaturesCards.astro";
+import FeaturesList from "../../components/sections/FeaturesList.astro";
+import HeroCentered from "../../components/sections/HeroCentered.astro";
+import HeroEditorial from "../../components/sections/HeroEditorial.astro";
+import HeroSplit from "../../components/sections/HeroSplit.astro";
+import HeroStats from "../../components/sections/HeroStats.astro";
+import PrincipleQuote from "../../components/sections/PrincipleQuote.astro";
+import ProfilesTiers from "../../components/sections/ProfilesTiers.astro";
+import StackSection from "../../components/sections/StackSection.astro";
+import StatsBand from "../../components/sections/StatsBand.astro";
+import type { HomeContent } from "./home-content";
+
+/** Classic skeleton (stack and rail shells): a hero, then sections top to bottom. */
+interface Props {
+  content: HomeContent;
+  layout: ThemeLayout;
+}
+
+const { content, layout } = Astro.props;
+const sections: readonly HomeSection[] = layout.sections;
+---
+
+<div class="home-view home-view--stack">
+  {layout.hero === "split" ? <HeroSplit hero={content.hero} /> : null}
+  {layout.hero === "centered" ? <HeroCentered hero={content.hero} /> : null}
+  {layout.hero === "editorial" ? <HeroEditorial hero={content.hero} /> : null}
+  {layout.hero === "stats" ? <HeroStats hero={content.hero} stats={content.stats} /> : null}
+  {sections.map((section) => (
+    section === "stack" ? <StackSection stack={content.stack} />
+    : section === "features" ? (
+      layout.features === "bento" ? <FeaturesBento features={content.features} />
+      : layout.features === "list" ? <FeaturesList features={content.features} />
+      : <FeaturesCards features={content.features} />
+    )
+    : section === "stats" ? <StatsBand stats={content.stats} />
+    : section === "principle" ? <PrincipleQuote principle={content.principle} />
+    : section === "profiles" ? <ProfilesTiers profiles={content.profiles} />
+    : section === "faq" ? <FaqSection faq={content.faq} />
+    : <CtaBand cta={content.cta} />
+  ))}
+</div>

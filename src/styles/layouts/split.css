@@ -1,0 +1,63 @@
+/* Split shell (Duo): a pinned introduction beside a scrolling column of sections. */
+.split__intro {
+  color: var(--color-on-band);
+  background: var(--color-band);
+}
+.split__intro-inner {
+  display: grid;
+  align-content: center;
+  gap: var(--space-6);
+  padding-block: clamp(3rem, 8vw, 5rem);
+  padding-inline: max(var(--space-4), 6vw);
+}
+.split__intro .eyebrow { color: var(--color-on-band-muted); }
+.split__title { font-size: var(--text-hero); }
+:lang(th) .split__title { font-size: calc(var(--text-hero) * 0.82); line-height: 1.25; }
+.split__summary { margin: 0; max-width: 34rem; color: var(--color-on-band-muted); font-size: var(--text-lg); }
+.split__facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-4);
+  margin: var(--space-4) 0 0;
+  padding-block-start: var(--space-6);
+  border-block-start: var(--border-width) solid var(--color-band-border);
+}
+.split__facts div { display: flex; flex-direction: column-reverse; gap: var(--space-1); }
+.split__facts dt { color: var(--color-on-band-muted); font-size: var(--text-sm); }
+.split__facts dd {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 3vw, 2.6rem);
+  font-weight: var(--display-weight);
+  line-height: 1;
+}
+.split__flow { min-width: 0; }
+.split__flow .home-section { padding-block: clamp(3rem, 6vw, 5rem); }
+.split__flow .home-section + .home-section { padding-block-start: 0; }
+.split__flow .container { width: 100%; padding-inline: clamp(var(--space-4), 4vw, var(--space-12, 3rem)); }
+
+@media (min-width: 64rem) {
+  .split { display: grid; grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr); align-items: start; }
+  /* The header is sticky above, so the pinned half fills the rest of the screen. */
+  .split__intro {
+    position: sticky;
+    inset-block-start: var(--header-height, 4.5rem);
+    display: grid;
+    min-height: calc(100vh - var(--header-height, 4.5rem));
+  }
+  .split__flow .features-list__layout,
+  .split__flow .faq__layout { grid-template-columns: minmax(0, 1fr); }
+  .split__flow .features-list__layout .section-heading { position: static; }
+  .split__flow .profiles__grid { grid-template-columns: minmax(0, 1fr); }
+  .split__flow .profile-card--featured { transform: none; }
+}
+
+/* Duo detail: wide geometric display type, ochre accents, hairline structure. */
+[data-theme-preset="duo"] .split__title { letter-spacing: var(--display-tracking); }
+[data-theme-preset="duo"] .features-list__number { color: var(--color-accent); font-style: normal; font-family: var(--font-display); }
+[data-theme-preset="duo"] .section-heading .eyebrow { color: var(--color-accent); }
+[data-theme-preset="duo"] .profile-card { box-shadow: none; }
+
+/* The flow column is about half the screen: stack the CTA and keep the three layers on one row. */
+.split__flow .cta-band__panel { grid-template-columns: minmax(0, 1fr); }
+.split__flow .stack-section__layers { grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); }

@@ -42,5 +42,9 @@
   "theme_swiss_summary": "Strict grid, bold sans-serif type, and a single signal color.",
   "theme_brutal_summary": "Thick outlines, hard shadows, and loud color blocks.",
   "theme_corporate_summary": "Trustworthy blue, tidy cards, and clear information density.",
-  "theme_midnight_summary": "Dark by default, neon accents, and developer-tool energy."
+  "theme_midnight_summary": "Dark by default, neon accents, and developer-tool energy.",
+  "theme_mosaic_summary": "The whole page is one bento board of bright tiles, with no stacked sections.",
+  "theme_duo_summary": "Split screen: the story stays pinned on one side while the detail scrolls on the other.",
+  "theme_atlas_summary": "A knowledge-base layout with a fixed side menu and serif headings.",
+  "theme_console_summary": "Every section is a terminal window. Monospace type, amber prompt, phosphor dark mode."
 }

@@ -1,0 +1,57 @@
+---
+import CtaBand from "../../components/sections/CtaBand.astro";
+import FaqSection from "../../components/sections/FaqSection.astro";
+import FeaturesBento from "../../components/sections/FeaturesBento.astro";
+import FeaturesCards from "../../components/sections/FeaturesCards.astro";
+import FeaturesList from "../../components/sections/FeaturesList.astro";
+import HeroActions from "../../components/sections/HeroActions.astro";
+import PrincipleQuote from "../../components/sections/PrincipleQuote.astro";
+import ProfilesTiers from "../../components/sections/ProfilesTiers.astro";
+import StackSection from "../../components/sections/StackSection.astro";
+import StatsBand from "../../components/sections/StatsBand.astro";
+import type { ThemeLayout } from "../../themes/registry";
+import type { HomeContent } from "./home-content";
+
+/**
+ * Split skeleton: on wide screens the introduction stays pinned in a colored half while the
+ * other half scrolls through the sections. Narrow screens stack the two halves.
+ */
+interface Props {
+  content: HomeContent;
+  layout: ThemeLayout;
+}
+
+const { content, layout } = Astro.props;
+const { hero, stats } = content;
+---
+
+<div class="home-view home-view--split split">
+  <section class="split__intro" aria-labelledby="hero-title">
+    <div class="split__intro-inner">
+      <p class="eyebrow">{hero.eyebrow}</p>
+      <h1 id="hero-title" class="display split__title">{hero.headline}</h1>
+      <p class="split__summary">{hero.summary}</p>
+      <HeroActions primary={hero.primaryCta} secondary={hero.secondaryCta} band />
+      <dl class="split__facts">
+        {stats.items.slice(0, 3).map((stat) => (
+          <div><dt>{stat.label}</dt><dd><bdi>{stat.value}</bdi></dd></div>
+        ))}
+      </dl>
+    </div>
+  </section>
+  <div class="split__flow">
+    {layout.sections.map((section) => (
+      section === "stack" ? <StackSection stack={content.stack} />
+      : section === "features" ? (
+        layout.features === "bento" ? <FeaturesBento features={content.features} />
+        : layout.features === "list" ? <FeaturesList features={content.features} />
+        : <FeaturesCards features={content.features} />
+      )
+      : section === "stats" ? <StatsBand stats={content.stats} />
+      : section === "principle" ? <PrincipleQuote principle={content.principle} />
+      : section === "profiles" ? <ProfilesTiers profiles={content.profiles} />
+      : section === "faq" ? <FaqSection faq={content.faq} />
+      : <CtaBand cta={content.cta} />
+    ))}
+  </div>
+</div>

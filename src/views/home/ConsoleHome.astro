@@ -1,0 +1,111 @@
+---
+import ConsoleWindow from "../../components/console/ConsoleWindow.astro";
+import CheckIcon from "../../components/sections/CheckIcon.astro";
+import HeroActions from "../../components/sections/HeroActions.astro";
+import { stackWordmarks, type HomeContent } from "./home-content";
+
+/**
+ * Console skeleton: the home page is a desk of terminal windows. Shell commands are decorative;
+ * every readable sentence still comes from the localized catalog.
+ */
+interface Props { content: HomeContent }
+const { content } = Astro.props;
+const { hero, stats, features, stack, profiles, faq, cta } = content;
+---
+
+<div class="home-view home-view--console">
+  <div class="container console">
+    <ConsoleWindow title="starter — zsh" command="starter --about" labelledby="hero-title">
+      <div class="console__hero">
+        <p class="console__comment">{hero.eyebrow}</p>
+        <h1 id="hero-title" class="display console__title">{hero.headline}<span class="console__cursor" aria-hidden="true"></span></h1>
+        <p class="console__lead">{hero.summary}</p>
+        <HeroActions primary={hero.primaryCta} secondary={hero.secondaryCta} />
+      </div>
+    </ConsoleWindow>
+
+    <div class="console__pair">
+      <ConsoleWindow id="architecture" title="tree" command="tree -L 1 suite/" labelledby="architecture-title">
+        <p class="console__comment">{stack.eyebrow}</p>
+        <h2 id="architecture-title" class="display console__heading">{stack.title}</h2>
+        <ul class="console__tree">
+          {stack.layers.map((layer, index) => (
+            <li>
+              <span class="console__branch" aria-hidden="true" dir="ltr">{index === stack.layers.length - 1 ? "└──" : "├──"}</span>
+              <strong>{layer.title}</strong>
+              <span class="console__muted">{layer.body}</span>
+            </li>
+          ))}
+        </ul>
+        <p class="console__label">{stack.label}</p>
+        <ul class="console__chips" lang="en" dir="ltr">
+          {stackWordmarks.map((name) => <li>{name}</li>)}
+        </ul>
+      </ConsoleWindow>
+
+      <ConsoleWindow title="stats" command="starter stats" labelledby="stats-title">
+        <h2 id="stats-title" class="display console__heading">{stats.title}</h2>
+        <dl class="console__stats">
+          {stats.items.map((stat) => (
+            <div>
+              <dt>{stat.label}</dt>
+              <dd><bdi>{stat.value}</bdi></dd>
+            </div>
+          ))}
+        </dl>
+      </ConsoleWindow>
+    </div>
+
+    <ConsoleWindow id="features" title="features" command="starter features --list" labelledby="features-title">
+      <p class="console__comment">{features.eyebrow}</p>
+      <h2 id="features-title" class="display console__heading">{features.title}</h2>
+      <ul class="console__features">
+        {features.items.map((item) => (
+          <li>
+            <span class="console__ok"><CheckIcon /></span>
+            <div>
+              <h3>{item.title}</h3>
+              <p>{item.body}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </ConsoleWindow>
+
+    <ConsoleWindow id="profiles" title="profiles" command="starter db profiles" labelledby="profiles-title">
+      <p class="console__comment">{profiles.eyebrow}</p>
+      <h2 id="profiles-title" class="display console__heading">{profiles.title}</h2>
+      <ul class="console__profiles">
+        {profiles.items.map((profile) => (
+          <li class:list={{ "is-featured": profile.featured }}>
+            <p class="console__tag">{profile.tag}</p>
+            <h3 lang="en" dir="ltr">{profile.name}</h3>
+            <p class="console__muted">{profile.body}</p>
+          </li>
+        ))}
+      </ul>
+    </ConsoleWindow>
+
+    <ConsoleWindow id="faq" title="faq" command="man starter-faq" labelledby="faq-title">
+      <div class="faq">
+        <h2 id="faq-title" class="display console__heading">{faq.title}</h2>
+        <div class="faq__list">
+          {faq.items.map((item, index) => (
+            <details open={index === 0}>
+              <summary><span>{item.question}</span><span class="faq__toggle" aria-hidden="true"></span></summary>
+              <p>{item.answer}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </ConsoleWindow>
+
+    <ConsoleWindow title="next steps" command="starter init my-product" labelledby="cta-title">
+      <div class="console__cta">
+        <h2 id="cta-title" class="display console__heading">{cta.title}</h2>
+        <p class="console__lead">{cta.body}</p>
+        <HeroActions primary={cta.primary} secondary={cta.secondary} />
+      </div>
+    </ConsoleWindow>
+  </div>
+</div>

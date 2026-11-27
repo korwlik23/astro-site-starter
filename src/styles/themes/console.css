@@ -1,0 +1,79 @@
+/* Console — a desk of terminal windows: monospace everything, amber prompt, phosphor dark mode. */
+[data-theme-preset="console"] {
+  color-scheme: light;
+  --color-canvas: #e9ecef;
+  --color-canvas-accent: #dfe3e7;
+  --color-surface: #f8f9fa;
+  --color-surface-strong: #d3d9df;
+  --color-text: #15191d;
+  --color-text-muted: #4b555f;
+  --color-text-inverse: #ffffff;
+  --color-border: #c9d0d7;
+  --color-border-strong: #6c7884;
+  --color-action: #8a4b00;
+  --color-action-hover: #6e3b00;
+  --color-action-text: #7d4400;
+  --color-action-soft: #f6e3c6;
+  --color-on-action: #ffffff;
+  --color-accent: #186b3a;
+  --color-accent-soft: #d5efdf;
+  --color-focus: #8a4b00;
+  --color-danger: #b3261e;
+  --color-danger-soft: #fde7e6;
+  --color-band: #15191d;
+  --color-on-band: #f1f3f5;
+  --color-on-band-muted: #a8b1bb;
+  --color-band-border: #2c333a;
+  --font-sans: "IBM Plex Mono", "IBM Plex Sans Thai", ui-monospace, Consolas, monospace;
+  --font-display: "IBM Plex Mono", "IBM Plex Sans Thai", ui-monospace, Consolas, monospace;
+  --font-mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+  --eyebrow-font: "IBM Plex Mono", "IBM Plex Sans Thai", ui-monospace, monospace;
+  --display-weight: 600;
+  --display-tracking: -0.03em;
+  --display-transform: none;
+  --display-style: normal;
+  --eyebrow-tracking: 0;
+  --eyebrow-transform: none;
+  --text-hero: clamp(2rem, 4.4vw, 3.5rem);
+  --text-xl: clamp(1.4rem, 2.4vw, 1.9rem);
+  --line-tight: 1.15;
+  --radius-sm: 0.25rem;
+  --radius-md: 0.375rem;
+  --radius-lg: 0.5rem;
+  --radius-action: 0.25rem;
+  --border-width: 1px;
+  --shadow-surface: none;
+  --shadow-raised: 0 18px 40px -20px rgb(21 25 29 / 30%);
+  --shadow-action: none;
+  --hero-backdrop: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  [data-theme-preset="console"] {
+    color-scheme: dark;
+    --color-canvas: #0d0b08;
+    --color-canvas-accent: #14110c;
+    --color-surface: #17140f;
+    --color-surface-strong: #241f17;
+    --color-text: #f3e9d6;
+    --color-text-muted: #b9ab91;
+    --color-text-inverse: #0d0b08;
+    --color-border: #2e281e;
+    --color-border-strong: #7a6c55;
+    --color-action: #ffb000;
+    --color-action-hover: #ffc540;
+    --color-action-text: #ffb84d;
+    --color-action-soft: #3a2a06;
+    --color-on-action: #1a1200;
+    --color-accent: #7ee2a0;
+    --color-accent-soft: #12301e;
+    --color-focus: #ffc540;
+    --color-danger: #ff9a92;
+    --color-danger-soft: #45171a;
+    --color-band: #f3e9d6;
+    --color-on-band: #0d0b08;
+    --color-on-band-muted: #5d523f;
+    --color-band-border: #cdbfa6;
+    --shadow-raised: 0 18px 40px -20px rgb(0 0 0 / 80%);
+  }
+}

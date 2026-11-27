@@ -10,9 +10,18 @@ import {
 } from "../../src/themes/registry";
 
 describe("theme registry", () => {
-  it("lists six distinct presets in a stable order", () => {
+  it("lists ten distinct presets in a stable order", () => {
     expect(listThemePresets().map((preset) => preset.id)).toEqual([...themePresetIds]);
-    expect(new Set(themePresetIds).size).toBe(6);
+    expect(new Set(themePresetIds).size).toBe(10);
+  });
+
+  it("offers structurally different page skeletons, not only recolors", () => {
+    const shells = new Set(listThemePresets().map((preset) => preset.layout.shell));
+    expect(shells).toEqual(new Set(["stack", "rail", "split", "mosaic", "console"]));
+    // The rail shell needs the rail header; no other shell may use it.
+    for (const preset of listThemePresets()) {
+      expect(preset.layout.header === "rail", preset.id).toBe(preset.layout.shell === "rail");
+    }
   });
 
   it("gives every preset a home composition without duplicate sections", () => {

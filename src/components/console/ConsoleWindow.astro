@@ -1,0 +1,25 @@
+---
+/**
+ * A terminal window frame. `command` is decorative shell input (code, not UI copy),
+ * so it is hidden from assistive technology and always rendered left to right.
+ */
+interface Props {
+  title: string;
+  command: string;
+  id?: string;
+  labelledby?: string;
+}
+
+const { title, command, id, labelledby } = Astro.props;
+---
+
+<section class="console-window" id={id} aria-labelledby={labelledby}>
+  <div class="console-window__bar" aria-hidden="true">
+    <span class="console-window__dots"><i></i><i></i><i></i></span>
+    <span class="console-window__title" dir="ltr">{title}</span>
+  </div>
+  <div class="console-window__body">
+    <p class="console-window__prompt" aria-hidden="true" dir="ltr" lang="en"><span>~/starter</span> <b>$</b> {command}</p>
+    <slot />
+  </div>
+</section>

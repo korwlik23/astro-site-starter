@@ -1,0 +1,104 @@
+---
+import CheckIcon from "../../components/sections/CheckIcon.astro";
+import FeatureIcon from "../../components/sections/FeatureIcon.astro";
+import HeroActions from "../../components/sections/HeroActions.astro";
+import ProductMock from "../../components/sections/ProductMock.astro";
+import { stackWordmarks, type HomeContent } from "./home-content";
+
+/** Mosaic skeleton: the whole home page is one bento grid of tiles instead of stacked sections. */
+interface Props { content: HomeContent }
+const { content } = Astro.props;
+const { hero, stats, features, stack, principle, profiles, faq, cta } = content;
+---
+
+<div class="home-view home-view--mosaic">
+  <div class="container mosaic">
+    <section class="tile tile--hero" aria-labelledby="hero-title">
+      <p class="hero__badge"><span aria-hidden="true"></span>{hero.badge}</p>
+      <h1 id="hero-title" class="display tile--hero__title">{hero.headline}</h1>
+      <p class="tile__lead">{hero.summary}</p>
+      <HeroActions primary={hero.primaryCta} secondary={hero.secondaryCta} />
+    </section>
+
+    <div class="tile tile--visual" aria-hidden="true"><ProductMock /></div>
+
+    <section id="features" class="tile tile--heading tile--action" aria-labelledby="features-title">
+      <p class="eyebrow">{features.eyebrow}</p>
+      <h2 id="features-title" class="display tile__title">{features.title}</h2>
+    </section>
+
+    <section class="mosaic__group" aria-labelledby="stats-title">
+      <h2 id="stats-title" class="visually-hidden">{stats.title}</h2>
+      <dl class="mosaic__stats">
+        {stats.items.map((stat, index) => (
+          <div class={`tile tile--stat tile--tone-${index % 4}`}>
+            <dd><bdi>{stat.value}</bdi></dd>
+            <dt>{stat.label}</dt>
+          </div>
+        ))}
+      </dl>
+    </section>
+
+    <ul class="mosaic__features" aria-label={features.title}>
+      {features.items.map((item, index) => (
+        <li class={`tile tile--feature tile--feature-${index + 1}`}>
+          <span class="feature-card__icon"><FeatureIcon name={item.id} /></span>
+          <h3>{item.title}</h3>
+          <p>{item.body}</p>
+        </li>
+      ))}
+    </ul>
+
+    <section id="architecture" class="tile tile--band tile--architecture" aria-labelledby="architecture-title">
+      <p class="eyebrow">{stack.eyebrow}</p>
+      <h2 id="architecture-title" class="display tile__title">{stack.title}</h2>
+      <ol class="mosaic__layers">
+        {stack.layers.map((layer) => (
+          <li><strong>{layer.title}</strong><span>{layer.body}</span></li>
+        ))}
+      </ol>
+      <ul class="mosaic__wordmarks" aria-label={stack.label} lang="en" dir="ltr">
+        {stackWordmarks.map((name) => <li>{name}</li>)}
+      </ul>
+    </section>
+
+    <figure class="tile tile--quote">
+      <blockquote><p>{principle.quote}</p></blockquote>
+      <figcaption>{principle.source}</figcaption>
+    </figure>
+
+    <section class="mosaic__group" aria-labelledby="profiles-title">
+      <h2 id="profiles-title" class="visually-hidden">{profiles.title}</h2>
+      <ul class="mosaic__profiles">
+        {profiles.items.map((profile) => (
+          <li class:list={["tile", "tile--profile", { "tile--action": profile.featured }]}>
+            <p class="tile__tag">{profile.tag}</p>
+            <h3 lang="en" dir="ltr">{profile.name}</h3>
+            <ul>
+              {profile.points.map((point) => <li><CheckIcon /><span>{point}</span></li>)}
+            </ul>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section id="faq" class="tile tile--faq faq" aria-labelledby="faq-title">
+      <p class="eyebrow">{faq.eyebrow}</p>
+      <h2 id="faq-title" class="display tile__title">{faq.title}</h2>
+      <div class="faq__list">
+        {faq.items.map((item, index) => (
+          <details open={index === 0}>
+            <summary><span>{item.question}</span><span class="faq__toggle" aria-hidden="true"></span></summary>
+            <p>{item.answer}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+
+    <section class="tile tile--cta tile--band" aria-labelledby="cta-title">
+      <h2 id="cta-title" class="display tile__title">{cta.title}</h2>
+      <p>{cta.body}</p>
+      <HeroActions primary={cta.primary} secondary={cta.secondary} band />
+    </section>
+  </div>
+</div>

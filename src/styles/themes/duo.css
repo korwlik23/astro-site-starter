@@ -1,0 +1,79 @@
+/* Duo — split screen: a pinned indigo half for the story, a quiet paper half for the detail. */
+[data-theme-preset="duo"] {
+  color-scheme: light;
+  --color-canvas: #f7f7f4;
+  --color-canvas-accent: #eeeee9;
+  --color-surface: #ffffff;
+  --color-surface-strong: #e2e2dc;
+  --color-text: #191c1a;
+  --color-text-muted: #565b57;
+  --color-text-inverse: #ffffff;
+  --color-border: #dededa;
+  --color-border-strong: #7b807a;
+  --color-action: #1b2a5e;
+  --color-action-hover: #121d45;
+  --color-action-text: #24398a;
+  --color-action-soft: #e3e7f5;
+  --color-on-action: #ffffff;
+  --color-accent: #8a5600;
+  --color-accent-soft: #f6e7c8;
+  --color-focus: #24398a;
+  --color-danger: #b3261e;
+  --color-danger-soft: #fde7e6;
+  --color-band: #1b2a5e;
+  --color-on-band: #f6f4ee;
+  --color-on-band-muted: #b5bdd6;
+  --color-band-border: #34457e;
+  --font-sans: "Manrope", "IBM Plex Sans Thai", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Syne", "IBM Plex Sans Thai", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+  --eyebrow-font: "Manrope", "IBM Plex Sans Thai", ui-sans-serif, sans-serif;
+  --display-weight: 700;
+  --display-tracking: -0.025em;
+  --display-transform: none;
+  --display-style: normal;
+  --eyebrow-tracking: 0.14em;
+  --eyebrow-transform: uppercase;
+  --text-hero: clamp(2.4rem, 4.6vw, 4.2rem);
+  --text-xl: clamp(1.7rem, 2.8vw, 2.4rem);
+  --line-tight: 1.05;
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-action: 0.25rem;
+  --border-width: 1px;
+  --shadow-surface: none;
+  --shadow-raised: 0 24px 48px -24px rgb(25 28 26 / 25%);
+  --shadow-action: none;
+  --hero-backdrop: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  [data-theme-preset="duo"] {
+    color-scheme: dark;
+    --color-canvas: #111312;
+    --color-canvas-accent: #171a19;
+    --color-surface: #1b1e1d;
+    --color-surface-strong: #262a28;
+    --color-text: #ecebe6;
+    --color-text-muted: #a7aba6;
+    --color-text-inverse: #111312;
+    --color-border: #2a2e2c;
+    --color-border-strong: #6c716d;
+    --color-action: #a9b8ff;
+    --color-action-hover: #c6d0ff;
+    --color-action-text: #a9b8ff;
+    --color-action-soft: #1e2650;
+    --color-on-action: #0b1233;
+    --color-accent: #f0b656;
+    --color-accent-soft: #3a2a0c;
+    --color-focus: #c6d0ff;
+    --color-danger: #ff9a92;
+    --color-danger-soft: #45171a;
+    --color-band: #18214a;
+    --color-on-band: #f1efe9;
+    --color-on-band-muted: #a9b2d4;
+    --color-band-border: #2d3a72;
+    --shadow-raised: 0 24px 48px -24px rgb(0 0 0 / 70%);
+  }
+}

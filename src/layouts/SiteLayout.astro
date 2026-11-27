@@ -51,23 +51,25 @@ const { layout } = getThemePreset(presetId);
   themePreset={presetId}
   {...(metadata === undefined ? {} : { metadata })}
 >
-  <SiteHeader
-    locale={locale}
-    registry={registry}
-    common={common}
-    navigation={navigation}
-    currentPath={currentPath}
-    variant={layout.header}
-  />
-  <main id="main">
-    <slot />
-  </main>
-  <SiteFooter
-    common={common}
-    navigation={navigation}
-    locale={locale}
-    registry={registry}
-    currentPath={currentPath}
-    variant={layout.footer}
-  />
+  <div class={`site-shell site-shell--${layout.shell}`}>
+    <SiteHeader
+      locale={locale}
+      registry={registry}
+      common={common}
+      navigation={navigation}
+      currentPath={currentPath}
+      variant={layout.header}
+    />
+    <main id="main">
+      <slot />
+    </main>
+    <SiteFooter
+      common={common}
+      navigation={navigation}
+      locale={locale}
+      registry={registry}
+      currentPath={currentPath}
+      variant={layout.footer}
+    />
+  </div>
 </BaseLayout>

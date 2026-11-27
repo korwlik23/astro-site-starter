@@ -1,6 +1,17 @@
 import { expect, test } from "@playwright/test";
 
-const presets = ["aurora", "editorial", "swiss", "brutal", "corporate", "midnight"] as const;
+const presets = [
+  "aurora",
+  "editorial",
+  "swiss",
+  "brutal",
+  "corporate",
+  "midnight",
+  "mosaic",
+  "duo",
+  "atlas",
+  "console",
+] as const;
 
 test("theme gallery lists every preset and stays out of search indexes", async ({ page }) => {
   const response = await page.goto("/en/themes/", { waitUntil: "networkidle" });
@@ -21,8 +32,12 @@ for (const preset of presets) {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto(`/en/themes/${preset}/`, { waitUntil: "networkidle" });
     await expect(page.locator("html")).toHaveAttribute("data-theme-preset", preset);
-    await expect(page.locator("#architecture")).toHaveCount(1);
-    await expect(page.locator("#faq")).toHaveCount(1);
+    // Navigation and calls to action link to these anchors, whatever the skeleton.
+    for (const anchor of ["#features", "#architecture", "#faq"]) {
+      await expect(page.locator(anchor), `${preset} ${anchor}`).toHaveCount(1);
+    }
+    await expect(page.locator("h1"), `${preset} has one h1`).toHaveCount(1);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth), `${preset} overflow`).toBeLessThanOrEqual(1440);
 
     const actions = page.locator("main .action");
     const count = await actions.count();

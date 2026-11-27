@@ -1,0 +1,80 @@
+/* Atlas — a knowledge-base shell: fixed side rail, serif headings, teal wayfinding. */
+[data-theme-preset="atlas"] {
+  color-scheme: light;
+  --color-canvas: #fbfbf9;
+  --color-canvas-accent: #f1f3ef;
+  --color-surface: #ffffff;
+  --color-surface-strong: #e4e8e2;
+  --color-text: #1a1f1c;
+  --color-text-muted: #535c56;
+  --color-text-inverse: #ffffff;
+  --color-border: #e1e5df;
+  --color-border-strong: #7a847c;
+  --color-action: #0f6a73;
+  --color-action-hover: #0b545b;
+  --color-action-text: #0d636b;
+  --color-action-soft: #dcefee;
+  --color-on-action: #ffffff;
+  --color-accent: #9a4d00;
+  --color-accent-soft: #fbe8d3;
+  --color-focus: #0f6a73;
+  --color-danger: #b3261e;
+  --color-danger-soft: #fde7e6;
+  --color-band: #16302f;
+  --color-on-band: #f0f5f3;
+  --color-on-band-muted: #a7c0bc;
+  --color-band-border: #2b4a48;
+  --font-sans: "Instrument Sans", "Noto Sans Thai", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Instrument Serif", "Noto Serif Thai", Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+  --eyebrow-font: "Instrument Sans", "Noto Sans Thai", ui-sans-serif, sans-serif;
+  --display-weight: 400;
+  --display-tracking: -0.01em;
+  --display-transform: none;
+  --display-style: normal;
+  --eyebrow-tracking: 0.1em;
+  --eyebrow-transform: uppercase;
+  --text-hero: clamp(2.8rem, 6vw, 5.2rem);
+  --text-xl: clamp(2rem, 3.6vw, 3rem);
+  --line-tight: 1.04;
+  --radius-sm: 0.375rem;
+  --radius-md: 0.625rem;
+  --radius-lg: 1rem;
+  --radius-action: 0.5rem;
+  --border-width: 1px;
+  --shadow-surface: 0 1px 2px rgb(26 31 28 / 5%);
+  --shadow-raised: 0 20px 44px -24px rgb(26 31 28 / 28%);
+  --shadow-action: none;
+  --hero-backdrop: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  [data-theme-preset="atlas"] {
+    color-scheme: dark;
+    --color-canvas: #101413;
+    --color-canvas-accent: #151a19;
+    --color-surface: #181e1c;
+    --color-surface-strong: #222a28;
+    --color-text: #e9eeec;
+    --color-text-muted: #a3aeaa;
+    --color-text-inverse: #101413;
+    --color-border: #26302d;
+    --color-border-strong: #66736f;
+    --color-action: #5cc6cf;
+    --color-action-hover: #85d8de;
+    --color-action-text: #6fd0d8;
+    --color-action-soft: #12393c;
+    --color-on-action: #052326;
+    --color-accent: #f3a659;
+    --color-accent-soft: #3b2610;
+    --color-focus: #85d8de;
+    --color-danger: #ff9a92;
+    --color-danger-soft: #45171a;
+    --color-band: #e9eeec;
+    --color-on-band: #101413;
+    --color-on-band-muted: #4a5552;
+    --color-band-border: #c3ccc9;
+    --shadow-surface: 0 1px 2px rgb(0 0 0 / 40%);
+    --shadow-raised: 0 20px 44px -24px rgb(0 0 0 / 70%);
+  }
+}

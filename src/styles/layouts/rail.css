@@ -1,0 +1,48 @@
+/* Rail shell (Atlas): on wide screens the header becomes a fixed side rail beside the page. */
+@media (min-width: 64rem) {
+  .site-shell--rail {
+    display: grid;
+    grid-template-columns: 17rem minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) auto;
+    min-height: 100vh;
+    /* Paints the rail column full height; the sticky header inside it is one screen tall. */
+    background: linear-gradient(to right, var(--color-canvas-accent) 17rem, transparent 17rem);
+  }
+  [dir="rtl"] .site-shell--rail { background: linear-gradient(to left, var(--color-canvas-accent) 17rem, transparent 17rem); }
+  .site-shell--rail > .site-header {
+    grid-row: 1 / span 2;
+    height: 100vh;
+    overflow-y: auto;
+    background: var(--color-canvas-accent);
+    border-block-end: 0;
+    border-inline-end: var(--border-width) solid var(--color-border);
+    backdrop-filter: none;
+  }
+  .site-shell--rail > main,
+  .site-shell--rail > .site-footer { grid-column: 2; min-width: 0; }
+  .site-header--rail .site-header__inner {
+    display: flex;
+    width: auto;
+    height: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-8);
+    margin: 0;
+    padding: var(--space-8) var(--space-5);
+  }
+  .site-header--rail .desktop-navigation ul { flex-direction: column; align-items: stretch; gap: var(--space-1); }
+  .site-header--rail .desktop-navigation a {
+    width: 100%;
+    justify-content: flex-start;
+    border-inline-start: 2px solid transparent;
+    border-radius: var(--radius-sm);
+  }
+  .site-header--rail .desktop-navigation a:hover { border-inline-start-color: var(--color-action); }
+  .site-header--rail .language-switcher--header { margin-block-start: auto; justify-self: auto; }
+}
+
+/* Atlas reading rhythm: serif display headings over a quiet grid of cards. */
+[data-theme-preset="atlas"] .site-header--rail .brand__name { font-family: var(--font-display); font-size: 1.4rem; font-weight: 400; }
+[data-theme-preset="atlas"] .hero--stats .hero__stats div { background: var(--color-surface); }
+[data-theme-preset="atlas"] .section-heading { padding-block-start: var(--space-4); border-block-start: var(--border-width) solid var(--color-border); max-width: none; }
+[data-theme-preset="atlas"] .feature-card { border-radius: var(--radius-md); }

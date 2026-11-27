@@ -2,12 +2,28 @@
  * Site theme presets. Each preset is a complete visual identity: its tokens live in
  * `src/styles/themes/<id>.css` and its home-page composition is described here.
  */
-export const themePresetIds = ["aurora", "editorial", "swiss", "brutal", "corporate", "midnight"] as const;
+export const themePresetIds = [
+  "aurora",
+  "editorial",
+  "swiss",
+  "brutal",
+  "corporate",
+  "midnight",
+  "mosaic",
+  "duo",
+  "atlas",
+  "console",
+] as const;
 export type ThemePresetId = (typeof themePresetIds)[number];
 
 export const defaultThemePreset: ThemePresetId = "aurora";
 
-export type HeaderVariant = "bar" | "centered" | "minimal";
+/**
+ * Page skeleton. "stack" renders sections top to bottom; the others change the structure
+ * itself: a fixed side rail, a sticky split screen, one bento grid, or terminal windows.
+ */
+export type ShellVariant = "stack" | "rail" | "split" | "mosaic" | "console";
+export type HeaderVariant = "bar" | "centered" | "minimal" | "rail";
 export type FooterVariant = "simple" | "columns";
 export type HeroVariant = "split" | "centered" | "editorial" | "stats";
 export type FeaturesVariant = "cards" | "bento" | "list";
@@ -21,11 +37,12 @@ export type HomeSection =
   | "cta";
 
 export interface ThemeLayout {
+  shell: ShellVariant;
   header: HeaderVariant;
   footer: FooterVariant;
   hero: HeroVariant;
   features: FeaturesVariant;
-  /** Order of the sections rendered after the hero. */
+  /** Order of the sections rendered after the hero (stack and rail shells). */
   sections: readonly HomeSection[];
 }
 
@@ -41,6 +58,7 @@ const presets: Record<ThemePresetId, ThemePreset> = {
     id: "aurora",
     name: "Aurora",
     layout: {
+      shell: "stack",
       header: "bar",
       footer: "columns",
       hero: "split",
@@ -52,6 +70,7 @@ const presets: Record<ThemePresetId, ThemePreset> = {
     id: "editorial",
     name: "Editorial",
     layout: {
+      shell: "stack",
       header: "centered",
       footer: "simple",
       hero: "editorial",
@@ -63,6 +82,7 @@ const presets: Record<ThemePresetId, ThemePreset> = {
     id: "swiss",
     name: "Swiss",
     layout: {
+      shell: "stack",
       header: "minimal",
       footer: "columns",
       hero: "stats",
@@ -74,6 +94,7 @@ const presets: Record<ThemePresetId, ThemePreset> = {
     id: "brutal",
     name: "Brutal",
     layout: {
+      shell: "stack",
       header: "bar",
       footer: "simple",
       hero: "centered",
@@ -85,6 +106,7 @@ const presets: Record<ThemePresetId, ThemePreset> = {
     id: "corporate",
     name: "Corporate",
     layout: {
+      shell: "stack",
       header: "bar",
       footer: "columns",
       hero: "split",
@@ -96,11 +118,60 @@ const presets: Record<ThemePresetId, ThemePreset> = {
     id: "midnight",
     name: "Midnight",
     layout: {
+      shell: "stack",
       header: "minimal",
       footer: "columns",
       hero: "centered",
       features: "bento",
       sections: ["features", "stats", "stack", "principle", "faq", "cta"],
+    },
+  },
+  mosaic: {
+    id: "mosaic",
+    name: "Mosaic",
+    layout: {
+      shell: "mosaic",
+      header: "bar",
+      footer: "simple",
+      hero: "centered",
+      features: "bento",
+      sections: ["stats", "features", "stack", "profiles", "faq", "cta"],
+    },
+  },
+  duo: {
+    id: "duo",
+    name: "Duo",
+    layout: {
+      shell: "split",
+      header: "minimal",
+      footer: "simple",
+      hero: "editorial",
+      features: "list",
+      sections: ["stack", "features", "stats", "principle", "profiles", "faq", "cta"],
+    },
+  },
+  atlas: {
+    id: "atlas",
+    name: "Atlas",
+    layout: {
+      shell: "rail",
+      header: "rail",
+      footer: "simple",
+      hero: "stats",
+      features: "cards",
+      sections: ["stack", "features", "profiles", "principle", "faq", "cta"],
+    },
+  },
+  console: {
+    id: "console",
+    name: "Console",
+    layout: {
+      shell: "console",
+      header: "minimal",
+      footer: "simple",
+      hero: "centered",
+      features: "list",
+      sections: ["stack", "features", "stats", "profiles", "faq", "cta"],
     },
   },
 };

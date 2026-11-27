@@ -79,3 +79,6 @@
 }
 [data-theme-preset="midnight"] .wordmarks li { font-family: var(--font-mono); font-size: var(--text-md); font-weight: 400; }
 [data-theme-preset="midnight"] .stack-section__layers li { background: var(--color-canvas-accent); }
+
+/* Tracking is for Latin capitals; it breaks up Thai syllables. */
+:lang(th) .wordmarks__label { letter-spacing: 0; }
