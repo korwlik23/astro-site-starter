@@ -2,6 +2,8 @@
 import { requireCatalogEntry, type CatalogEntries } from "../../i18n/catalog-schema";
 import type { LocaleDefinition, LocaleRegistry } from "../../i18n/locale-registry";
 import { localePath } from "../../i18n/locale-url";
+import type { HeaderVariant } from "../../themes/registry";
+import BrandMark from "./BrandMark.astro";
 import LanguageSwitcher from "./LanguageSwitcher.astro";
 import PrimaryNavigation from "./PrimaryNavigation.astro";
 import {
@@ -15,9 +17,10 @@ interface Props {
   common: CatalogEntries;
   navigation: CatalogEntries;
   currentPath: string;
+  variant?: HeaderVariant;
 }
 
-const { locale, registry, common, navigation, currentPath } = Astro.props;
+const { locale, registry, common, navigation, currentPath, variant = "bar" } = Astro.props;
 const navigationCatalog = navigation as unknown as NavigationCatalog;
 const items = buildPrimaryNavigation(locale.code, navigationCatalog);
 const brand = requireCatalogEntry(common, "brand");
@@ -25,25 +28,44 @@ const languageLabel = requireCatalogEntry(common, "language");
 const menuLabel = requireCatalogEntry(common, "menu");
 ---
 
-<header class="site-header">
-  <a class="brand" href={localePath(locale.code)} aria-label={brand}>
-    {brand}
-  </a>
-  <PrimaryNavigation
-    class="desktop-navigation"
-    label={navigationCatalog.primary_label}
-    items={items}
-  />
-  <LanguageSwitcher
-    locale={locale}
-    registry={registry}
-    label={languageLabel}
-    currentPath={currentPath}
-  />
-  <details class="mobile-navigation" data-mobile-navigation>
-    <summary>{menuLabel}</summary>
-    <PrimaryNavigation label={navigationCatalog.primary_label} items={items} />
-  </details>
+<header class={`site-header site-header--${variant}`}>
+  <div class="site-header__inner container">
+    <a class="brand" href={localePath(locale.code)}>
+      <BrandMark />
+      <span class="brand__name">{brand}</span>
+    </a>
+    <PrimaryNavigation
+      class="desktop-navigation"
+      label={navigationCatalog.primary_label}
+      items={items}
+    />
+    <LanguageSwitcher
+      locale={locale}
+      registry={registry}
+      label={languageLabel}
+      currentPath={currentPath}
+    />
+    <details class="mobile-navigation" data-mobile-navigation>
+      <summary>
+        <span class="mobile-navigation__icon" aria-hidden="true"></span>
+        {menuLabel}
+      </summary>
+      <div class="mobile-navigation__panel">
+        <PrimaryNavigation
+          class="mobile-navigation__primary"
+          label={navigationCatalog.primary_label}
+          items={items}
+        />
+        <LanguageSwitcher
+          locale={locale}
+          registry={registry}
+          label={languageLabel}
+          currentPath={currentPath}
+          placement="panel"
+        />
+      </div>
+    </details>
+  </div>
 </header>
 
 <script>

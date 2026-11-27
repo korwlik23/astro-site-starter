@@ -11,14 +11,16 @@ const navigation = {
   features: "Features",
   architecture: "Architecture",
   faq: "FAQ",
+  blog: "Blog",
 };
 
 describe("localized navigation model", () => {
-  it("contains only the approved home-section information architecture", () => {
+  it("links the home sections and the blog index", () => {
     expect(buildPrimaryNavigation("en", navigation)).toEqual([
       { id: "features", label: "Features", href: "/en/#features" },
       { id: "architecture", label: "Architecture", href: "/en/#architecture" },
       { id: "faq", label: "FAQ", href: "/en/#faq" },
+      { id: "blog", label: "Blog", href: "/en/blog/" },
     ]);
   });
 

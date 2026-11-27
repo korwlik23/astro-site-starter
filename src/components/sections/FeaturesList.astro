@@ -1,0 +1,24 @@
+---
+import type { HomeContent } from "../../views/home/home-content";
+import SectionHeading from "./SectionHeading.astro";
+
+interface Props { features: HomeContent["features"] }
+const { features } = Astro.props;
+---
+
+<section id="features" class="home-section features features--list" aria-labelledby="features-title">
+  <div class="container features-list__layout">
+    <SectionHeading id="features-title" eyebrow={features.eyebrow} title={features.title} summary={features.summary} />
+    <ol class="features-list">
+      {features.items.map((item, index) => (
+        <li>
+          <span class="features-list__number" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+          <div>
+            <h3>{item.title}</h3>
+            <p>{item.body}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>

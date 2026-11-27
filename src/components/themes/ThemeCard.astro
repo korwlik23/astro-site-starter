@@ -1,0 +1,48 @@
+---
+import BrandMark from "../site/BrandMark.astro";
+import type { ThemePreset } from "../../themes/registry";
+
+interface Props {
+  preset: ThemePreset;
+  summary: string;
+  headline: string;
+  eyebrow: string;
+  previewLabel: string;
+  previewHref: string;
+  activeLabel: string;
+  active: boolean;
+}
+
+const { preset, summary, headline, eyebrow, previewLabel, previewHref, activeLabel, active } = Astro.props;
+const swatches = ["canvas", "surface", "text", "action", "accent", "band"] as const;
+---
+
+<article class="theme-card" aria-labelledby={`theme-${preset.id}`}>
+  {/* The sample is scoped to the preset, so it renders with that theme's real tokens. */}
+  <div class="theme-card__sample" data-theme-preset={preset.id} aria-hidden="true">
+    <div class="theme-card__bar">
+      <BrandMark />
+      <span class="theme-card__lines"><i></i><i></i><i></i></span>
+    </div>
+    <p class="eyebrow">{eyebrow}</p>
+    <p class="display theme-card__headline">{headline}</p>
+    <div class="theme-card__actions">
+      <span class="action action--primary">Aa</span>
+      <span class="action action--secondary">Aa</span>
+    </div>
+    <ul class="theme-card__swatches">
+      {swatches.map((swatch) => <li style={`--swatch: var(--color-${swatch})`}></li>)}
+    </ul>
+  </div>
+  <div class="theme-card__meta">
+    <div class="theme-card__title">
+      <h2 id={`theme-${preset.id}`}>{preset.name}</h2>
+      {active ? <span class="theme-card__active">{activeLabel}</span> : null}
+    </div>
+    <p>{summary}</p>
+    <a class="theme-card__link" href={previewHref}>
+      {previewLabel}<span class="visually-hidden">: {preset.name}</span>
+      <span class="arrow" aria-hidden="true">→</span>
+    </a>
+  </div>
+</article>

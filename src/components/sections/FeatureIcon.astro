@@ -1,0 +1,18 @@
+---
+/* Decorative stroke icons for the six foundation features. */
+interface Props { name: string }
+const { name } = Astro.props;
+const paths: Record<string, string[]> = {
+  api: ["M8 7 3 12l5 5", "m16 7 5 5-5 5", "m13.5 4-3 16"],
+  admin: ["M3 4h18v16H3z", "M9 4v16", "M13 9h4", "M13 13h4"],
+  site: ["M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Z", "M3 12h18", "M12 3c2.5 2.6 3.7 5.6 3.7 9s-1.2 6.4-3.7 9c-2.5-2.6-3.7-5.6-3.7-9S9.5 5.6 12 3Z"],
+  i18n: ["M4 5h8", "M8 3v2", "M5.5 5c.8 3.5 3.3 6 6.5 7.5", "M10.5 5C9.7 8.5 7.2 11 4 12.5", "m13 21 4-9 4 9", "M14.3 18h5.4"],
+  security: ["M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6l-8-3Z", "m9 12 2 2 4-4"],
+  release: ["M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8Z", "M7.5 7.5h.01"],
+};
+const segments = paths[name] ?? paths.api ?? [];
+---
+
+<svg class="feature-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  {segments.map((d) => <path d={d} />)}
+</svg>

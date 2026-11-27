@@ -1,0 +1,24 @@
+---
+import type { HomeContent } from "../../views/home/home-content";
+import SectionHeading from "./SectionHeading.astro";
+
+interface Props { faq: HomeContent["faq"] }
+const { faq } = Astro.props;
+---
+
+<section id="faq" class="home-section faq" aria-labelledby="faq-title">
+  <div class="container faq__layout">
+    <SectionHeading id="faq-title" eyebrow={faq.eyebrow} title={faq.title} />
+    <div class="faq__list">
+      {faq.items.map((item, index) => (
+        <details open={index === 0}>
+          <summary>
+            <span>{item.question}</span>
+            <span class="faq__toggle" aria-hidden="true"></span>
+          </summary>
+          <p>{item.answer}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>

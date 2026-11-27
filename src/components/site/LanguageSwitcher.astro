@@ -7,13 +7,15 @@ interface Props {
   registry: LocaleRegistry;
   label: string;
   currentPath: string;
+  /** "panel" is the copy inside the mobile menu, shown only where the header one is hidden. */
+  placement?: "header" | "panel";
 }
 
-const { locale, registry, label, currentPath } = Astro.props;
+const { locale, registry, label, currentPath, placement = "header" } = Astro.props;
 const languages = enabledLocales(registry).filter((item) => item.selectable);
 ---
 
-<nav class="language-switcher" aria-label={label}>
+<nav class:list={["language-switcher", `language-switcher--${placement}`]} aria-label={label}>
   <ul>
     {languages.map((language) => (
       <li>

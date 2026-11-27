@@ -1,0 +1,21 @@
+---
+import type { HomeContent } from "../../views/home/home-content";
+
+interface Props { cta: HomeContent["cta"] }
+const { cta } = Astro.props;
+---
+
+<section class="home-section cta-band" aria-labelledby="cta-title">
+  <div class="container">
+    <div class="cta-band__panel">
+      <div class="cta-band__copy">
+        <h2 id="cta-title" class="display cta-band__title">{cta.title}</h2>
+        <p>{cta.body}</p>
+      </div>
+      <div class="action-row">
+        <a class="action action--on-band" href="#architecture">{cta.primary}<span class="arrow" aria-hidden="true">→</span></a>
+        <a class="action action--ghost-on-band" href="#faq">{cta.secondary}</a>
+      </div>
+    </div>
+  </div>
+</section>

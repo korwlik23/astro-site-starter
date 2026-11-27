@@ -1,0 +1,16 @@
+---
+import type { HomeContent } from "../../views/home/home-content";
+
+interface Props { principle: HomeContent["principle"] }
+const { principle } = Astro.props;
+---
+
+<section class="home-section principle" aria-label={principle.source}>
+  <div class="container">
+    <figure class="principle__figure">
+      <span class="principle__mark" aria-hidden="true">“</span>
+      <blockquote><p>{principle.quote}</p></blockquote>
+      <figcaption>{principle.source}</figcaption>
+    </figure>
+  </div>
+</section>

@@ -1,0 +1,11 @@
+---
+interface Props { primary: string; secondary: string; band?: boolean }
+const { primary, secondary, band = false } = Astro.props;
+---
+
+<div class="action-row">
+  <a class:list={["action", band ? "action--on-band" : "action--primary"]} href="#architecture">
+    {primary}<span class="arrow" aria-hidden="true">→</span>
+  </a>
+  <a class:list={["action", band ? "action--ghost-on-band" : "action--secondary"]} href="#faq">{secondary}</a>
+</div>

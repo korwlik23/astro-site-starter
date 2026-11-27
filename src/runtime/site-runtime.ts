@@ -3,12 +3,14 @@ import { SiteServerAPIClient } from "../api/server-client";
 import { LocaleRegistryCache } from "../cms/cache/locale-cache";
 import { PublicContentLoader } from "../cms/content-loader";
 import { loadSiteConfig } from "../config/site";
+import { ThemeSource } from "../themes/theme-source";
 
 export interface SiteRuntime {
   api: SiteServerAPIClient;
   publicApi: PublicAPIClient;
   locales: LocaleRegistryCache;
   content: PublicContentLoader;
+  theme: ThemeSource;
 }
 
 let runtime: SiteRuntime | undefined;
@@ -27,6 +29,11 @@ export function getSiteRuntime(): SiteRuntime {
       staleIfErrorMs: 120_000,
       siteKey: config.public.siteUrl,
     }),
+    theme: new ThemeSource(
+      async () => (await api.getSiteSettings()).theme,
+      config.public.theme,
+      { ttlMs: 60_000 },
+    ),
   };
   return runtime;
 }

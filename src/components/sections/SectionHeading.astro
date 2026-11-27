@@ -1,0 +1,10 @@
+---
+interface Props { id: string; eyebrow: string; title: string; summary?: string; align?: "start" | "center" }
+const { id, eyebrow, title, summary, align = "start" } = Astro.props;
+---
+
+<div class={`section-heading section-heading--${align}`}>
+  <p class="eyebrow">{eyebrow}</p>
+  <h2 id={id} class="display section-heading__title">{title}</h2>
+  {summary ? <p class="section-heading__summary">{summary}</p> : null}
+</div>

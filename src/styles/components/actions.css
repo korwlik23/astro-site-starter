@@ -1,0 +1,65 @@
+/* Calls to action shared by hero, CTA band, status and gallery views. */
+.action {
+  display: inline-flex;
+  min-height: var(--touch-target);
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding-inline: var(--space-6);
+  border: var(--border-width) solid transparent;
+  border-radius: var(--radius-action);
+  font-family: var(--font-sans);
+  font-weight: 650;
+  line-height: 1.2;
+  text-decoration: none;
+  transition: transform var(--motion-fast) ease-out, background-color var(--motion-fast) ease-out, box-shadow var(--motion-fast) ease-out;
+}
+.action--primary {
+  color: var(--color-on-action);
+  background: var(--color-action);
+  box-shadow: var(--shadow-action);
+}
+.action--primary:hover { background: var(--color-action-hover); }
+.action--secondary {
+  color: var(--color-text);
+  background: var(--card-backdrop);
+  border-color: var(--color-border-strong);
+}
+.action--secondary:hover { border-color: var(--color-text); }
+.action--on-band {
+  color: var(--color-band);
+  background: var(--color-on-band);
+}
+.action--ghost-on-band {
+  color: var(--color-on-band);
+  border-color: var(--color-band-border);
+}
+.action:active { transform: translateY(1px); }
+.action-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+.action .arrow { display: inline-block; transition: transform var(--motion-fast) ease-out; }
+.action:hover .arrow { transform: translateX(3px); }
+[dir="rtl"] .action .arrow { transform: scaleX(-1); }
+[dir="rtl"] .action:hover .arrow { transform: scaleX(-1) translateX(3px); }
+
+/* Preset-specific action physics. */
+[data-theme-preset="brutal"] .action {
+  border-color: var(--color-border);
+  font-family: var(--font-display);
+  text-transform: uppercase;
+}
+[data-theme-preset="brutal"] .action--secondary,
+[data-theme-preset="brutal"] .action--on-band { box-shadow: var(--shadow-action); }
+[data-theme-preset="brutal"] .action:hover { transform: translate(-2px, -2px); }
+[data-theme-preset="brutal"] .action:active { transform: translate(2px, 2px); box-shadow: none; }
+[data-theme-preset="editorial"] .action,
+[data-theme-preset="swiss"] .action { font-weight: 600; }
+[data-theme-preset="editorial"] .action--secondary {
+  border-color: transparent;
+  background: transparent;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+}

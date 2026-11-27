@@ -24,6 +24,8 @@ test("CMS pilot renders long text inside the shared localized shell", async ({ p
   await expect(page.getByRole("heading", { name: "Platform guide" })).toBeVisible();
   await expect(page.locator(".breadcrumbs")).toContainText("Home");
   await expect(page.locator(".text-block")).toContainText("deterministic publishing workflow");
+  // At 320px the language switcher lives in the menu panel.
+  await page.locator(".mobile-navigation summary").click();
   await expect(page.getByRole("link", { name: "TH", exact: true })).toHaveAttribute(
     "href",
     "/th/guides/platform/",

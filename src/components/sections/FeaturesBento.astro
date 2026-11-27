@@ -1,0 +1,28 @@
+---
+import type { HomeContent } from "../../views/home/home-content";
+import FeatureIcon from "./FeatureIcon.astro";
+import SectionHeading from "./SectionHeading.astro";
+
+interface Props { features: HomeContent["features"] }
+const { features } = Astro.props;
+---
+
+<section id="features" class="home-section features features--bento" aria-labelledby="features-title">
+  <div class="container">
+    <SectionHeading id="features-title" eyebrow={features.eyebrow} title={features.title} summary={features.summary} align="center" />
+    <ul class="bento">
+      {features.items.map((item, index) => (
+        <li class={`feature-card bento__item bento__item--${index + 1}`}>
+          <span class="feature-card__icon"><FeatureIcon name={item.id} /></span>
+          <h3>{item.title}</h3>
+          <p>{item.body}</p>
+          {index === 0 ? (
+            <pre class="bento__code" dir="ltr" lang="en" aria-hidden="true"><code><span class="bento__verb">GET</span> /api/v1/public/pages/en/about
+<span class="bento__ok">200</span> cache-control: public, max-age=60
+<span class="bento__ok">200</span> content-language: en</code></pre>
+          ) : null}
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

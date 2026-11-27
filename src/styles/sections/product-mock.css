@@ -1,0 +1,151 @@
+/* CSS-drawn back-office window. Every color comes from the active theme. */
+.product-mock {
+  direction: ltr;
+  overflow: hidden;
+  background: var(--card-backdrop);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-raised);
+}
+.product-mock__chrome {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.75rem 1rem;
+  border-block-end: var(--border-width) solid var(--color-border);
+}
+.product-mock__chrome > span {
+  width: 0.6rem;
+  height: 0.6rem;
+  background: var(--color-surface-strong);
+  border-radius: var(--radius-pill);
+}
+.product-mock__address {
+  width: 40%;
+  height: 0.75rem;
+  margin-inline-start: auto;
+  margin-inline-end: auto;
+  background: var(--color-canvas-accent);
+  border-radius: var(--radius-pill);
+}
+.product-mock__body {
+  display: grid;
+  grid-template-columns: 22% minmax(0, 1fr);
+  min-height: 17rem;
+}
+.product-mock__sidebar {
+  display: grid;
+  align-content: start;
+  gap: 0.6rem;
+  padding: 1rem 0.75rem;
+  background: var(--color-canvas-accent);
+  border-inline-end: var(--border-width) solid var(--color-border);
+}
+.product-mock__sidebar i {
+  display: block;
+  height: 0.55rem;
+  background: var(--color-surface-strong);
+  border-radius: var(--radius-pill);
+}
+.product-mock__sidebar i:nth-child(2) { width: 80%; }
+.product-mock__sidebar i:nth-child(4) { width: 65%; }
+.product-mock__sidebar i.is-active { background: var(--color-action); }
+.product-mock__main {
+  display: grid;
+  align-content: start;
+  gap: 0.9rem;
+  padding: 1rem;
+}
+.product-mock__kpis {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.6rem;
+}
+.product-mock__kpis div {
+  display: grid;
+  gap: 0.4rem;
+  padding: 0.7rem;
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-sm);
+}
+.product-mock__kpis b {
+  display: block;
+  width: 55%;
+  height: 0.9rem;
+  background: var(--color-text);
+  border-radius: var(--radius-sm);
+  opacity: 0.85;
+}
+.product-mock__kpis em {
+  display: block;
+  width: 80%;
+  height: 0.45rem;
+  background: var(--color-surface-strong);
+  border-radius: var(--radius-pill);
+}
+.product-mock__kpis div:first-child b { background: var(--color-action); opacity: 1; }
+.product-mock__chart {
+  display: flex;
+  height: 6.5rem;
+  align-items: flex-end;
+  gap: 4%;
+  padding: 0.7rem;
+  background:
+    linear-gradient(var(--color-border) 1px, transparent 1px) 0 0 / 100% 25%;
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-sm);
+}
+.product-mock__chart span {
+  flex: 1;
+  height: var(--bar);
+  background: var(--color-action);
+  border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+  opacity: 0.35;
+}
+.product-mock__chart span:nth-last-child(-n + 3) { opacity: 1; }
+.product-mock__rows { display: grid; gap: 0.5rem; }
+.product-mock__rows div {
+  display: grid;
+  grid-template-columns: 1.1rem 1fr 3rem;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.45rem 0.6rem;
+  background: var(--color-canvas-accent);
+  border-radius: var(--radius-sm);
+}
+.product-mock__rows i {
+  height: 1.1rem;
+  background: var(--color-accent-soft);
+  border-radius: var(--radius-pill);
+}
+.product-mock__rows b {
+  height: 0.5rem;
+  background: var(--color-surface-strong);
+  border-radius: var(--radius-pill);
+}
+.product-mock__rows em {
+  height: 0.9rem;
+  background: var(--color-action-soft);
+  border-radius: var(--radius-pill);
+}
+
+[data-theme-preset="aurora"] .product-mock {
+  background: color-mix(in srgb, var(--color-surface) 78%, transparent);
+  backdrop-filter: blur(18px) saturate(1.3);
+  transform: perspective(1600px) rotateY(-6deg) rotateX(2deg);
+}
+[dir="rtl"][data-theme-preset="aurora"] .product-mock { transform: perspective(1600px) rotateY(6deg) rotateX(2deg); }
+[data-theme-preset="brutal"] .product-mock { border-color: var(--color-border); box-shadow: var(--shadow-raised); }
+[data-theme-preset="brutal"] .product-mock__chart span { opacity: 1; border: 2px solid var(--color-border); }
+[data-theme-preset="brutal"] .product-mock__chart span:nth-child(odd) { background: var(--color-accent); }
+[data-theme-preset="midnight"] .product-mock {
+  border-color: var(--color-border-strong);
+  transform: perspective(1800px) rotateX(8deg);
+  transform-origin: 50% 0;
+}
+[data-theme-preset="midnight"] .product-mock__chart span { box-shadow: var(--glow-action); }
+[data-theme-preset="corporate"] .product-mock { border-radius: var(--radius-md); }
+
+@media (prefers-reduced-motion: reduce) {
+  [data-theme-preset] .product-mock { transform: none; }
+}

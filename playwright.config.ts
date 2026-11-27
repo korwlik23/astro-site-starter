@@ -19,6 +19,7 @@ export default defineConfig({
         ASTRO_DEV_BACKGROUND: "1",
         SITE_API_BASE_URL: "http://127.0.0.1:14321/api/v1",
         PUBLIC_SITE_URL: "http://127.0.0.1:14322",
+        SITE_THEME_GALLERY: "true",
       },
     },
   ],

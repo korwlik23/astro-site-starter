@@ -1,0 +1,81 @@
+/* Corporate — calm enterprise trust: navy ink, measured blue, quiet surfaces, dense and orderly. */
+[data-theme-preset="corporate"] {
+  color-scheme: light;
+  --color-canvas: #f5f7fa;
+  --color-canvas-accent: #eaeff6;
+  --color-surface: #ffffff;
+  --color-surface-strong: #dfe6f0;
+  --color-text: #0d1b2e;
+  --color-text-muted: #4a5a70;
+  --color-text-inverse: #ffffff;
+  --color-border: #d7dfea;
+  --color-border-strong: #7f90a8;
+  --color-action: #0b57c9;
+  --color-action-hover: #0845a3;
+  --color-action-text: #0b57c9;
+  --color-action-soft: #e0ebfc;
+  --color-on-action: #ffffff;
+  --color-accent: #0b7a5c;
+  --color-accent-soft: #d8f2e9;
+  --color-focus: #0b57c9;
+  --color-danger: #b3261e;
+  --color-danger-soft: #fde7e6;
+  --color-band: #0d1b2e;
+  --color-on-band: #f2f6fb;
+  --color-on-band-muted: #a9b8cc;
+  --color-band-border: #24395a;
+  --font-sans: "IBM Plex Sans", "IBM Plex Sans Thai", "Noto Sans Arabic", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "IBM Plex Sans", "IBM Plex Sans Thai", "Noto Sans Arabic", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+  --eyebrow-font: "IBM Plex Sans", "IBM Plex Sans Thai", "Noto Sans Arabic", ui-sans-serif, sans-serif;
+  --display-weight: 600;
+  --display-tracking: -0.02em;
+  --display-transform: none;
+  --display-style: normal;
+  --eyebrow-tracking: 0.08em;
+  --eyebrow-transform: uppercase;
+  --text-hero: clamp(2.4rem, 5.4vw, 4.4rem);
+  --text-xl: clamp(1.9rem, 3.8vw, 3rem);
+  --line-tight: 1.12;
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-action: 0.375rem;
+  --border-width: 1px;
+  --shadow-surface: 0 1px 2px rgb(13 27 46 / 6%), 0 4px 12px rgb(13 27 46 / 6%);
+  --shadow-raised: 0 24px 48px -20px rgb(13 27 46 / 25%);
+  --shadow-action: none;
+  --hero-backdrop: linear-gradient(180deg, #e8eff9 0%, transparent 100%);
+}
+
+@media (prefers-color-scheme: dark) {
+  [data-theme-preset="corporate"] {
+    color-scheme: dark;
+    --color-canvas: #0a1321;
+    --color-canvas-accent: #0f1a2c;
+    --color-surface: #111d31;
+    --color-surface-strong: #1a2943;
+    --color-text: #e8eef7;
+    --color-text-muted: #a3b2c7;
+    --color-text-inverse: #0a1321;
+    --color-border: #22324d;
+    --color-border-strong: #5a7298;
+    --color-action: #6aa5ff;
+    --color-action-hover: #93bdff;
+    --color-action-text: #6aa5ff;
+    --color-action-soft: #14294a;
+    --color-on-action: #061630;
+    --color-accent: #4fd1a5;
+    --color-accent-soft: #0f3226;
+    --color-focus: #93bdff;
+    --color-danger: #ff9a92;
+    --color-danger-soft: #45171a;
+    --color-band: #e8eef7;
+    --color-on-band: #0a1321;
+    --color-on-band-muted: #43546e;
+    --color-band-border: #bccadd;
+    --shadow-surface: 0 1px 2px rgb(0 0 0 / 40%), 0 4px 12px rgb(0 0 0 / 30%);
+    --shadow-raised: 0 24px 48px -20px rgb(0 0 0 / 70%);
+    --hero-backdrop: linear-gradient(180deg, #0f1d33 0%, transparent 100%);
+  }
+}

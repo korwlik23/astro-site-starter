@@ -5,10 +5,11 @@ export interface NavigationCatalog {
   features: string;
   architecture: string;
   faq: string;
+  blog: string;
 }
 
 export interface NavigationItem {
-  id: "features" | "architecture" | "faq";
+  id: "features" | "architecture" | "faq" | "blog";
   label: string;
   href: string;
 }
@@ -22,6 +23,7 @@ export function buildPrimaryNavigation(
     { id: "features", label: catalog.features, href: `${home}#features` },
     { id: "architecture", label: catalog.architecture, href: `${home}#architecture` },
     { id: "faq", label: catalog.faq, href: `${home}#faq` },
+    { id: "blog", label: catalog.blog, href: localePath(locale, "blog") },
   ];
 }
 

@@ -2,6 +2,10 @@ import type { SiteServerAPIClient } from "../api/server-client";
 import { validateCatalog, type CatalogCategory, type CatalogEntries } from "./catalog-schema";
 import { mergeCatalog } from "./merge-catalog";
 
+import arCommon from "../locales/ar/common.json";
+import arForms from "../locales/ar/forms.json";
+import arMarketing from "../locales/ar/marketing.json";
+import arNavigation from "../locales/ar/navigation.json";
 import enCommon from "../locales/en/common.json";
 import enForms from "../locales/en/forms.json";
 import enMarketing from "../locales/en/marketing.json";
@@ -21,6 +25,7 @@ const englishBundle: Record<CatalogCategory, CatalogEntries> = {
 const bundled: Record<string, Record<CatalogCategory, CatalogEntries>> = {
   en: englishBundle,
   th: { common: thCommon, forms: thForms, marketing: thMarketing, navigation: thNavigation },
+  ar: { common: arCommon, forms: arForms, marketing: arMarketing, navigation: arNavigation },
 };
 
 export function bundledCatalog(locale: string, category: CatalogCategory): CatalogEntries {

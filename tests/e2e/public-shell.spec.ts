@@ -20,7 +20,7 @@ test("header renders one desktop navigation model", async ({ page }) => {
 
   await expect(page.locator(".desktop-navigation")).toBeVisible();
   await expect(page.locator(".mobile-navigation")).toBeHidden();
-  await expect(page.locator(".desktop-navigation a")).toHaveCount(3);
+  await expect(page.locator(".desktop-navigation a")).toHaveCount(4);
 });
 
 for (const width of [320, 375, 414, 768]) {
@@ -34,11 +34,14 @@ for (const width of [320, 375, 414, 768]) {
     expect(summaryBox?.height).toBeGreaterThanOrEqual(44);
     await summary.click();
 
-    const navigation = page.locator(".mobile-navigation nav");
+    const navigation = page.locator(".mobile-navigation__primary");
     await expect(navigation).toBeVisible();
-    await expect(navigation.getByRole("link")).toHaveCount(3);
+    await expect(navigation.getByRole("link")).toHaveCount(4);
     const firstLinkBox = await navigation.getByRole("link").first().boundingBox();
     expect(firstLinkBox?.height).toBeGreaterThanOrEqual(44);
+    // Every width keeps exactly one reachable language switcher: in the menu when the header is narrow.
+    await expect(page.getByRole("link", { name: "TH", exact: true })).toBeVisible();
+    await expect(page.locator(".language-switcher:visible")).toHaveCount(1);
 
     await page.keyboard.press("Escape");
     await expect(navigation).toBeHidden();
@@ -130,7 +133,7 @@ test("captures localized home and mobile-menu visual approval matrices", async (
             locale.direction,
           );
           await page.locator(".mobile-navigation summary").click();
-          await expect(page.locator(".mobile-navigation nav")).toBeVisible();
+          await expect(page.locator(".mobile-navigation__primary")).toBeVisible();
           const artifactName = `mobile-menu-${width}-${theme}-${locale.code}-${locale.direction}.png`;
           const audit = await auditVisualPage(
             page,

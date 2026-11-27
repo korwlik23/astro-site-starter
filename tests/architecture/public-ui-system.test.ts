@@ -71,6 +71,20 @@ describe("public UI system boundary", () => {
     expect(collectVisualViolations(base)).toEqual([]);
   });
 
+  it("gives every theme preset a light and dark palette loaded after the base tokens", async () => {
+    const { themePresetIds } = await import("../../src/themes/registry");
+    const global = await readFile(resolve("src/styles/global.css"), "utf8");
+    for (const id of themePresetIds) {
+      const theme = await readFile(resolve(`src/styles/themes/${id}.css`), "utf8");
+      expect(theme, id).toContain(`[data-theme-preset="${id}"]`);
+      expect(theme, id).toContain("@media (prefers-color-scheme: dark)");
+      for (const token of ["--color-canvas", "--color-text", "--color-action", "--color-focus", "--font-display"]) {
+        expect(theme, `${id} ${token}`).toContain(`${token}:`);
+      }
+      expect(global.indexOf(`@import "./themes/${id}.css";`), id).toBeGreaterThan(global.indexOf('@import "./tokens.css";'));
+    }
+  });
+
   it("detects visual escape hatches and generic hidden navigation", () => {
     const invalid = `
       nav { display: none }
@@ -86,7 +100,8 @@ describe("public UI system boundary", () => {
     let hiddenNavigation = 0;
     for (const file of files) {
       const name = relative(process.cwd(), file).replaceAll("\\", "/");
-      if (name === "src/styles/tokens.css") continue;
+      // Palettes live only in the token layer: the base tokens and one file per theme preset.
+      if (name === "src/styles/tokens.css" || /^src\/styles\/themes\/[a-z]+\.css$/.test(name)) continue;
       const source = await readFile(file, "utf8");
       const actual = collectVisualViolations(source).length;
       const allowed = legacyVisualDebt[name] ?? 0;

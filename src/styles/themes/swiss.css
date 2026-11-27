@@ -1,0 +1,77 @@
+/* Swiss — International Typographic Style: strict grid, grotesk type, black on white, one signal red. */
+[data-theme-preset="swiss"] {
+  color-scheme: light;
+  --color-canvas: #ffffff;
+  --color-canvas-accent: #f6f6f6;
+  --color-surface: #ffffff;
+  --color-surface-strong: #e6e6e6;
+  --color-text: #0a0a0a;
+  --color-text-muted: #545454;
+  --color-text-inverse: #ffffff;
+  --color-border: #0a0a0a;
+  --color-border-strong: #0a0a0a;
+  --color-action: #d8251b;
+  --color-action-hover: #b31d15;
+  --color-action-text: #d8251b;
+  --color-action-soft: #fff0ee;
+  --color-on-action: #ffffff;
+  --color-accent: #d8251b;
+  --color-accent-soft: #fde4e2;
+  --color-focus: #1d4ed8;
+  --color-danger: #b31d15;
+  --color-danger-soft: #fde4e2;
+  --color-band: #d8251b;
+  --color-on-band: #ffffff;
+  --color-on-band-muted: #fff4f2;
+  --color-band-border: #f07a73;
+  --font-sans: "Archivo", "IBM Plex Sans Thai", "Noto Sans Arabic", "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Archivo", "IBM Plex Sans Thai", "Noto Sans Arabic", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+  --eyebrow-font: "Archivo", "IBM Plex Sans Thai", "Noto Sans Arabic", Arial, sans-serif;
+  --display-weight: 800;
+  --display-tracking: -0.045em;
+  --display-transform: none;
+  --display-style: normal;
+  --eyebrow-tracking: 0.02em;
+  --eyebrow-transform: none;
+  --text-hero: clamp(2.8rem, 8vw, 6.8rem);
+  --line-tight: 0.95;
+  --radius-sm: 0;
+  --radius-md: 0;
+  --radius-lg: 0;
+  --radius-action: 0;
+  --border-width: 1px;
+  --shadow-surface: none;
+  --shadow-raised: none;
+  --shadow-action: none;
+  --hero-backdrop: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  [data-theme-preset="swiss"] {
+    color-scheme: dark;
+    --color-canvas: #0b0b0b;
+    --color-canvas-accent: #161616;
+    --color-surface: #0b0b0b;
+    --color-surface-strong: #222222;
+    --color-text: #f4f4f4;
+    --color-text-muted: #b3b3b3;
+    --color-text-inverse: #0b0b0b;
+    --color-border: #f4f4f4;
+    --color-border-strong: #f4f4f4;
+    --color-action: #ff5246;
+    --color-action-hover: #ff7a70;
+    --color-action-text: #ff5246;
+    --color-action-soft: #3d1210;
+    --color-on-action: #0b0b0b;
+    --color-accent: #ff5246;
+    --color-accent-soft: #3d1210;
+    --color-focus: #7aa2ff;
+    --color-danger: #ff7a70;
+    --color-danger-soft: #3d1210;
+    --color-band: #ff5246;
+    --color-on-band: #0b0b0b;
+    --color-on-band-muted: #3d1210;
+    --color-band-border: #0b0b0b;
+  }
+}

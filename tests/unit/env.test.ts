@@ -15,9 +15,29 @@ describe("S2", () => {
         PUBLIC_SITE_URL: "https://tewarach-dev.me",
       }),
     ).toEqual({
-      server: { apiBaseUrl: "https://api.tewarach-dev.me/api/v1" },
-      public: { siteUrl: "https://tewarach-dev.me" },
+      server: { apiBaseUrl: "https://api.tewarach-dev.me/api/v1", themeGallery: false },
+      public: { siteUrl: "https://tewarach-dev.me", theme: undefined },
     });
+  });
+
+  it("accepts a known theme preset and an explicit gallery flag", () => {
+    const parsed = parseSiteEnvironment({
+      SITE_API_BASE_URL: "https://api.tewarach-dev.me/api/v1",
+      PUBLIC_SITE_URL: "https://tewarach-dev.me",
+      PUBLIC_SITE_THEME: "editorial",
+      SITE_THEME_GALLERY: "true",
+    });
+    expect(parsed.public.theme).toBe("editorial");
+    expect(parsed.server.themeGallery).toBe(true);
+  });
+
+  it("rejects unknown theme presets and non-boolean gallery flags", () => {
+    const base = {
+      SITE_API_BASE_URL: "https://api.tewarach-dev.me/api/v1",
+      PUBLIC_SITE_URL: "https://tewarach-dev.me",
+    };
+    expect(() => parseSiteEnvironment({ ...base, PUBLIC_SITE_THEME: "neon" })).toThrow();
+    expect(() => parseSiteEnvironment({ ...base, SITE_THEME_GALLERY: "yes" })).toThrow();
   });
 
   it("rejects secret-like values in the public namespace", () => {

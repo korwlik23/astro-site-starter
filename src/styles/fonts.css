@@ -1,0 +1,57 @@
+/*
+ * Self-hosted faces (exact-pinned @fontsource packages). @font-face is lazy: a browser
+ * only downloads the files of families the active theme actually uses, and each file is
+ * split by unicode-range so Thai, Arabic and Latin glyphs load independently.
+ */
+
+/* Aurora */
+@import "@fontsource/bricolage-grotesque/700.css";
+@import "@fontsource/plus-jakarta-sans/400.css";
+@import "@fontsource/plus-jakarta-sans/600.css";
+@import "@fontsource/plus-jakarta-sans/700.css";
+@import "@fontsource/anuphan/400.css";
+@import "@fontsource/anuphan/600.css";
+
+/* Editorial */
+@import "@fontsource/fraunces/500.css";
+@import "@fontsource/fraunces/500-italic.css";
+@import "@fontsource/newsreader/400.css";
+@import "@fontsource/newsreader/600.css";
+@import "@fontsource/noto-serif-thai/400.css";
+@import "@fontsource/noto-serif-thai/600.css";
+@import "@fontsource/noto-naskh-arabic/400.css";
+@import "@fontsource/noto-naskh-arabic/600.css";
+
+/* Swiss */
+@import "@fontsource/archivo/400.css";
+@import "@fontsource/archivo/500.css";
+@import "@fontsource/archivo/700.css";
+@import "@fontsource/archivo/800.css";
+@import "@fontsource/ibm-plex-sans-thai/400.css";
+@import "@fontsource/ibm-plex-sans-thai/500.css";
+@import "@fontsource/ibm-plex-sans-thai/700.css";
+
+/* Brutal */
+@import "@fontsource/archivo-black/400.css";
+@import "@fontsource/kanit/400.css";
+@import "@fontsource/kanit/600.css";
+@import "@fontsource/kanit/800.css";
+
+/* Corporate */
+@import "@fontsource/ibm-plex-sans/400.css";
+@import "@fontsource/ibm-plex-sans/500.css";
+@import "@fontsource/ibm-plex-sans/600.css";
+
+/* Midnight */
+@import "@fontsource/sora/400.css";
+@import "@fontsource/sora/600.css";
+@import "@fontsource/sora/700.css";
+@import "@fontsource/noto-sans-thai/400.css";
+@import "@fontsource/noto-sans-thai/600.css";
+@import "@fontsource/jetbrains-mono/400.css";
+@import "@fontsource/jetbrains-mono/500.css";
+
+/* Shared Arabic sans */
+@import "@fontsource/noto-sans-arabic/400.css";
+@import "@fontsource/noto-sans-arabic/600.css";
+@import "@fontsource/noto-sans-arabic/700.css";

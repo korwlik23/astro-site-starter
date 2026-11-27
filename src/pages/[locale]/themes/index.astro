@@ -1,0 +1,53 @@
+---
+import { APIRequestError, LocaleRegistryUnavailableError } from "../../../api/errors";
+import { LocaleNotAvailableError } from "../../../i18n/availability";
+import { requireCatalogEntry } from "../../../i18n/catalog-schema";
+import SiteLayout from "../../../layouts/SiteLayout.astro";
+import { loadGalleryPage, ThemeGalleryNotFoundError, type GalleryPageData } from "../../../views/themes/load-gallery-page";
+import ThemeGalleryView from "../../../views/themes/ThemeGalleryView.astro";
+
+export const prerender = false;
+
+let page: GalleryPageData | undefined;
+let errorMessage = "";
+try {
+  page = await loadGalleryPage(Astro.params.locale ?? "");
+  Astro.response.headers.set("x-robots-tag", "noindex, nofollow");
+  Astro.response.headers.set("cache-control", "no-store");
+} catch (error) {
+  if (error instanceof ThemeGalleryNotFoundError || error instanceof LocaleNotAvailableError) {
+    Astro.response.status = 404;
+    errorMessage = "Not found";
+  } else if (error instanceof LocaleRegistryUnavailableError || error instanceof APIRequestError) {
+    Astro.response.status = 503;
+    Astro.response.headers.set("cache-control", "no-store");
+    errorMessage = "Service unavailable";
+  } else {
+    throw error;
+  }
+}
+---
+
+{page ? (
+  <SiteLayout
+    siteUrl={page.siteUrl}
+    locale={page.locale}
+    registry={page.registry}
+    common={page.common}
+    navigation={page.navigation}
+    currentPath="themes"
+    title={requireCatalogEntry(page.common, "themes_title")}
+    description={requireCatalogEntry(page.common, "themes_summary")}
+    indexable={false}
+    themePreset={page.activePreset}
+  >
+    <ThemeGalleryView
+      locale={page.locale.code}
+      common={page.common}
+      marketing={page.marketing}
+      activePreset={page.activePreset}
+    />
+  </SiteLayout>
+) : (
+  <main><h1>{errorMessage}</h1></main>
+)}

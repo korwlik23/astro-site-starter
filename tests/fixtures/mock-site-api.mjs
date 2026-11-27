@@ -171,6 +171,10 @@ const server = createServer((request, response) => {
     response.end(JSON.stringify({ items: locales }));
     return;
   }
+  if (url.pathname === "/api/v1/public/site-settings") {
+    response.end(JSON.stringify({ theme: process.env.MOCK_SITE_THEME ?? "aurora" }));
+    return;
+  }
   if (url.pathname === "/api/v1/localization/catalog") {
     const category = url.searchParams.get("category");
     const locale = url.searchParams.get("locale");

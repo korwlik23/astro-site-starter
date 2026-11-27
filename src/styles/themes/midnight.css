@@ -1,0 +1,87 @@
+/* Midnight — developer tool aesthetic: deep blue-black, cyan signal, amber highlight, mono details. */
+[data-theme-preset="midnight"] {
+  color-scheme: light;
+  --color-canvas: #f3f5fa;
+  --color-canvas-accent: #e9edf6;
+  --color-surface: #ffffff;
+  --color-surface-strong: #dde3ef;
+  --color-text: #0b0e17;
+  --color-text-muted: #4c556b;
+  --color-text-inverse: #ffffff;
+  --color-border: #d5dbe8;
+  --color-border-strong: #7d89a3;
+  --color-action: #0369a1;
+  --color-action-hover: #075985;
+  --color-action-text: #0369a1;
+  --color-action-soft: #dcf0fb;
+  --color-on-action: #ffffff;
+  --color-accent: #a35200;
+  --color-accent-soft: #ffedd5;
+  --color-focus: #a35200;
+  --color-danger: #b4232f;
+  --color-danger-soft: #ffe2e5;
+  --color-band: #0b0e17;
+  --color-on-band: #e7eaf3;
+  --color-on-band-muted: #9aa3ba;
+  --color-band-border: #262c3d;
+  --font-sans: "Sora", "Noto Sans Thai", "Noto Sans Arabic", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Sora", "Noto Sans Thai", "Noto Sans Arabic", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+  --eyebrow-font: "JetBrains Mono", "Noto Sans Thai", "Noto Sans Arabic", ui-monospace, monospace;
+  --display-weight: 600;
+  --display-tracking: -0.045em;
+  --display-transform: none;
+  --display-style: normal;
+  --eyebrow-tracking: 0.02em;
+  --eyebrow-transform: none;
+  --text-hero: clamp(2.6rem, 6.6vw, 5.4rem);
+  --line-tight: 1.04;
+  --radius-sm: 0.375rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-action: 0.625rem;
+  --border-width: 1px;
+  --shadow-surface: 0 1px 0 rgb(255 255 255 / 60%) inset, 0 12px 32px -16px rgb(11 14 23 / 25%);
+  --shadow-raised: 0 32px 72px -28px rgb(3 105 161 / 35%);
+  --shadow-action: 0 0 0 1px rgb(3 105 161 / 30%), 0 8px 24px -10px rgb(3 105 161 / 55%);
+  --hero-backdrop:
+    radial-gradient(50% 60% at 50% 0%, #d4ecfa 0%, transparent 70%),
+    linear-gradient(transparent 0 calc(100% - 1px), #dfe4ee calc(100% - 1px)) 0 0 / 100% 3rem,
+    linear-gradient(90deg, transparent 0 calc(100% - 1px), #dfe4ee calc(100% - 1px)) 0 0 / 3rem 100%;
+}
+
+@media (prefers-color-scheme: dark) {
+  [data-theme-preset="midnight"] {
+    color-scheme: dark;
+    --color-canvas: #05070d;
+    --color-canvas-accent: #0a0d16;
+    --color-surface: #0d111c;
+    --color-surface-strong: #161c2b;
+    --color-text: #e7eaf3;
+    --color-text-muted: #9aa3ba;
+    --color-text-inverse: #05070d;
+    --color-border: #1c2333;
+    --color-border-strong: #56627f;
+    --color-action: #45d4ff;
+    --color-action-hover: #7ee1ff;
+    --color-action-text: #45d4ff;
+    --color-action-soft: #0b2a38;
+    --color-on-action: #02131b;
+    --color-accent: #ffb547;
+    --color-accent-soft: #33230b;
+    --color-focus: #ffb547;
+    --color-danger: #ff8a97;
+    --color-danger-soft: #3f1219;
+    --color-band: #0b1220;
+    --color-on-band: #e7eaf3;
+    --color-on-band-muted: #9aa3ba;
+    --color-band-border: #243049;
+    --shadow-surface: 0 1px 0 rgb(255 255 255 / 4%) inset, 0 12px 32px -16px rgb(0 0 0 / 80%);
+    --shadow-raised: 0 32px 80px -24px rgb(69 212 255 / 22%);
+    --shadow-action: 0 0 0 1px rgb(69 212 255 / 40%), 0 8px 28px -8px rgb(69 212 255 / 55%);
+    --hero-backdrop:
+      radial-gradient(50% 60% at 50% 0%, #0c3346 0%, transparent 70%),
+      linear-gradient(transparent 0 calc(100% - 1px), #121827 calc(100% - 1px)) 0 0 / 100% 3rem,
+      linear-gradient(90deg, transparent 0 calc(100% - 1px), #121827 calc(100% - 1px)) 0 0 / 3rem 100%;
+  }
+}

@@ -1,0 +1,33 @@
+---
+/* A CSS-drawn back-office window used as the hero visual. Decorative only. */
+interface Props { compact?: boolean }
+const { compact = false } = Astro.props;
+const bars = [38, 56, 44, 72, 63, 88, 70, 94];
+---
+
+<div class:list={["product-mock", { "product-mock--compact": compact }]} aria-hidden="true">
+  <div class="product-mock__chrome">
+    <span></span><span></span><span></span>
+    <div class="product-mock__address"></div>
+  </div>
+  <div class="product-mock__body">
+    <div class="product-mock__sidebar">
+      <i class="is-active"></i><i></i><i></i><i></i><i></i>
+    </div>
+    <div class="product-mock__main">
+      <div class="product-mock__kpis">
+        <div><b></b><em></em></div>
+        <div><b></b><em></em></div>
+        <div><b></b><em></em></div>
+      </div>
+      <div class="product-mock__chart">
+        {bars.map((height) => <span style={`--bar:${height}%`}></span>)}
+      </div>
+      <div class="product-mock__rows">
+        <div><i></i><b></b><em></em></div>
+        <div><i></i><b></b><em></em></div>
+        <div><i></i><b></b><em></em></div>
+      </div>
+    </div>
+  </div>
+</div>

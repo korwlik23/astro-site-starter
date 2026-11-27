@@ -1,0 +1,40 @@
+---
+import ThemeCard from "../../components/themes/ThemeCard.astro";
+import type { CatalogEntries } from "../../i18n/catalog-schema";
+import { requireCatalogEntry } from "../../i18n/catalog-schema";
+import { localePath } from "../../i18n/locale-url";
+import { listThemePresets, type ThemePresetId } from "../../themes/registry";
+
+interface Props {
+  locale: string;
+  common: CatalogEntries;
+  marketing: CatalogEntries;
+  activePreset: ThemePresetId;
+}
+
+const { locale, common, marketing, activePreset } = Astro.props;
+const text = (key: string) => requireCatalogEntry(common, key);
+---
+
+<section class="theme-gallery container" aria-labelledby="theme-gallery-title">
+  <header class="section-heading">
+    <p class="eyebrow">{text("themes_eyebrow")}</p>
+    <h1 id="theme-gallery-title" class="display section-heading__title">{text("themes_title")}</h1>
+    <p class="section-heading__summary">{text("themes_summary")}</p>
+  </header>
+  <div class="theme-gallery__grid">
+    {listThemePresets().map((preset) => (
+      <ThemeCard
+        preset={preset}
+        summary={text(`theme_${preset.id}_summary`)}
+        headline={requireCatalogEntry(marketing, "headline")}
+        eyebrow={requireCatalogEntry(marketing, "eyebrow")}
+        previewLabel={text("themes_preview")}
+        previewHref={localePath(locale, `themes/${preset.id}`)}
+        activeLabel={text("themes_active")}
+        active={preset.id === activePreset}
+      />
+    ))}
+  </div>
+  <p class="theme-gallery__note">{text("themes_note")}</p>
+</section>

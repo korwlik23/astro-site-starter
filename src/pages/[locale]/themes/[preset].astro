@@ -1,0 +1,60 @@
+---
+import { APIRequestError, LocaleRegistryUnavailableError } from "../../../api/errors";
+import ThemeDock from "../../../components/themes/ThemeDock.astro";
+import { LocaleNotAvailableError } from "../../../i18n/availability";
+import { requireCatalogEntry } from "../../../i18n/catalog-schema";
+import SiteLayout from "../../../layouts/SiteLayout.astro";
+import { getThemePreset, isThemePresetId, type ThemePresetId } from "../../../themes/registry";
+import HomeView from "../../../views/HomeView.astro";
+import { loadGalleryPage, ThemeGalleryNotFoundError, type GalleryPageData } from "../../../views/themes/load-gallery-page";
+
+export const prerender = false;
+
+let page: (GalleryPageData & { preset: ThemePresetId }) | undefined;
+let errorMessage = "";
+try {
+  const preset = Astro.params.preset ?? "";
+  if (!isThemePresetId(preset)) throw new ThemeGalleryNotFoundError();
+  page = { ...await loadGalleryPage(Astro.params.locale ?? ""), preset };
+  Astro.response.headers.set("x-robots-tag", "noindex, nofollow");
+  Astro.response.headers.set("cache-control", "no-store");
+} catch (error) {
+  if (error instanceof ThemeGalleryNotFoundError || error instanceof LocaleNotAvailableError) {
+    Astro.response.status = 404;
+    errorMessage = "Not found";
+  } else if (error instanceof LocaleRegistryUnavailableError || error instanceof APIRequestError) {
+    Astro.response.status = 503;
+    Astro.response.headers.set("cache-control", "no-store");
+    errorMessage = "Service unavailable";
+  } else {
+    throw error;
+  }
+}
+---
+
+{page ? (
+  <SiteLayout
+    siteUrl={page.siteUrl}
+    locale={page.locale}
+    registry={page.registry}
+    common={page.common}
+    navigation={page.navigation}
+    currentPath={`themes/${page.preset}`}
+    title={`${getThemePreset(page.preset).name} · ${requireCatalogEntry(page.common, "themes_eyebrow")}`}
+    description={requireCatalogEntry(page.common, `theme_${page.preset}_summary`)}
+    indexable={false}
+    themePreset={page.preset}
+  >
+    <div class="theme-preview-page">
+      <HomeView marketing={page.marketing} preset={page.preset} />
+    </div>
+    <ThemeDock
+      locale={page.locale.code}
+      current={page.preset}
+      label={requireCatalogEntry(page.common, "themes_switch")}
+      allLabel={requireCatalogEntry(page.common, "themes_all")}
+    />
+  </SiteLayout>
+) : (
+  <main><h1>{errorMessage}</h1></main>
+)}

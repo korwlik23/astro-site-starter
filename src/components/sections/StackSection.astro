@@ -1,0 +1,28 @@
+---
+import { stackWordmarks, type HomeContent } from "../../views/home/home-content";
+import SectionHeading from "./SectionHeading.astro";
+
+interface Props { stack: HomeContent["stack"] }
+const { stack } = Astro.props;
+---
+
+<section id="architecture" class="home-section stack-section" aria-labelledby="architecture-title">
+  <div class="container">
+    <SectionHeading id="architecture-title" eyebrow={stack.eyebrow} title={stack.title} />
+    <ol class="stack-section__layers">
+      {stack.layers.map((layer, index) => (
+        <li>
+          <span class="stack-section__index" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+          <strong><bdi>{layer.title}</bdi></strong>
+          <span>{layer.body}</span>
+        </li>
+      ))}
+    </ol>
+    <div class="wordmarks">
+      <p class="wordmarks__label">{stack.label}</p>
+      <ul>
+        {stackWordmarks.map((name) => <li lang="en" dir="ltr">{name}</li>)}
+      </ul>
+    </div>
+  </div>
+</section>

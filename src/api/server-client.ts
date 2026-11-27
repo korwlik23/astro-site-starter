@@ -21,6 +21,8 @@ const localeResponseSchema = z.object({
   ),
 });
 
+const siteSettingsSchema = z.object({ theme: z.string().min(1) });
+
 const catalogResponseSchema = z.object({
   locale: z.string().min(2),
   category: z.string().min(1),
@@ -45,6 +47,12 @@ export class SiteServerAPIClient {
     const query = new URLSearchParams({ locale, category });
     const response = await this.get(`/localization/catalog?${query.toString()}`);
     return catalogResponseSchema.parse(await response.json());
+  }
+
+  /** Public, allow-listed site settings managed in the back office. */
+  async getSiteSettings(): Promise<{ theme: string }> {
+    const response = await this.get("/public/site-settings");
+    return siteSettingsSchema.parse(await response.json());
   }
 
   private async get(path: string): Promise<Response> {

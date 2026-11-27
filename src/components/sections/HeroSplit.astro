@@ -1,0 +1,23 @@
+---
+import type { HomeContent } from "../../views/home/home-content";
+import HeroActions from "./HeroActions.astro";
+import ProductMock from "./ProductMock.astro";
+
+interface Props { hero: HomeContent["hero"] }
+const { hero } = Astro.props;
+---
+
+<section class="hero hero--split" aria-labelledby="hero-title">
+  <div class="container hero__grid">
+    <div class="hero__copy">
+      <p class="hero__badge"><span aria-hidden="true"></span>{hero.badge}</p>
+      <p class="eyebrow">{hero.eyebrow}</p>
+      <h1 id="hero-title" class="display hero__title">{hero.headline}</h1>
+      <p class="hero__summary">{hero.summary}</p>
+      <HeroActions primary={hero.primaryCta} secondary={hero.secondaryCta} />
+    </div>
+    <div class="hero__visual">
+      <ProductMock />
+    </div>
+  </div>
+</section>

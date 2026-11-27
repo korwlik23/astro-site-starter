@@ -1,13 +1,67 @@
 ---
 import { requireCatalogEntry, type CatalogEntries } from "../../i18n/catalog-schema";
+import { enabledLocales, type LocaleDefinition, type LocaleRegistry } from "../../i18n/locale-registry";
+import { localePath } from "../../i18n/locale-url";
+import type { FooterVariant } from "../../themes/registry";
+import BrandMark from "./BrandMark.astro";
+import { buildPrimaryNavigation, languagePath, type NavigationCatalog } from "./navigation-model";
 
-interface Props { common: CatalogEntries }
-const { common } = Astro.props;
+interface Props {
+  common: CatalogEntries;
+  navigation: CatalogEntries;
+  locale: LocaleDefinition;
+  registry: LocaleRegistry;
+  currentPath: string;
+  variant?: FooterVariant;
+}
+
+const { common, navigation, locale, registry, currentPath, variant = "simple" } = Astro.props;
 const brand = requireCatalogEntry(common, "brand");
 const note = requireCatalogEntry(common, "footer_note");
+const navigationCatalog = navigation as unknown as NavigationCatalog;
+const sections = buildPrimaryNavigation(locale.code, navigationCatalog).filter((item) => item.id !== "blog");
+const languages = enabledLocales(registry).filter((item) => item.selectable);
+const year = new Date().getFullYear();
 ---
 
-<footer class="site-footer">
-  <p>{brand}</p>
-  <p>{note}</p>
+<footer class={`site-footer site-footer--${variant}`}>
+  <div class="site-footer__inner container">
+    <div class="site-footer__brand">
+      <a class="brand" href={localePath(locale.code)}>
+        <BrandMark />
+        <span class="brand__name">{brand}</span>
+      </a>
+      <p class="site-footer__note">{note}</p>
+    </div>
+    {variant === "columns" ? (
+      <div class="site-footer__columns">
+        <nav aria-label={requireCatalogEntry(common, "footer_explore")}>
+          <p class="site-footer__heading">{requireCatalogEntry(common, "footer_explore")}</p>
+          <ul>{sections.map((item) => <li><a href={item.href}>{item.label}</a></li>)}</ul>
+        </nav>
+        <nav aria-label={requireCatalogEntry(common, "footer_content")}>
+          <p class="site-footer__heading">{requireCatalogEntry(common, "footer_content")}</p>
+          <ul><li><a href={localePath(locale.code, "blog")}>{navigationCatalog.blog}</a></li></ul>
+        </nav>
+        <nav aria-label={requireCatalogEntry(common, "footer_language")}>
+          <p class="site-footer__heading">{requireCatalogEntry(common, "footer_language")}</p>
+          <ul>
+            {languages.map((language) => (
+              <li>
+                <a
+                  href={languagePath(language.code, currentPath)}
+                  lang={language.code}
+                  dir={language.direction}
+                  aria-current={language.code === locale.code ? "page" : undefined}
+                >{language.name}</a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </div>
+    ) : null}
+  </div>
+  <div class="site-footer__legal container">
+    <p><bdi>© {year} {brand}</bdi></p>
+  </div>
 </footer>

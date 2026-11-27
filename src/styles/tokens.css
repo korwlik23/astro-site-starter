@@ -1,30 +1,50 @@
+/*
+ * Structural tokens shared by every theme, plus the default palette used when no
+ * preset is applied. Theme presets in ./themes/*.css redefine the semantic tokens.
+ */
 :root {
   color-scheme: light dark;
-  --color-canvas: #f6f3ec;
-  --color-canvas-accent: #ece8dc;
-  --color-surface: #fffdf8;
-  --color-surface-strong: #e6e1d5;
-  --color-text: #18211b;
-  --color-text-muted: #5b675f;
-  --color-text-inverse: #fffdf8;
-  --color-border: #d7d4c8;
-  --color-border-strong: #aca99f;
-  --color-action: #176b4d;
-  --color-action-hover: #10543c;
-  --color-action-soft: #d8eadf;
-  --color-focus: #9c5c0c;
-  --color-danger: #a23144;
-  --color-danger-soft: #ffe5e9;
-  --font-sans: Inter, "Noto Sans Thai", ui-sans-serif, system-ui, sans-serif;
-  --font-display: Georgia, "Noto Serif Thai", "Times New Roman", serif;
-  --font-mono: "SFMono-Regular", Consolas, monospace;
+  --color-canvas: #f5f7f6;
+  --color-canvas-accent: #eaf0ee;
+  --color-surface: #ffffff;
+  --color-surface-strong: #e2e9e6;
+  --color-text: #0f1716;
+  --color-text-muted: #51605c;
+  --color-text-inverse: #ffffff;
+  --color-border: #d6dfdc;
+  --color-border-strong: #9fb0ab;
+  --color-action: #0c6b58;
+  --color-action-hover: #08594a;
+  --color-action-text: #0c6b58;
+  --color-action-soft: #d5efe7;
+  --color-on-action: #ffffff;
+  --color-accent: #c2410c;
+  --color-accent-soft: #ffe4d6;
+  --color-focus: #b4530a;
+  --color-danger: #b42335;
+  --color-danger-soft: #ffe3e7;
+  --color-band: #0f1716;
+  --color-on-band: #f3f7f5;
+  --color-on-band-muted: #b5c4bf;
+  --color-band-border: #2b3a36;
+  --font-sans: "Plus Jakarta Sans", "Anuphan", "Noto Sans Arabic", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Bricolage Grotesque", "Anuphan", "Noto Sans Arabic", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
+  --display-weight: 700;
+  --display-tracking: -0.035em;
+  --display-transform: none;
+  --display-style: normal;
+  --eyebrow-tracking: 0.14em;
+  --eyebrow-transform: uppercase;
   --text-xs: 0.75rem;
   --text-sm: 0.875rem;
   --text-md: 1rem;
   --text-lg: 1.15rem;
-  --text-xl: clamp(2.2rem, 5vw, 4.5rem);
-  --text-hero: clamp(3rem, 8vw, 7rem);
-  --line-tight: 1.05;
+  --text-2xl: clamp(1.4rem, 2.2vw, 1.75rem);
+  --text-xl: clamp(2rem, 4.6vw, 3.6rem);
+  --text-hero: clamp(2.6rem, 7vw, 5.6rem);
+  --line-tight: 1.08;
+  --line-heading: 1.2;
   --line-normal: 1.7;
   --space-1: 0.25rem;
   --space-2: 0.5rem;
@@ -37,36 +57,68 @@
   --space-12: 3rem;
   --space-16: 4rem;
   --space-20: 5rem;
-  --radius-sm: 0.4rem;
-  --radius-md: 0.75rem;
-  --radius-lg: 1.25rem;
+  --space-24: 6rem;
+  --section-space: clamp(4rem, 9vw, 7.5rem);
+  --radius-none: 0;
+  --radius-sm: 0.5rem;
+  --radius-md: 0.875rem;
+  --radius-lg: 1.5rem;
   --radius-pill: 999px;
-  --shadow-surface: 0 1rem 3rem rgb(24 33 27 / 8%);
-  --focus-ring: 0 0 0 3px var(--color-focus);
+  --radius-action: 999px;
+  --border-width: 1px;
+  --shadow-surface: 0 1px 2px rgb(15 23 22 / 6%), 0 12px 32px -12px rgb(15 23 22 / 14%);
+  --shadow-raised: 0 24px 64px -24px rgb(15 23 22 / 28%);
+  --shadow-action: 0 8px 20px -8px rgb(12 107 88 / 55%);
+  --hero-backdrop: radial-gradient(60% 70% at 85% 10%, #c9f0e3 0%, transparent 60%), radial-gradient(45% 55% at 10% 90%, #ffe1d1 0%, transparent 65%);
+  --eyebrow-font: "Plus Jakarta Sans", "Anuphan", "Noto Sans Arabic", ui-sans-serif, system-ui, sans-serif;
   --motion-fast: 150ms;
   --motion-standard: 220ms;
-  --content-reading: 48rem;
-  --content-wide: 75rem;
+  --content-reading: 44rem;
+  --content-wide: 76rem;
   --touch-target: 2.75rem;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --color-canvas: #111713;
-    --color-canvas-accent: #172019;
-    --color-surface: #1a231d;
-    --color-surface-strong: #263229;
-    --color-text: #f1f4ef;
-    --color-text-muted: #b5c0b8;
-    --color-text-inverse: #101512;
-    --color-border: #354239;
-    --color-border-strong: #526157;
-    --color-action: #74c9a3;
-    --color-action-hover: #91d8b8;
-    --color-action-soft: #183d2e;
-    --color-focus: #f0b765;
-    --color-danger: #ff9bad;
-    --color-danger-soft: #4b202a;
-    --shadow-surface: 0 1rem 3rem rgb(0 0 0 / 28%);
+    --color-canvas: #0a1110;
+    --color-canvas-accent: #0f1a18;
+    --color-surface: #121d1b;
+    --color-surface-strong: #1c2a27;
+    --color-text: #eef5f2;
+    --color-text-muted: #a5b6b0;
+    --color-text-inverse: #0a1110;
+    --color-border: #24332f;
+    --color-border-strong: #3d524c;
+    --color-action: #5fd4b6;
+    --color-action-hover: #86e2ca;
+    --color-action-text: #5fd4b6;
+    --color-action-soft: #12352d;
+    --color-on-action: #04201a;
+    --color-accent: #ff9b73;
+    --color-accent-soft: #3a1f14;
+    --color-focus: #ffc27a;
+    --color-danger: #ff98a6;
+    --color-danger-soft: #45161e;
+    --color-band: #e9f3ef;
+    --color-on-band: #0a1110;
+    --color-on-band-muted: #3c4f4a;
+    --color-band-border: #c3d4ce;
+    --shadow-surface: 0 1px 2px rgb(0 0 0 / 40%), 0 12px 32px -12px rgb(0 0 0 / 60%);
+    --shadow-raised: 0 24px 64px -24px rgb(0 0 0 / 70%);
+    --shadow-action: 0 8px 24px -8px rgb(95 212 182 / 45%);
+    --hero-backdrop: radial-gradient(60% 70% at 85% 10%, #123d33 0%, transparent 60%), radial-gradient(45% 55% at 10% 90%, #3a2016 0%, transparent 65%);
   }
+}
+
+/*
+ * Tokens composed from other tokens must be recomputed wherever a preset scope starts,
+ * because custom properties resolve their var() references on the element that declares them.
+ */
+:root,
+[data-theme-preset] {
+  --focus-ring: 0 0 0 3px var(--color-focus);
+  --card-backdrop: var(--color-surface);
+  --ring-accent: 0 0 0 4px var(--color-accent-soft);
+  --ring-action: 0 0 0 4px var(--color-action-soft);
+  --glow-action: 0 0 12px var(--color-action-soft);
 }

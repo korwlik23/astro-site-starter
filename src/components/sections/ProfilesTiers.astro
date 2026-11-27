@@ -1,0 +1,30 @@
+---
+import type { HomeContent } from "../../views/home/home-content";
+import SectionHeading from "./SectionHeading.astro";
+
+interface Props { profiles: HomeContent["profiles"] }
+const { profiles } = Astro.props;
+---
+
+<section id="profiles" class="home-section profiles" aria-labelledby="profiles-title">
+  <div class="container">
+    <SectionHeading id="profiles-title" eyebrow={profiles.eyebrow} title={profiles.title} summary={profiles.summary} align="center" />
+    <ul class="profiles__grid">
+      {profiles.items.map((profile) => (
+        <li class:list={["profile-card", { "profile-card--featured": profile.featured }]}>
+          <p class="profile-card__tag">{profile.tag}</p>
+          <h3 lang="en" dir="ltr">{profile.name}</h3>
+          <p class="profile-card__body">{profile.body}</p>
+          <ul class="profile-card__points">
+            {profile.points.map((point) => (
+              <li>
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12 5 5 9-10" /></svg>
+                <span>{point}</span>
+              </li>
+            ))}
+          </ul>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

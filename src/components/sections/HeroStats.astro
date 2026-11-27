@@ -1,0 +1,26 @@
+---
+import type { HomeContent } from "../../views/home/home-content";
+import HeroActions from "./HeroActions.astro";
+
+interface Props { hero: HomeContent["hero"]; stats: HomeContent["stats"] }
+const { hero, stats } = Astro.props;
+---
+
+<section class="hero hero--stats" aria-labelledby="hero-title">
+  <div class="container hero__grid">
+    <div class="hero__copy">
+      <p class="eyebrow">{hero.eyebrow}</p>
+      <h1 id="hero-title" class="display hero__title">{hero.headline}</h1>
+      <p class="hero__summary">{hero.summary}</p>
+      <HeroActions primary={hero.primaryCta} secondary={hero.secondaryCta} />
+    </div>
+    <dl class="hero__stats" aria-label={stats.title}>
+      {stats.items.map((stat) => (
+        <div>
+          <dt>{stat.label}</dt>
+          <dd><bdi>{stat.value}</bdi></dd>
+        </div>
+      ))}
+    </dl>
+  </div>
+</section>

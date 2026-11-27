@@ -1,0 +1,20 @@
+---
+import type { HomeContent } from "../../views/home/home-content";
+
+interface Props { stats: HomeContent["stats"] }
+const { stats } = Astro.props;
+---
+
+<section class="home-section stats-band" aria-labelledby="stats-title">
+  <div class="container">
+    <h2 id="stats-title" class="visually-hidden">{stats.title}</h2>
+    <dl class="stats-band__grid">
+      {stats.items.map((stat) => (
+        <div>
+          <dt>{stat.label}</dt>
+          <dd><bdi>{stat.value}</bdi></dd>
+        </div>
+      ))}
+    </dl>
+  </div>
+</section>

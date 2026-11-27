@@ -1,0 +1,30 @@
+---
+import { localePath } from "../../i18n/locale-url";
+import { listThemePresets, type ThemePresetId } from "../../themes/registry";
+
+interface Props {
+  locale: string;
+  current: ThemePresetId;
+  label: string;
+  allLabel: string;
+}
+
+const { locale, current, label, allLabel } = Astro.props;
+---
+
+<nav class="theme-dock" aria-label={label}>
+  <a class="theme-dock__all" href={localePath(locale, "themes")}>{allLabel}</a>
+  <ul>
+    {listThemePresets().map((preset) => (
+      <li>
+        <a
+          href={localePath(locale, `themes/${preset.id}`)}
+          aria-current={preset.id === current ? "page" : undefined}
+        >
+          <span class="theme-dock__swatch" data-theme-preset={preset.id} aria-hidden="true"></span>
+          {preset.name}
+        </a>
+      </li>
+    ))}
+  </ul>
+</nav>

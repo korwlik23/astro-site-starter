@@ -7,6 +7,7 @@ import type { LocaleDefinition, LocaleRegistry } from "../../i18n/locale-registr
 import { loadCatalog } from "../../i18n/load-catalog";
 import SiteLayout from "../../layouts/SiteLayout.astro";
 import { getSiteRuntime } from "../../runtime/site-runtime";
+import type { ThemePresetId } from "../../themes/registry";
 import HomeView from "../../views/HomeView.astro";
 
 export const prerender = false;
@@ -20,6 +21,7 @@ interface PageData {
   marketing: CatalogEntries;
   title: string;
   description: string;
+  preset: ThemePresetId;
 }
 
 let page: PageData | undefined;
@@ -28,10 +30,11 @@ try {
   const runtime = getSiteRuntime();
   const registry = await runtime.locales.get();
   const locale = requireAvailableLocale(registry, Astro.params.locale ?? "");
-  const [common, navigation, marketing] = await Promise.all([
+  const [common, navigation, marketing, preset] = await Promise.all([
     loadCatalog(runtime.api, locale.code, "common"),
     loadCatalog(runtime.api, locale.code, "navigation"),
     loadCatalog(runtime.api, locale.code, "marketing"),
+    runtime.theme.get(),
   ]);
   page = {
     siteUrl: loadSiteConfig().public.siteUrl,
@@ -42,6 +45,7 @@ try {
     marketing,
     title: requireCatalogEntry(marketing, "headline"),
     description: requireCatalogEntry(marketing, "summary"),
+    preset,
   };
 } catch (error) {
   if (error instanceof LocaleNotAvailableError) {
@@ -70,9 +74,11 @@ try {
     description={page.description}
     navigation={page.navigation}
     currentPath=""
+    themePreset={page.preset}
   >
     <HomeView
       marketing={page.marketing}
+      preset={page.preset}
     />
   </SiteLayout>
 ) : (

@@ -1,0 +1,23 @@
+---
+import type { HomeContent } from "../../views/home/home-content";
+import FeatureIcon from "./FeatureIcon.astro";
+import SectionHeading from "./SectionHeading.astro";
+
+interface Props { features: HomeContent["features"] }
+const { features } = Astro.props;
+---
+
+<section id="features" class="home-section features features--cards" aria-labelledby="features-title">
+  <div class="container">
+    <SectionHeading id="features-title" eyebrow={features.eyebrow} title={features.title} summary={features.summary} />
+    <ul class="features__grid">
+      {features.items.map((item) => (
+        <li class="feature-card">
+          <span class="feature-card__icon"><FeatureIcon name={item.id} /></span>
+          <h3>{item.title}</h3>
+          <p>{item.body}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

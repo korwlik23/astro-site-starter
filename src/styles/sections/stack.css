@@ -1,0 +1,81 @@
+.stack-section__layers {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.stack-section__layers li {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-6);
+  background: var(--card-backdrop);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-lg);
+}
+.stack-section__index {
+  color: var(--color-action-text);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+}
+.stack-section__layers strong {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: var(--display-weight);
+}
+.stack-section__layers li > span:last-child { color: var(--color-text-muted); }
+
+.wordmarks {
+  display: grid;
+  gap: var(--space-4);
+  margin-block-start: clamp(2.5rem, 6vw, 4rem);
+  padding-block-start: var(--space-8);
+  border-block-start: var(--border-width) solid var(--color-border);
+}
+.wordmarks__label {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-family: var(--eyebrow-font);
+  font-size: var(--text-xs);
+  letter-spacing: var(--eyebrow-tracking);
+  text-transform: var(--eyebrow-transform);
+}
+.wordmarks ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3) clamp(1.25rem, 4vw, 2.75rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.wordmarks li {
+  color: var(--color-text-muted);
+  font-family: var(--font-display);
+  font-size: clamp(1.05rem, 2vw, 1.4rem);
+  font-weight: var(--display-weight);
+  letter-spacing: -0.02em;
+}
+@media (min-width: 64rem) {
+  .wordmarks { grid-template-columns: 10rem minmax(0, 1fr); align-items: baseline; }
+}
+
+[data-theme-preset="editorial"] .stack-section__layers li,
+[data-theme-preset="swiss"] .stack-section__layers li {
+  border-width: 0;
+  border-block-start: var(--border-width) solid var(--color-border-strong);
+  border-radius: var(--radius-none);
+  background: transparent;
+  padding-inline: 0;
+}
+[data-theme-preset="brutal"] .stack-section__layers li { border-color: var(--color-border); box-shadow: var(--shadow-surface); }
+[data-theme-preset="brutal"] .wordmarks li {
+  padding: var(--space-1) var(--space-3);
+  color: var(--color-text);
+  background: var(--color-surface);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-pill);
+  font-size: var(--text-md);
+}
+[data-theme-preset="midnight"] .wordmarks li { font-family: var(--font-mono); font-size: var(--text-md); font-weight: 400; }
+[data-theme-preset="midnight"] .stack-section__layers li { background: var(--color-canvas-accent); }

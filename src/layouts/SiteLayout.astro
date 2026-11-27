@@ -4,6 +4,8 @@ import type { LocaleDefinition, LocaleRegistry } from "../i18n/locale-registry";
 import type { buildPageMetadata } from "../seo/page-metadata";
 import SiteFooter from "../components/site/SiteFooter.astro";
 import SiteHeader from "../components/site/SiteHeader.astro";
+import { getSiteRuntime } from "../runtime/site-runtime";
+import { getThemePreset, type ThemePresetId } from "../themes/registry";
 import BaseLayout from "./BaseLayout.astro";
 
 interface Props {
@@ -17,6 +19,8 @@ interface Props {
   description: string;
   metadata?: ReturnType<typeof buildPageMetadata>;
   indexable?: boolean;
+  /** Forces a preset (theme gallery previews); otherwise the CMS setting applies. */
+  themePreset?: ThemePresetId;
 }
 
 const {
@@ -30,7 +34,10 @@ const {
   description,
   metadata,
   indexable = true,
+  themePreset,
 } = Astro.props;
+const presetId = themePreset ?? await getSiteRuntime().theme.get();
+const { layout } = getThemePreset(presetId);
 ---
 
 <BaseLayout
@@ -41,6 +48,7 @@ const {
   title={title}
   description={description}
   indexable={indexable}
+  themePreset={presetId}
   {...(metadata === undefined ? {} : { metadata })}
 >
   <SiteHeader
@@ -49,9 +57,17 @@ const {
     common={common}
     navigation={navigation}
     currentPath={currentPath}
+    variant={layout.header}
   />
   <main id="main">
     <slot />
   </main>
-  <SiteFooter common={common} />
+  <SiteFooter
+    common={common}
+    navigation={navigation}
+    locale={locale}
+    registry={registry}
+    currentPath={currentPath}
+    variant={layout.footer}
+  />
 </BaseLayout>
