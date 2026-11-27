@@ -24,10 +24,10 @@
   --color-on-band: #e7eaf3;
   --color-on-band-muted: #9aa3ba;
   --color-band-border: #262c3d;
-  --font-sans: "Sora", "Noto Sans Thai", "Noto Sans Arabic", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Sora", "Noto Sans Thai", "Noto Sans Arabic", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Sora", "Noto Sans Thai", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Sora", "Noto Sans Thai", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
-  --eyebrow-font: "JetBrains Mono", "Noto Sans Thai", "Noto Sans Arabic", ui-monospace, monospace;
+  --eyebrow-font: "JetBrains Mono", "Noto Sans Thai", ui-monospace, monospace;
   --display-weight: 600;
   --display-tracking: -0.045em;
   --display-transform: none;

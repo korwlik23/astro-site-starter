@@ -24,10 +24,10 @@
   --color-on-band: #ffffff;
   --color-on-band-muted: #f0f3ff;
   --color-band-border: #111111;
-  --font-sans: "Archivo", "Kanit", "Noto Sans Arabic", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Archivo Black", "Kanit", "Noto Sans Arabic", Impact, ui-sans-serif, sans-serif;
+  --font-sans: "Archivo", "Kanit", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Archivo Black", "Kanit", Impact, ui-sans-serif, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
-  --eyebrow-font: "JetBrains Mono", "Kanit", "Noto Sans Arabic", ui-monospace, monospace;
+  --eyebrow-font: "JetBrains Mono", "Kanit", ui-monospace, monospace;
   --display-weight: 400;
   --display-tracking: -0.02em;
   --display-transform: uppercase;

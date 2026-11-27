@@ -1,7 +1,7 @@
 /*
  * Self-hosted faces (exact-pinned @fontsource packages). @font-face is lazy: a browser
  * only downloads the files of families the active theme actually uses, and each file is
- * split by unicode-range so Thai, Arabic and Latin glyphs load independently.
+ * split by unicode-range so Thai and Latin glyphs load independently.
  */
 
 /* Aurora */
@@ -19,8 +19,6 @@
 @import "@fontsource/newsreader/600.css";
 @import "@fontsource/noto-serif-thai/400.css";
 @import "@fontsource/noto-serif-thai/600.css";
-@import "@fontsource/noto-naskh-arabic/400.css";
-@import "@fontsource/noto-naskh-arabic/600.css";
 
 /* Swiss */
 @import "@fontsource/archivo/400.css";
@@ -51,7 +49,3 @@
 @import "@fontsource/jetbrains-mono/400.css";
 @import "@fontsource/jetbrains-mono/500.css";
 
-/* Shared Arabic sans */
-@import "@fontsource/noto-sans-arabic/400.css";
-@import "@fontsource/noto-sans-arabic/600.css";
-@import "@fontsource/noto-sans-arabic/700.css";

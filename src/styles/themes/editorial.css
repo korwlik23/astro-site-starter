@@ -24,10 +24,10 @@
   --color-on-band: #f6f6f2;
   --color-on-band-muted: #b9b9b0;
   --color-band-border: #3a3a36;
-  --font-sans: "Newsreader", "Noto Serif Thai", "Noto Naskh Arabic", Georgia, serif;
-  --font-display: "Fraunces", "Noto Serif Thai", "Noto Naskh Arabic", Georgia, serif;
+  --font-sans: "Newsreader", "Noto Serif Thai", Georgia, serif;
+  --font-display: "Fraunces", "Noto Serif Thai", Georgia, serif;
   --font-mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
-  --eyebrow-font: "Archivo", "IBM Plex Sans Thai", "Noto Sans Arabic", ui-sans-serif, sans-serif;
+  --eyebrow-font: "Archivo", "IBM Plex Sans Thai", ui-sans-serif, sans-serif;
   --display-weight: 500;
   --display-tracking: -0.025em;
   --display-transform: none;

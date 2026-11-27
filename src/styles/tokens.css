@@ -27,8 +27,8 @@
   --color-on-band: #f3f7f5;
   --color-on-band-muted: #b5c4bf;
   --color-band-border: #2b3a36;
-  --font-sans: "Plus Jakarta Sans", "Anuphan", "Noto Sans Arabic", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Bricolage Grotesque", "Anuphan", "Noto Sans Arabic", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", "Anuphan", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Bricolage Grotesque", "Anuphan", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
   --display-weight: 700;
   --display-tracking: -0.035em;
@@ -70,7 +70,7 @@
   --shadow-raised: 0 24px 64px -24px rgb(15 23 22 / 28%);
   --shadow-action: 0 8px 20px -8px rgb(12 107 88 / 55%);
   --hero-backdrop: radial-gradient(60% 70% at 85% 10%, #c9f0e3 0%, transparent 60%), radial-gradient(45% 55% at 10% 90%, #ffe1d1 0%, transparent 65%);
-  --eyebrow-font: "Plus Jakarta Sans", "Anuphan", "Noto Sans Arabic", ui-sans-serif, system-ui, sans-serif;
+  --eyebrow-font: "Plus Jakarta Sans", "Anuphan", ui-sans-serif, system-ui, sans-serif;
   --motion-fast: 150ms;
   --motion-standard: 220ms;
   --content-reading: 44rem;

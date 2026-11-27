@@ -24,10 +24,10 @@
   --color-on-band: #ffffff;
   --color-on-band-muted: #fff4f2;
   --color-band-border: #f07a73;
-  --font-sans: "Archivo", "IBM Plex Sans Thai", "Noto Sans Arabic", "Helvetica Neue", Arial, sans-serif;
-  --font-display: "Archivo", "IBM Plex Sans Thai", "Noto Sans Arabic", "Helvetica Neue", Arial, sans-serif;
+  --font-sans: "Archivo", "IBM Plex Sans Thai", "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Archivo", "IBM Plex Sans Thai", "Helvetica Neue", Arial, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
-  --eyebrow-font: "Archivo", "IBM Plex Sans Thai", "Noto Sans Arabic", Arial, sans-serif;
+  --eyebrow-font: "Archivo", "IBM Plex Sans Thai", Arial, sans-serif;
   --display-weight: 800;
   --display-tracking: -0.045em;
   --display-transform: none;

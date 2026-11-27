@@ -24,10 +24,10 @@
   --color-on-band: #f1f7f5;
   --color-on-band-muted: #a9bdb7;
   --color-band-border: #284540;
-  --font-sans: "Plus Jakarta Sans", "Anuphan", "Noto Sans Arabic", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Bricolage Grotesque", "Anuphan", "Noto Sans Arabic", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", "Anuphan", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Bricolage Grotesque", "Anuphan", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
-  --eyebrow-font: "Plus Jakarta Sans", "Anuphan", "Noto Sans Arabic", ui-sans-serif, sans-serif;
+  --eyebrow-font: "Plus Jakarta Sans", "Anuphan", ui-sans-serif, sans-serif;
   --display-weight: 700;
   --display-tracking: -0.04em;
   --display-transform: none;
