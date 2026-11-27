@@ -63,3 +63,10 @@
   text-decoration: underline;
   text-decoration-thickness: 1px;
 }
+
+/* Last in the file: variant and preset shadows share this specificity, so they would otherwise
+ * replace the focus ring. The ring also appears instantly instead of animating in. */
+[data-theme-preset] .action:focus-visible {
+  box-shadow: var(--focus-ring);
+  transition-property: transform, background-color;
+}
