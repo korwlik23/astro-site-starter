@@ -1,0 +1,75 @@
+import { isThemePresetId, type ThemePresetId } from "../themes/registry";
+import type { L } from "./localized";
+
+export const templateIds = ["shop", "estate", "restaurant", "services"] as const;
+export type TemplateId = (typeof templateIds)[number];
+
+export interface TemplateDefinition {
+  id: TemplateId;
+  /** Style a preview opens with; any of the site styles can be applied with ?style=. */
+  defaultStyle: ThemePresetId;
+  /** Whether the template has item pages at /templates/{id}/{slug}/. */
+  hasItemPages: boolean;
+  name: L;
+  summary: L;
+}
+
+const templates: Record<TemplateId, TemplateDefinition> = {
+  shop: {
+    id: "shop",
+    defaultStyle: "mosaic",
+    hasItemPages: true,
+    name: { en: "Online shop", th: "ร้านค้าออนไลน์" },
+    summary: {
+      en: "Storefront with categories, product grid, product pages, reviews and delivery terms.",
+      th: "หน้าร้านพร้อมหมวดสินค้า กริดสินค้า หน้ารายละเอียดสินค้า รีวิว และเงื่อนไขการจัดส่ง",
+    },
+  },
+  estate: {
+    id: "estate",
+    defaultStyle: "corporate",
+    hasItemPages: true,
+    name: { en: "Real estate", th: "อสังหาริมทรัพย์" },
+    summary: {
+      en: "Property search with filters, listing pages with facts and a loan estimate, and agents.",
+      th: "ค้นหาทรัพย์พร้อมตัวกรอง หน้าประกาศพร้อมข้อมูลและประมาณการผ่อน และทีมนายหน้า",
+    },
+  },
+  restaurant: {
+    id: "restaurant",
+    defaultStyle: "editorial",
+    hasItemPages: false,
+    name: { en: "Restaurant & cafe", th: "ร้านอาหารและคาเฟ่" },
+    summary: {
+      en: "Menu by course, opening hours, location, table booking, gallery and guest reviews.",
+      th: "เมนูแยกหมวด เวลาเปิดปิด แผนที่ จองโต๊ะ แกลเลอรี และรีวิวจากลูกค้า",
+    },
+  },
+  services: {
+    id: "services",
+    defaultStyle: "aurora",
+    hasItemPages: false,
+    name: { en: "Clinic & services", th: "คลินิกและธุรกิจบริการ" },
+    summary: {
+      en: "Services with prices, how it works, team, packages, FAQ and appointment booking.",
+      th: "บริการพร้อมราคา ขั้นตอนการรับบริการ ทีมงาน แพ็กเกจ คำถามที่พบบ่อย และนัดหมาย",
+    },
+  },
+};
+
+export function isTemplateId(value: unknown): value is TemplateId {
+  return typeof value === "string" && (templateIds as readonly string[]).includes(value);
+}
+
+export function getTemplate(id: TemplateId): TemplateDefinition {
+  return templates[id];
+}
+
+export function listTemplates(): readonly TemplateDefinition[] {
+  return templateIds.map((id) => templates[id]);
+}
+
+/** A valid ?style= wins; anything else falls back to the template's own default. */
+export function resolveTemplateStyle(template: TemplateDefinition, requested: string | null): ThemePresetId {
+  return isThemePresetId(requested) ? requested : template.defaultStyle;
+}

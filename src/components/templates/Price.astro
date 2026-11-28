@@ -1,0 +1,11 @@
+---
+import { formatBaht, type TemplateLocale } from "../../templates/localized";
+
+interface Props { amount: number; compareAt?: number | undefined; locale: TemplateLocale; suffix?: string | undefined; size?: "md" | "lg" }
+const { amount, compareAt, locale, suffix, size = "md" } = Astro.props;
+---
+
+<p class:list={["price", `price--${size}`]}>
+  <span class="price__now"><bdi>{formatBaht(amount, locale)}</bdi>{suffix ? <span class="price__suffix">{suffix}</span> : null}</span>
+  {compareAt !== undefined ? <s class="price__was"><bdi>{formatBaht(compareAt, locale)}</bdi></s> : null}
+</p>

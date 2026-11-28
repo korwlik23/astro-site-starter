@@ -1,0 +1,97 @@
+---
+import Price from "../../../components/templates/Price.astro";
+import Rating from "../../../components/templates/Rating.astro";
+import TemplateArt from "../../../components/templates/TemplateArt.astro";
+import { requireCatalogEntry } from "../../../i18n/catalog-schema";
+import TemplateLayout from "../../../layouts/TemplateLayout.astro";
+import { fill, formatBaht } from "../../../templates/localized";
+import { shopCategories, shopCopy, shopProducts, type ShopProduct } from "../../../templates/shop/sample";
+import type { TemplatePageData } from "../load-template-page";
+import ProductCard from "./ProductCard.astro";
+import { shopChrome } from "./shop-chrome";
+
+interface Props { page: TemplatePageData; product: ShopProduct }
+const { page, product } = Astro.props;
+const { lang, t, home, product: productHref, layout } = shopChrome(page);
+const copy = shopCopy.product;
+const category = shopCategories.find((item) => item.id === product.category);
+const related = [
+  ...shopProducts.filter((item) => item.slug !== product.slug && item.category === product.category),
+  ...shopProducts.filter((item) => item.slug !== product.slug && item.category !== product.category),
+].slice(0, 4);
+const views = [0, 1, 2, 3] as const;
+---
+
+<TemplateLayout {...layout} slug={product.slug} title={t(product.name)} description={t(product.short)}>
+  <div class="container">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <ol>
+        <li><a href={home()}>{t(copy.breadcrumb)}</a></li>
+        {category ? <li><a href={home({ category: category.id }, "#products")}>{t(category.name)}</a></li> : null}
+        <li><span aria-current="page">{t(product.name)}</span></li>
+      </ol>
+    </nav>
+
+    <div class="product-detail">
+      <div class="product-detail__gallery">
+        <TemplateArt kind={product.art} tone={product.tone} label={t(product.name)} class="product-detail__main" />
+        <ul class="product-detail__thumbs" aria-hidden="true">
+          {views.map((tone) => <li><TemplateArt kind={product.art} tone={tone} /></li>)}
+        </ul>
+      </div>
+
+      <div class="product-detail__info">
+        <h1 class="display product-detail__title">{t(product.name)}</h1>
+        <Rating
+          value={product.rating}
+          label={fill(t(shopCopy.products.rating), { r: product.rating })}
+          count={fill(t(shopCopy.products.reviews), { n: product.reviews })}
+        />
+        <Price amount={product.price} compareAt={product.compareAt} locale={lang} size="lg" />
+        {product.compareAt ? <p class="badge badge--sale">{fill(t(copy.save), { amount: formatBaht(product.compareAt - product.price, lang) })}</p> : null}
+        <p class="product-detail__description">{t(product.description)}</p>
+
+        <form class="product-detail__form" data-demo-form>
+          <fieldset class="swatches">
+            <legend class="field__label">{t(copy.color)}</legend>
+            {product.colors.map((color, index) => (
+              <label class="swatch">
+                <input type="radio" name="product-colour" checked={index === 0} />
+                <span>{t(color)}</span>
+              </label>
+            ))}
+          </fieldset>
+          <div class="product-detail__buy">
+            <label class="field field--quantity">
+              <span class="field__label">{t(copy.quantity)}</span>
+              <input class="field__input" type="number" min="1" max="10" value="1" inputmode="numeric" />
+            </label>
+            <button class="action action--primary product-detail__add" type="submit">{t(copy.addToCart)}</button>
+          </div>
+          <p class="form-note" role="status">{requireCatalogEntry(page.common, "templates_demo_form")}</p>
+        </form>
+        <p class="product-detail__stock">{t(copy.inStock)}</p>
+
+        <div class="faq faq__list product-detail__more">
+          <details open>
+            <summary><span>{t(copy.details)}</span><span class="faq__toggle" aria-hidden="true"></span></summary>
+            <ul>{product.details.map((line) => <li>{t(line)}</li>)}</ul>
+          </details>
+          <details>
+            <summary><span>{t(copy.delivery)}</span><span class="faq__toggle" aria-hidden="true"></span></summary>
+            <p>{t(copy.deliveryBody)}</p>
+          </details>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section class="template-section" aria-labelledby="related-title">
+    <div class="container">
+      <h2 id="related-title" class="display template-section__title">{t(copy.related)}</h2>
+      <div class="product-grid">
+        {related.map((item) => <ProductCard product={item} href={productHref(item.slug)} lang={lang} />)}
+      </div>
+    </div>
+  </section>
+</TemplateLayout>

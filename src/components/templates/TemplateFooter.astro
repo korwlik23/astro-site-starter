@@ -1,0 +1,35 @@
+---
+import type { TemplateNavItem } from "./TemplateHeader.astro";
+
+interface Props {
+  brand: string;
+  homeHref: string;
+  note: string;
+  address: string;
+  navLabel: string;
+  items: readonly TemplateNavItem[];
+  sampleNotice: string;
+}
+
+const { brand, homeHref, note, address, navLabel, items, sampleNotice } = Astro.props;
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer template-footer">
+  <div class="site-footer__inner container template-footer__inner">
+    <div class="site-footer__brand">
+      <a class="brand" href={homeHref}>
+        <span class="brand-mark" aria-hidden="true"><span class="brand-mark__dot"></span></span>
+        <span class="brand__name">{brand}</span>
+      </a>
+      <p class="site-footer__note">{note}</p>
+      <p class="site-footer__note">{address}</p>
+    </div>
+    <nav class="template-footer__nav" aria-label={navLabel}>
+      <ul>{items.map((item) => <li><a href={item.href}>{item.label}</a></li>)}</ul>
+    </nav>
+  </div>
+  <div class="site-footer__legal container">
+    <p><bdi>© {year} {brand}</bdi> · {sampleNotice}</p>
+  </div>
+</footer>

@@ -1,0 +1,101 @@
+---
+import StyleDock from "../components/templates/StyleDock.astro";
+import TemplateFooter from "../components/templates/TemplateFooter.astro";
+import TemplateHeader, { type TemplateNavItem } from "../components/templates/TemplateHeader.astro";
+import { requireCatalogEntry, type CatalogEntries } from "../i18n/catalog-schema";
+import type { LocaleDefinition, LocaleRegistry } from "../i18n/locale-registry";
+import { localePath } from "../i18n/locale-url";
+import type { TemplateId } from "../templates/registry";
+import { templateHref, templatePath } from "../templates/routes";
+import type { ThemePresetId } from "../themes/registry";
+import BaseLayout from "./BaseLayout.astro";
+
+/** Chrome for business template previews: sample brand header and footer, preview notice and style switcher. */
+interface Props {
+  siteUrl: string;
+  locale: LocaleDefinition;
+  registry: LocaleRegistry;
+  common: CatalogEntries;
+  template: TemplateId;
+  style: ThemePresetId;
+  /** Item slug for item pages, so language and style links stay on the same item. */
+  slug?: string | undefined;
+  title: string;
+  description: string;
+  brand: string;
+  navLabel: string;
+  nav: readonly TemplateNavItem[];
+  action?: TemplateNavItem | undefined;
+  footerNote: string;
+  footerAddress: string;
+  announcement?: string | undefined;
+}
+
+const {
+  siteUrl, locale, registry, common, template, style, slug, title, description,
+  brand, navLabel, nav, action, footerNote, footerAddress, announcement,
+} = Astro.props;
+const homeHref = templateHref(locale.code, template, style);
+const pageHref = localePath(locale.code, templatePath(template, slug));
+const allHref = localePath(locale.code, "templates");
+---
+
+<BaseLayout
+  siteUrl={siteUrl}
+  locale={locale}
+  registry={registry}
+  common={common}
+  title={title}
+  description={description}
+  indexable={false}
+  themePreset={style}
+>
+  <div class={`template-site template-site--${template}`}>
+    <p class="template-preview-bar">
+      <span>{requireCatalogEntry(common, "templates_preview_notice")}</span>
+      <a href={allHref}>{requireCatalogEntry(common, "templates_all")}</a>
+    </p>
+    {announcement ? <p class="template-announcement">{announcement}</p> : null}
+    <TemplateHeader
+      brand={brand}
+      homeHref={homeHref}
+      navLabel={navLabel}
+      items={nav}
+      action={action}
+      menuLabel={requireCatalogEntry(common, "menu")}
+      languageLabel={requireCatalogEntry(common, "language")}
+      locale={locale}
+      registry={registry}
+      currentPath={templatePath(template, slug)}
+    />
+    <main id="main" class="template-main">
+      <slot />
+    </main>
+    <TemplateFooter
+      brand={brand}
+      homeHref={homeHref}
+      note={footerNote}
+      address={footerAddress}
+      navLabel={navLabel}
+      items={nav}
+      sampleNotice={requireCatalogEntry(common, "templates_sample_notice")}
+    />
+    <StyleDock
+      href={pageHref}
+      current={style}
+      label={requireCatalogEntry(common, "templates_style_label")}
+      allLabel={requireCatalogEntry(common, "templates_all")}
+      allHref={allHref}
+    />
+  </div>
+</BaseLayout>
+
+<script>
+  // Preview forms collect nothing: their inputs have no names, and submitting only highlights the notice.
+  for (const form of document.querySelectorAll<HTMLFormElement>("form[data-demo-form]")) {
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      form.querySelector(".form-note")?.classList.add("form-note--shown");
+    });
+  }
+</script>

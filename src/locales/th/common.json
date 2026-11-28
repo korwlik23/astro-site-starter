@@ -46,5 +46,16 @@
   "theme_mosaic_summary": "ทั้งหน้าเป็นกระดาน bento ของบล็อกสีสด ไม่มี section เรียงซ้อนกัน",
   "theme_duo_summary": "แบ่งจอสองฝั่ง ฝั่งหนึ่งค้างเนื้อหาหลักไว้ อีกฝั่งเลื่อนดูรายละเอียด",
   "theme_atlas_summary": "เลย์เอาต์แบบคลังความรู้ มีเมนูข้างค้างไว้และหัวเรื่องเซอริฟ",
-  "theme_console_summary": "ทุก section เป็นหน้าต่าง terminal ตัวอักษร monospace พรอมต์สีอำพัน โหมดมืดแบบจอเรืองแสง"
+  "theme_console_summary": "ทุก section เป็นหน้าต่าง terminal ตัวอักษร monospace พรอมต์สีอำพัน โหมดมืดแบบจอเรืองแสง",
+  "templates_eyebrow": "เทมเพลตตามธุรกิจ",
+  "templates_title": "เริ่มจากเว็บที่ออกแบบมาสำหรับธุรกิจของคุณ",
+  "templates_summary": "แต่ละเทมเพลตมีหน้าและ section เฉพาะสำหรับธุรกิจประเภทนั้น พร้อมเนื้อหาตัวอย่าง และใช้ได้กับทุกสไตล์ของเว็บ",
+  "templates_all": "เทมเพลตทั้งหมด",
+  "templates_open": "เปิดเทมเพลต",
+  "templates_default_style": "เปิดด้วยสไตล์ {style}",
+  "templates_pages": "หน้า",
+  "templates_style_label": "สไตล์เว็บ",
+  "templates_preview_notice": "ตัวอย่างเทมเพลต ใช้เนื้อหาสมมติ",
+  "templates_sample_notice": "ธุรกิจสมมติสำหรับตัวอย่างเทมเพลต",
+  "templates_demo_form": "ฟอร์มตัวอย่าง: ข้อมูลจะไม่ถูกส่งไปที่ใด"
 }

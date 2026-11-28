@@ -27,3 +27,8 @@
 @import "./layouts/mosaic.css";
 @import "./layouts/console.css";
 @import "./sections/theme-gallery.css";
+@import "./templates/base.css";
+@import "./templates/shop.css";
+@import "./templates/estate.css";
+@import "./templates/restaurant.css";
+@import "./templates/services.css";

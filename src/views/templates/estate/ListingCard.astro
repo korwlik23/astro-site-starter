@@ -1,0 +1,31 @@
+---
+import Price from "../../../components/templates/Price.astro";
+import TemplateArt from "../../../components/templates/TemplateArt.astro";
+import { estateCopy, type EstateListing } from "../../../templates/estate/sample";
+import { fill, formatNumber, pick, type L, type TemplateLocale } from "../../../templates/localized";
+
+interface Props { listing: EstateListing; href: string; lang: TemplateLocale }
+const { listing, href, lang } = Astro.props;
+const t = (text: L) => pick(text, lang);
+const copy = estateCopy.results;
+---
+
+<article class="listing-card">
+  <div class="listing-card__media">
+    <TemplateArt kind={listing.art} tone={listing.tone} ratio="wide" />
+    <p class="listing-card__tags">
+      <span class="badge">{t(estateCopy.dealBadge[listing.deal])}</span>
+      {listing.featured ? <span class="badge badge--sale">{t(copy.featured)}</span> : null}
+    </p>
+  </div>
+  <div class="listing-card__body">
+    <Price amount={listing.price} locale={lang} suffix={listing.deal === "rent" ? t(copy.perMonth) : undefined} />
+    <h3 class="listing-card__title"><a href={href}>{t(listing.title)}</a></h3>
+    <p class="listing-card__area">{t(listing.area)} · {t(estateCopy.types[listing.type])}</p>
+    <ul class="listing-facts">
+      <li>{fill(t(copy.beds), { n: listing.beds })}</li>
+      <li>{fill(t(copy.baths), { n: listing.baths })}</li>
+      <li>{fill(t(copy.sqm), { n: formatNumber(listing.sqm, lang) })}</li>
+    </ul>
+  </div>
+</article>

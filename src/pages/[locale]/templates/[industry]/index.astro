@@ -1,0 +1,38 @@
+---
+import { APIRequestError, LocaleRegistryUnavailableError } from "../../../../api/errors";
+import { LocaleNotAvailableError } from "../../../../i18n/availability";
+import EstateHomeView from "../../../../views/templates/estate/EstateHomeView.astro";
+import RestaurantHomeView from "../../../../views/templates/restaurant/RestaurantHomeView.astro";
+import ServicesHomeView from "../../../../views/templates/services/ServicesHomeView.astro";
+import ShopHomeView from "../../../../views/templates/shop/ShopHomeView.astro";
+import { loadTemplatePage, type TemplatePageData } from "../../../../views/templates/load-template-page";
+import { ThemeGalleryNotFoundError } from "../../../../views/themes/load-gallery-page";
+
+export const prerender = false;
+
+let page: TemplatePageData | undefined;
+let errorMessage = "";
+try {
+  page = await loadTemplatePage(Astro.params.locale ?? "", Astro.params.industry ?? "", Astro.url);
+  Astro.response.headers.set("x-robots-tag", "noindex, nofollow");
+  Astro.response.headers.set("cache-control", "no-store");
+} catch (error) {
+  if (error instanceof ThemeGalleryNotFoundError || error instanceof LocaleNotAvailableError) {
+    Astro.response.status = 404;
+    errorMessage = "Not found";
+  } else if (error instanceof LocaleRegistryUnavailableError || error instanceof APIRequestError) {
+    Astro.response.status = 503;
+    Astro.response.headers.set("cache-control", "no-store");
+    errorMessage = "Service unavailable";
+  } else {
+    throw error;
+  }
+}
+const id = page?.template.id;
+---
+
+{page === undefined ? <main><h1>{errorMessage}</h1></main>
+  : id === "shop" ? <ShopHomeView page={page} />
+  : id === "estate" ? <EstateHomeView page={page} />
+  : id === "restaurant" ? <RestaurantHomeView page={page} />
+  : <ServicesHomeView page={page} />}

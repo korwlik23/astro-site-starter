@@ -1,0 +1,28 @@
+---
+import { listThemePresets, type ThemePresetId } from "../../themes/registry";
+
+interface Props {
+  /** Page URL without query; each style link adds ?style=. */
+  href: string;
+  current: ThemePresetId;
+  label: string;
+  allLabel: string;
+  allHref: string;
+}
+
+const { href, current, label, allLabel, allHref } = Astro.props;
+---
+
+<nav class="theme-dock" aria-label={label}>
+  <a class="theme-dock__all" href={allHref}>{allLabel}</a>
+  <ul>
+    {listThemePresets().map((preset) => (
+      <li>
+        <a href={`${href}?style=${preset.id}`} aria-current={preset.id === current ? "page" : undefined}>
+          <span class="theme-dock__swatch" data-theme-preset={preset.id} aria-hidden="true"></span>
+          {preset.name}
+        </a>
+      </li>
+    ))}
+  </ul>
+</nav>

@@ -1,0 +1,151 @@
+---
+import SectionHeading from "../../../components/sections/SectionHeading.astro";
+import TemplateArt from "../../../components/templates/TemplateArt.astro";
+import { localePath } from "../../../i18n/locale-url";
+import TemplateLayout from "../../../layouts/TemplateLayout.astro";
+import {
+  estateAgents,
+  estateAreas,
+  estateCopy,
+  estateListings,
+  type EstateDeal,
+  type EstateType,
+} from "../../../templates/estate/sample";
+import { fill } from "../../../templates/localized";
+import { getTemplate } from "../../../templates/registry";
+import { templatePath } from "../../../templates/routes";
+import type { TemplatePageData } from "../load-template-page";
+import ListingCard from "./ListingCard.astro";
+import { estateChrome } from "./estate-chrome";
+
+interface Props { page: TemplatePageData }
+const { page } = Astro.props;
+const { lang, t, home, listing: listingHref, layout } = estateChrome(page);
+const copy = estateCopy;
+
+// Filters come from the query string; unknown values are ignored rather than trusted.
+const deals = ["sale", "rent"] as const satisfies readonly EstateDeal[];
+const types = ["condo", "house", "townhouse", "villa"] as const satisfies readonly EstateType[];
+const bedOptions = [1, 2, 3, 4] as const;
+const oneOf = <T extends string>(values: readonly T[], value: string | null): T | undefined =>
+  values.find((item) => item === value);
+const deal = oneOf(deals, page.query.get("deal"));
+const type = oneOf(types, page.query.get("type"));
+const area = estateAreas.find((item) => item.id === page.query.get("area"));
+const beds = bedOptions.find((value) => String(value) === page.query.get("beds"));
+const filtered = Boolean(deal ?? type ?? area ?? beds);
+const results = estateListings.filter((item) =>
+  (deal === undefined || item.deal === deal) &&
+  (type === undefined || item.type === type) &&
+  (area === undefined || item.areaId === area.id) &&
+  (beds === undefined || item.beds >= beds));
+const formAction = localePath(page.locale.code, templatePath("estate"));
+const keepStyle = page.style !== getTemplate("estate").defaultStyle;
+---
+
+<TemplateLayout {...layout} title={t(copy.hero.title)} description={t(copy.hero.summary)}>
+  <section class="estate-hero" aria-labelledby="estate-title">
+    <div class="container estate-hero__inner">
+      <div class="estate-hero__copy">
+        <p class="eyebrow">{t(copy.hero.eyebrow)}</p>
+        <h1 id="estate-title" class="display estate-hero__title">{t(copy.hero.title)}</h1>
+        <p class="estate-hero__summary">{t(copy.hero.summary)}</p>
+      </div>
+      <TemplateArt kind="house" tone={1} ratio="wide" class="estate-hero__art" />
+      <form class="estate-search" method="get" action={`${formAction}#listings`} role="search" aria-label={t(copy.search.label)}>
+        {keepStyle ? <input type="hidden" name="style" value={page.style} /> : null}
+        <fieldset class="estate-search__deal">
+          <legend class="visually-hidden">{t(copy.search.deal)}</legend>
+          <label class="segmented"><input type="radio" name="deal" value="" checked={deal === undefined} /><span>{t(copy.search.any)}</span></label>
+          {deals.map((value) => (
+            <label class="segmented"><input type="radio" name="deal" value={value} checked={deal === value} /><span>{t(copy.deals[value])}</span></label>
+          ))}
+        </fieldset>
+        <label class="field">
+          <span class="field__label">{t(copy.search.type)}</span>
+          <select class="field__input" name="type">
+            <option value="">{t(copy.search.any)}</option>
+            {types.map((value) => <option value={value} selected={type === value}>{t(copy.types[value])}</option>)}
+          </select>
+        </label>
+        <label class="field">
+          <span class="field__label">{t(copy.search.area)}</span>
+          <select class="field__input" name="area">
+            <option value="">{t(copy.search.any)}</option>
+            {estateAreas.map((item) => <option value={item.id} selected={area?.id === item.id}>{t(item.name)}</option>)}
+          </select>
+        </label>
+        <label class="field">
+          <span class="field__label">{t(copy.search.beds)}</span>
+          <select class="field__input" name="beds">
+            <option value="">{t(copy.search.any)}</option>
+            {bedOptions.map((value) => <option value={value} selected={beds === value}>{fill(t(copy.search.bedsMin), { n: value })}</option>)}
+          </select>
+        </label>
+        <button class="action action--primary estate-search__submit" type="submit">{t(copy.search.submit)}</button>
+      </form>
+    </div>
+  </section>
+
+  <section id="listings" class="template-section" aria-labelledby="listings-title">
+    <div class="container">
+      <div class="shop-products__head">
+        <SectionHeading id="listings-title" eyebrow={t(copy.results.eyebrow)} title={t(copy.results.title)} />
+        <p class="shop-products__count" aria-live="polite">
+          {fill(t(copy.results.count), { n: results.length })}
+          {filtered ? <a href={home({}, "#listings")}>{t(copy.search.reset)}</a> : null}
+        </p>
+      </div>
+      {results.length > 0 ? (
+        <div class="listing-grid">
+          {results.map((item) => <ListingCard listing={item} href={listingHref(item.slug)} lang={lang} />)}
+        </div>
+      ) : (
+        <p class="empty-state">{t(copy.results.empty)}</p>
+      )}
+    </div>
+  </section>
+
+  <section id="areas" class="template-section" aria-labelledby="areas-title">
+    <div class="container">
+      <SectionHeading id="areas-title" eyebrow={t(copy.areas.eyebrow)} title={t(copy.areas.title)} />
+      <ul class="area-grid">
+        {estateAreas.map((item) => (
+          <li>
+            <a class="area-tile" href={home({ area: item.id }, "#listings")}>
+              <TemplateArt kind={item.art} tone={item.tone} />
+              <span class="area-tile__name">{t(item.name)}</span>
+              <span class="area-tile__count">{fill(t(copy.areas.count), { n: estateListings.filter((listing) => listing.areaId === item.id).length })}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="template-section template-band" aria-labelledby="why-title">
+    <div class="container">
+      <SectionHeading id="why-title" eyebrow={t(copy.why.eyebrow)} title={t(copy.why.title)} />
+      <ol class="numbered-grid">
+        {copy.why.items.map((item) => <li><h3>{t(item.title)}</h3><p>{t(item.body)}</p></li>)}
+      </ol>
+    </div>
+  </section>
+
+  <section id="agents" class="template-section" aria-labelledby="agents-title">
+    <div class="container">
+      <SectionHeading id="agents-title" eyebrow={t(copy.agents.eyebrow)} title={t(copy.agents.title)} />
+      <ul class="person-grid">
+        {estateAgents.map((agent, index) => (
+          <li class="person-card">
+            <TemplateArt kind="person" tone={((index + 1) % 4) as 0 | 1 | 2 | 3} class="person-card__art" />
+            <h3>{t(agent.name)}</h3>
+            <p class="person-card__role">{t(agent.role)}</p>
+            <p class="person-card__meta">{t(agent.languages)} · {fill(t(copy.agents.deals), { n: agent.deals })}</p>
+            <a class="action action--secondary" href={`tel:${agent.phone.replaceAll(" ", "")}`}>{t(copy.agents.call)} <bdi dir="ltr">{agent.phone}</bdi></a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</TemplateLayout>

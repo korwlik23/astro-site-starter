@@ -46,5 +46,16 @@
   "theme_mosaic_summary": "The whole page is one bento board of bright tiles, with no stacked sections.",
   "theme_duo_summary": "Split screen: the story stays pinned on one side while the detail scrolls on the other.",
   "theme_atlas_summary": "A knowledge-base layout with a fixed side menu and serif headings.",
-  "theme_console_summary": "Every section is a terminal window. Monospace type, amber prompt, phosphor dark mode."
+  "theme_console_summary": "Every section is a terminal window. Monospace type, amber prompt, phosphor dark mode.",
+  "templates_eyebrow": "Business templates",
+  "templates_title": "Start from a site built for your business",
+  "templates_summary": "Each template has its own pages and sections for one kind of business, filled with sample content. Every template works with all site styles.",
+  "templates_all": "All templates",
+  "templates_open": "Open template",
+  "templates_default_style": "Opens in the {style} style",
+  "templates_pages": "Pages",
+  "templates_style_label": "Site style",
+  "templates_preview_notice": "Template preview with sample content",
+  "templates_sample_notice": "Sample business for the template preview",
+  "templates_demo_form": "Preview form: nothing is sent."
 }

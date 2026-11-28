@@ -1,0 +1,65 @@
+---
+import type { LocaleDefinition, LocaleRegistry } from "../../i18n/locale-registry";
+import LanguageSwitcher from "../site/LanguageSwitcher.astro";
+
+export interface TemplateNavItem { label: string; href: string }
+
+interface Props {
+  brand: string;
+  homeHref: string;
+  navLabel: string;
+  items: readonly TemplateNavItem[];
+  action?: TemplateNavItem | undefined;
+  menuLabel: string;
+  languageLabel: string;
+  locale: LocaleDefinition;
+  registry: LocaleRegistry;
+  currentPath: string;
+}
+
+const { brand, homeHref, navLabel, items, action, menuLabel, languageLabel, locale, registry, currentPath } = Astro.props;
+---
+
+<header class="site-header site-header--bar template-header">
+  <div class="site-header__inner container">
+    <a class="brand" href={homeHref}>
+      <span class="brand-mark" aria-hidden="true"><span class="brand-mark__dot"></span></span>
+      <span class="brand__name">{brand}</span>
+    </a>
+    <nav class="desktop-navigation" aria-label={navLabel}>
+      <ul>{items.map((item) => <li><a href={item.href}>{item.label}</a></li>)}</ul>
+    </nav>
+    {action ? <a class="action action--primary template-header__action" href={action.href}>{action.label}</a> : null}
+    <LanguageSwitcher locale={locale} registry={registry} label={languageLabel} currentPath={currentPath} />
+    <details class="mobile-navigation" data-mobile-navigation>
+      <summary>
+        <span class="mobile-navigation__icon" aria-hidden="true"></span>
+        {menuLabel}
+      </summary>
+      <div class="mobile-navigation__panel">
+        <nav class="mobile-navigation__primary" aria-label={navLabel}>
+          <ul>
+            {items.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+            {action ? <li><a href={action.href}>{action.label}</a></li> : null}
+          </ul>
+        </nav>
+        <LanguageSwitcher locale={locale} registry={registry} label={languageLabel} currentPath={currentPath} placement="panel" />
+      </div>
+    </details>
+  </div>
+</header>
+
+<script>
+  for (const element of document.querySelectorAll("[data-mobile-navigation]")) {
+    if (!(element instanceof HTMLDetailsElement)) continue;
+    const summary = element.querySelector("summary");
+    element.addEventListener("click", (event) => {
+      if ((event.target as Element).closest("a")) element.open = false;
+    });
+    element.addEventListener("keydown", (event) => {
+      if (event.key !== "Escape" || !element.open) return;
+      element.open = false;
+      summary?.focus();
+    });
+  }
+</script>

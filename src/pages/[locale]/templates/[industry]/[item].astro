@@ -1,0 +1,42 @@
+---
+import { APIRequestError, LocaleRegistryUnavailableError } from "../../../../api/errors";
+import { LocaleNotAvailableError } from "../../../../i18n/availability";
+import { findEstateListing, type EstateListing } from "../../../../templates/estate/sample";
+import { findShopProduct, type ShopProduct } from "../../../../templates/shop/sample";
+import EstateListingView from "../../../../views/templates/estate/EstateListingView.astro";
+import ShopProductView from "../../../../views/templates/shop/ShopProductView.astro";
+import { loadTemplatePage, type TemplatePageData } from "../../../../views/templates/load-template-page";
+import { ThemeGalleryNotFoundError } from "../../../../views/themes/load-gallery-page";
+
+export const prerender = false;
+
+let page: TemplatePageData | undefined;
+let product: ShopProduct | undefined;
+let listing: EstateListing | undefined;
+let errorMessage = "";
+try {
+  page = await loadTemplatePage(Astro.params.locale ?? "", Astro.params.industry ?? "", Astro.url);
+  const slug = Astro.params.item ?? "";
+  if (page.template.id === "shop") product = findShopProduct(slug);
+  if (page.template.id === "estate") listing = findEstateListing(slug);
+  if (product === undefined && listing === undefined) throw new ThemeGalleryNotFoundError();
+  Astro.response.headers.set("x-robots-tag", "noindex, nofollow");
+  Astro.response.headers.set("cache-control", "no-store");
+} catch (error) {
+  page = undefined;
+  if (error instanceof ThemeGalleryNotFoundError || error instanceof LocaleNotAvailableError) {
+    Astro.response.status = 404;
+    errorMessage = "Not found";
+  } else if (error instanceof LocaleRegistryUnavailableError || error instanceof APIRequestError) {
+    Astro.response.status = 503;
+    Astro.response.headers.set("cache-control", "no-store");
+    errorMessage = "Service unavailable";
+  } else {
+    throw error;
+  }
+}
+---
+
+{page !== undefined && product !== undefined ? <ShopProductView page={page} product={product} />
+  : page !== undefined && listing !== undefined ? <EstateListingView page={page} listing={listing} />
+  : <main><h1>{errorMessage}</h1></main>}
