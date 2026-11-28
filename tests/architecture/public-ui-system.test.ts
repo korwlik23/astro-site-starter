@@ -100,8 +100,9 @@ describe("public UI system boundary", () => {
     let hiddenNavigation = 0;
     for (const file of files) {
       const name = relative(process.cwd(), file).replaceAll("\\", "/");
-      // Palettes live only in the token layer: the base tokens and one file per theme preset.
-      if (name === "src/styles/tokens.css" || /^src\/styles\/themes\/[a-z]+\.css$/.test(name)) continue;
+      // Palettes live only in the token layer: the base tokens, one file per theme preset and
+      // one per business template brand.
+      if (name === "src/styles/tokens.css" || /^src\/styles\/(?:themes|brands)\/[a-z]+\.css$/.test(name)) continue;
       const source = await readFile(file, "utf8");
       const actual = collectVisualViolations(source).length;
       const allowed = legacyVisualDebt[name] ?? 0;

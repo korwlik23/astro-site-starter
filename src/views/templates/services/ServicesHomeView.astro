@@ -1,7 +1,5 @@
 ---
-import CheckIcon from "../../../components/sections/CheckIcon.astro";
-import SectionHeading from "../../../components/sections/SectionHeading.astro";
-import TemplateArt from "../../../components/templates/TemplateArt.astro";
+import Photo from "../../../components/templates/Photo.astro";
 import { requireCatalogEntry } from "../../../i18n/catalog-schema";
 import TemplateLayout from "../../../layouts/TemplateLayout.astro";
 import { formatBaht, pick, templateLocale, type L } from "../../../templates/localized";
@@ -22,154 +20,163 @@ const layout = {
   common: page.common,
   template: "services" as const,
   style: page.style,
+  header: "bar" as const,
   brand: t(servicesBrand),
   navLabel: t(copy.nav.label),
   nav: [
-    { label: t(copy.nav.services), href: home("#services") },
+    { label: t(copy.nav.services), href: home("#treatments") },
     { label: t(copy.nav.team), href: home("#team") },
-    { label: t(copy.nav.pricing), href: home("#pricing") },
+    { label: t(copy.nav.pricing), href: home("#plans") },
     { label: t(copy.nav.faq), href: home("#faq") },
   ],
-  action: { label: t(copy.action), href: home("#booking") },
+  action: { label: t(copy.action), href: home("#book") },
   footerNote: t(copy.footer.note),
-  footerAddress: t(copy.footer.address),
+  footerColumns: [
+    { title: t(copy.footer.visit), lines: [t(copy.footer.address)] },
+    { title: t(copy.footer.contact), lines: [t(copy.footer.phone), t(copy.footer.line)] },
+  ],
+  announcement: t(copy.utility),
 };
 ---
 
 <TemplateLayout {...layout} title={t(copy.hero.title)} description={t(copy.hero.summary)}>
-  <section class="clinic-hero" aria-labelledby="clinic-title">
-    <div class="container clinic-hero__inner">
-      <div class="clinic-hero__copy">
-        <p class="eyebrow">{t(copy.hero.eyebrow)}</p>
-        <h1 id="clinic-title" class="display clinic-hero__title">{t(copy.hero.title)}</h1>
-        <p class="clinic-hero__summary">{t(copy.hero.summary)}</p>
-        <div class="action-row">
-          <a class="action action--primary" href={home("#booking")}>{t(copy.action)}<span class="arrow" aria-hidden="true">→</span></a>
-          <a class="action action--secondary" href={home("#services")}>{t(copy.hero.secondary)}</a>
+  <section class="care-hero" aria-labelledby="clinic-title">
+    <div class="container care-hero__inner">
+      <div class="care-hero__text">
+        <p class="care-hero__where">{t(copy.hero.eyebrow)}</p>
+        <h1 id="clinic-title" class="care-hero__title">{t(copy.hero.title)}</h1>
+        <p class="care-hero__summary">{t(copy.hero.summary)}</p>
+        <div class="care-hero__actions">
+          <a class="care-button" href={home("#book")}>{t(copy.action)}</a>
+          <a class="care-button care-button--quiet" href={home("#treatments")}>{t(copy.hero.secondary)}</a>
         </div>
-        <p class="clinic-hero__rating"><span aria-hidden="true">★★★★★</span> {t(copy.hero.rating)}</p>
+        <p class="care-hero__rating"><span aria-hidden="true">★★★★★</span> {t(copy.hero.rating)}</p>
       </div>
-      <div class="clinic-hero__panel">
-        <TemplateArt kind="tooth" tone={0} ratio="wide" class="clinic-hero__art" />
-        <div class="clinic-slot">
-          <TemplateArt kind="calendar" tone={1} class="clinic-slot__icon" />
-          <div>
-            <p class="clinic-slot__label">{t(copy.hero.slotLabel)}</p>
-            <p class="clinic-slot__value">{t(copy.hero.slot)}</p>
-          </div>
-          <a class="action action--primary" href={home("#booking")}>{t(copy.booking.eyebrow)}</a>
-        </div>
-        <dl class="clinic-stats">
-          {copy.hero.stats.map((stat) => <div><dd>{stat.value}</dd><dt>{t(stat.label)}</dt></div>)}
-        </dl>
+      <div class="care-hero__visual">
+        <Photo id="services/clinic-hero" alt="" ratio="4 / 5" sizes="(min-width: 64rem) 42vw, 100vw" eager class="care-hero__photo" />
+        <p class="care-slot">
+          <span class="care-slot__label">{t(copy.hero.slotLabel)}</span>
+          <strong>{t(copy.hero.slot)}</strong>
+          <a href={home("#book")}>{t(copy.action)} →</a>
+        </p>
       </div>
+    </div>
+    <div class="container">
+      <dl class="care-stats">
+        {copy.hero.stats.map((stat) => <div><dt>{t(stat.label)}</dt><dd>{stat.value}</dd></div>)}
+      </dl>
     </div>
   </section>
 
-  <section id="services" class="template-section" aria-labelledby="services-title">
-    <div class="container">
-      <SectionHeading id="services-title" eyebrow={t(copy.services.eyebrow)} title={t(copy.services.title)} summary={t(copy.services.note)} />
-      <ul class="service-grid">
-        {clinicServices.map((service) => (
-          <li class="service-card">
-            <TemplateArt kind={service.art} tone={service.tone} class="service-card__icon" />
-            <h3>{t(service.name)}</h3>
-            <p>{t(service.description)}</p>
-            <p class="service-card__meta">
-              <span>{t(service.duration)}</span>
-              <span class="service-card__price">{service.from ? `${t(copy.services.from)} ` : ""}<bdi>{formatBaht(service.price, lang)}</bdi></span>
-            </p>
-          </li>
-        ))}
-      </ul>
+  <section id="treatments" class="care-section" aria-labelledby="treatments-title">
+    <div class="container care-prices">
+      <div class="care-prices__intro">
+        <h2 id="treatments-title" class="care-heading">{t(copy.services.title)}</h2>
+        <p>{t(copy.services.note)}</p>
+      </div>
+      <table class="care-table">
+        <thead>
+          <tr>
+            <th scope="col">{t(copy.table.treatment)}</th>
+            <th scope="col">{t(copy.table.time)}</th>
+            <th scope="col" class="care-table__price">{t(copy.table.price)}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {clinicServices.map((service) => (
+            <tr>
+              <th scope="row"><span class="care-table__name">{t(service.name)}</span><span class="care-table__desc">{t(service.description)}</span></th>
+              <td class="care-table__time">{t(service.duration)}</td>
+              <td class="care-table__price">
+                {service.from ? <span class="care-table__from">{t(copy.services.from)}</span> : null}
+                <bdi>{formatBaht(service.price, lang)}</bdi>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
     </div>
   </section>
 
-  <section class="template-section template-surface" aria-labelledby="process-title">
+  <section class="care-section care-section--tinted" aria-labelledby="process-title">
     <div class="container">
-      <SectionHeading id="process-title" eyebrow={t(copy.process.eyebrow)} title={t(copy.process.title)} />
-      <ol class="steps">
+      <h2 id="process-title" class="care-heading">{t(copy.process.title)}</h2>
+      <ol class="care-steps">
         {copy.process.steps.map((step) => <li><h3>{t(step.title)}</h3><p>{t(step.body)}</p></li>)}
       </ol>
+      <div class="care-tour">
+        <Photo id="services/clinic-room" alt="" ratio="3 / 2" sizes="(min-width: 64rem) 58vw, 100vw" class="care-tour__wide" />
+        <Photo id="services/clinic-consult" alt="" ratio="4 / 5" sizes="(min-width: 64rem) 28vw, 100vw" class="care-tour__tall" />
+        <div class="care-tour__text">
+          <h3>{t(copy.tour.title)}</h3>
+          <p>{t(copy.tour.body)}</p>
+        </div>
+      </div>
     </div>
   </section>
 
-  <section id="team" class="template-section" aria-labelledby="team-title">
+  <section id="team" class="care-section" aria-labelledby="team-title">
     <div class="container">
-      <SectionHeading id="team-title" eyebrow={t(copy.team.eyebrow)} title={t(copy.team.title)} />
-      <ul class="person-grid">
-        {clinicTeam.map((person, index) => (
-          <li class="person-card">
-            <TemplateArt kind="person" tone={((index + 2) % 4) as 0 | 1 | 2 | 3} class="person-card__art" />
-            <h3>{t(person.name)}</h3>
-            <p class="person-card__role">{t(person.role)}</p>
-            <p class="person-card__meta">{t(person.note)}</p>
-          </li>
-        ))}
-      </ul>
-    </div>
-  </section>
-
-  <section id="pricing" class="template-section template-surface" aria-labelledby="pricing-title">
-    <div class="container">
-      <SectionHeading id="pricing-title" eyebrow={t(copy.pricing.eyebrow)} title={t(copy.pricing.title)} align="center" />
-      <ul class="plan-grid">
-        {clinicPackages.map((plan) => (
-          <li class:list={["plan-card", { "plan-card--featured": plan.featured }]}>
-            {plan.featured ? <p class="badge">{t(copy.pricing.popular)}</p> : null}
-            <h3>{t(plan.name)}</h3>
-            <p class="plan-card__price"><bdi>{formatBaht(plan.price, lang)}</bdi><span>{t(plan.period)}</span></p>
-            <p class="plan-card__summary">{t(plan.summary)}</p>
-            <ul class="plan-card__list">
-              {plan.includes.map((item) => <li><CheckIcon />{t(item)}</li>)}
-            </ul>
-            <a class:list={["action", plan.featured ? "action--primary" : "action--secondary"]} href={home("#booking")}>{t(copy.pricing.choose)}</a>
-          </li>
-        ))}
-      </ul>
-    </div>
-  </section>
-
-  <section class="template-section" aria-labelledby="patients-title">
-    <div class="container">
-      <SectionHeading id="patients-title" eyebrow={t(copy.testimonials.eyebrow)} title={t(copy.testimonials.title)} />
-      <ul class="quote-grid">
-        {copy.testimonials.items.map((item) => (
+      <h2 id="team-title" class="care-heading">{t(copy.team.title)}</h2>
+      <ul class="care-team">
+        {clinicTeam.map((person) => (
           <li>
-            <figure class="quote-card">
-              <p class="quote-card__stars" aria-hidden="true">★★★★★</p>
-              <blockquote><p>{t(item.quote)}</p></blockquote>
-              <figcaption><strong>{t(item.name)}</strong></figcaption>
-            </figure>
+            <Photo id={person.photo} alt="" ratio="4 / 5" sizes="(min-width: 64rem) 30vw, (min-width: 40rem) 45vw, 100vw" class="care-team__photo" />
+            <h3>{t(person.name)}</h3>
+            <p class="care-team__role">{t(person.role)}</p>
+            <p class="care-team__note">{t(person.note)}</p>
           </li>
         ))}
       </ul>
     </div>
   </section>
 
-  <section id="faq" class="template-section" aria-labelledby="clinic-faq-title">
-    <div class="container faq-split faq">
-      <SectionHeading id="clinic-faq-title" eyebrow={t(copy.faq.eyebrow)} title={t(copy.faq.title)} />
-      <div class="faq__list">
-        {copy.faq.items.map((item, index) => (
-          <details open={index === 0}>
-            <summary><span>{t(item.q)}</span><span class="faq__toggle" aria-hidden="true"></span></summary>
-            <p>{t(item.a)}</p>
-          </details>
+  <section id="plans" class="care-section care-section--tinted" aria-labelledby="plans-title">
+    <div class="container">
+      <h2 id="plans-title" class="care-heading">{t(copy.pricing.title)}</h2>
+      <div class="care-plans">
+        {clinicPackages.map((plan) => (
+          <article class:list={["care-plan", { "care-plan--featured": plan.featured }]}>
+            {plan.featured ? <p class="care-plan__flag">{t(copy.pricing.popular)}</p> : null}
+            <h3 class="care-plan__name">{t(plan.name)}</h3>
+            <p class="care-plan__price"><bdi>{formatBaht(plan.price, lang)}</bdi> <span>{t(plan.period)}</span></p>
+            <p class="care-plan__summary">{t(plan.summary)}</p>
+            <ul class="care-plan__list">{plan.includes.map((line) => <li>{t(line)}</li>)}</ul>
+            <a class:list={["care-button", { "care-button--quiet": !plan.featured }]} href={home("#book")}>{t(copy.pricing.choose)}</a>
+          </article>
         ))}
       </div>
     </div>
   </section>
 
-  <section id="booking" class="template-section template-band" aria-labelledby="booking-title">
-    <div class="container reserve">
-      <div>
-        <p class="eyebrow">{t(copy.booking.eyebrow)}</p>
-        <h2 id="booking-title" class="display template-section__title">{t(copy.booking.title)}</h2>
+  <section class="care-section" aria-labelledby="voices-title">
+    <div class="container">
+      <h2 id="voices-title" class="care-heading">{t(copy.testimonials.title)}</h2>
+      <ul class="care-voices">
+        {copy.testimonials.items.map((item) => (
+          <li><figure><blockquote><p>{t(item.quote)}</p></blockquote><figcaption>{t(item.name)}</figcaption></figure></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section id="faq" class="care-section care-section--tinted" aria-labelledby="faq-title">
+    <div class="container care-faq">
+      <h2 id="faq-title" class="care-heading">{t(copy.faq.title)}</h2>
+      <dl class="care-faq__list">
+        {copy.faq.items.map((item) => <div><dt>{t(item.q)}</dt><dd>{t(item.a)}</dd></div>)}
+      </dl>
+    </div>
+  </section>
+
+  <section id="book" class="care-book" aria-labelledby="book-title">
+    <div class="container care-book__inner">
+      <div class="care-book__text">
+        <h2 id="book-title" class="care-book__title">{t(copy.booking.title)}</h2>
         <p>{t(copy.booking.body)}</p>
       </div>
-      <form class="form-grid form-card" data-demo-form>
-        <label class="field field--wide">
+      <form class="care-book__form" data-demo-form>
+        <label class="field">
           <span class="field__label">{t(copy.booking.treatment)}</span>
           <select class="field__input">{clinicServices.map((service) => <option>{t(service.name)}</option>)}</select>
         </label>
@@ -182,9 +189,9 @@ const layout = {
         </label>
         <label class="field"><span class="field__label">{t(copy.booking.date)}</span><input class="field__input" type="date" required /></label>
         <label class="field"><span class="field__label">{t(copy.booking.name)}</span><input class="field__input" type="text" autocomplete="name" required /></label>
-        <label class="field"><span class="field__label">{t(copy.booking.phone)}</span><input class="field__input" type="text" autocomplete="tel" required /></label>
-        <button class="action action--primary field--wide" type="submit">{t(copy.booking.submit)}</button>
-        <p class="form-note field--wide" role="status">{requireCatalogEntry(page.common, "templates_demo_form")}</p>
+        <label class="field care-book__wide"><span class="field__label">{t(copy.booking.phone)}</span><input class="field__input" type="text" autocomplete="tel" required /></label>
+        <button class="care-button care-book__wide" type="submit">{t(copy.booking.submit)}</button>
+        <p class="form-note care-book__wide" role="status">{requireCatalogEntry(page.common, "templates_demo_form")}</p>
       </form>
     </div>
   </section>

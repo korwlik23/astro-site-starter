@@ -1,5 +1,5 @@
-import type { ArtKind, ArtTone } from "../../components/templates/art-glyphs";
 import type { L } from "../localized";
+import type { TemplateMediaId } from "../media";
 
 export type ShopCategoryId = "ceramics" | "textiles" | "lighting" | "kitchen";
 
@@ -7,8 +7,7 @@ export interface ShopCategory {
   id: ShopCategoryId;
   name: L;
   blurb: L;
-  art: ArtKind;
-  tone: ArtTone;
+  photo: TemplateMediaId;
 }
 
 export interface ShopProduct {
@@ -22,8 +21,7 @@ export interface ShopProduct {
   rating: number;
   reviews: number;
   badge?: "new" | "bestseller";
-  art: ArtKind;
-  tone: ArtTone;
+  photo: TemplateMediaId;
   colors: readonly L[];
   details: readonly L[];
 }
@@ -113,17 +111,35 @@ export const shopCopy = {
     related: { en: "You may also like", th: "สินค้าที่คุณอาจชอบ" },
     save: { en: "Save {amount}", th: "ประหยัด {amount}" },
   },
+  story: {
+    eyebrow: { en: "The studios", th: "สตูดิโอของเรา" },
+    title: { en: "Thrown, woven and folded by hand in the north", th: "ปั้น ทอ และพับด้วยมือ จากภาคเหนือ" },
+    body: {
+      en: "We work with fourteen family studios in Lampang, Nan and Chiang Mai. Each piece is made in a short run, so glazes and weaves vary a little from batch to batch. That is the point.",
+      th: "เราทำงานกับสตูดิโอครอบครัว 14 แห่งในลำปาง น่าน และเชียงใหม่ ทุกชิ้นผลิตทีละน้อย สีเคลือบและลายทอจึงต่างกันเล็กน้อยในแต่ละรอบ และนั่นคือเสน่ห์ของมัน",
+    },
+    link: { en: "Meet the makers", th: "รู้จักช่างฝีมือ" },
+    facts: [
+      { value: "14", label: { en: "family studios", th: "สตูดิโอครอบครัว" } },
+      { value: "3", label: { en: "northern provinces", th: "จังหวัดภาคเหนือ" } },
+      { value: "0", label: { en: "plastic in our packing", th: "พลาสติกในกล่องพัสดุ" } },
+    ],
+  },
   footer: {
     note: { en: "Homeware from small Thai studios, since 2019.", th: "ของแต่งบ้านจากสตูดิโอไทยขนาดเล็ก ตั้งแต่ปี 2019" },
     address: { en: "12 Nimman Soi 9, Chiang Mai", th: "12 นิมมานซอย 9 เชียงใหม่" },
+    visit: { en: "Showroom", th: "หน้าร้าน" },
+    hours: { en: "Tue–Sun, 10:00–18:00", th: "อังคาร–อาทิตย์ 10:00–18:00" },
+    help: { en: "Help", th: "ช่วยเหลือ" },
+    contact: { en: "LINE @threadandclay", th: "LINE @threadandclay" },
   },
 } as const;
 
 export const shopCategories: readonly ShopCategory[] = [
-  { id: "ceramics", name: { en: "Ceramics", th: "เซรามิก" }, blurb: { en: "Mugs, bowls and plates", th: "แก้ว ชาม และจาน" }, art: "bowl", tone: 0 },
-  { id: "textiles", name: { en: "Textiles", th: "ผ้า" }, blurb: { en: "Linen and hand-woven cotton", th: "ลินินและผ้าฝ้ายทอมือ" }, art: "throw", tone: 1 },
-  { id: "lighting", name: { en: "Lighting", th: "โคมไฟ" }, blurb: { en: "Paper, rattan and clay", th: "กระดาษ หวาย และดินเผา" }, art: "pendant", tone: 2 },
-  { id: "kitchen", name: { en: "Kitchen", th: "ครัว" }, blurb: { en: "Wood, coffee and serving", th: "ไม้ กาแฟ และของเสิร์ฟ" }, art: "dripper", tone: 3 },
+  { id: "ceramics", name: { en: "Ceramics", th: "เซรามิก" }, blurb: { en: "Mugs, bowls and plates", th: "แก้ว ชาม และจาน" }, photo: "shop/serving-bowl" },
+  { id: "textiles", name: { en: "Textiles", th: "ผ้า" }, blurb: { en: "Linen and hand-woven cotton", th: "ลินินและผ้าฝ้ายทอมือ" }, photo: "shop/linen-throw" },
+  { id: "lighting", name: { en: "Lighting", th: "โคมไฟ" }, blurb: { en: "Paper, rattan and clay", th: "กระดาษ หวาย และดินเผา" }, photo: "shop/paper-pendant" },
+  { id: "kitchen", name: { en: "Kitchen", th: "ครัว" }, blurb: { en: "Wood, coffee and serving", th: "ไม้ กาแฟ และของเสิร์ฟ" }, photo: "shop/pour-over-set" },
 ];
 
 const handmadeNote: L = { en: "Handmade, so each piece varies slightly", th: "ทำมือ แต่ละชิ้นจึงต่างกันเล็กน้อย" };
@@ -142,8 +158,7 @@ export const shopProducts: readonly ShopProduct[] = [
     rating: 4.9,
     reviews: 412,
     badge: "bestseller",
-    art: "mug",
-    tone: 0,
+    photo: "shop/stoneware-mug",
     colors: [{ en: "Oat", th: "สีข้าวโอ๊ต" }, { en: "Charcoal", th: "สีถ่าน" }, { en: "Sage", th: "สีเสจ" }],
     details: [{ en: "350 ml, 9 × 8 cm", th: "350 มล. ขนาด 9 × 8 ซม." }, { en: "Microwave and dishwasher safe", th: "เข้าไมโครเวฟและเครื่องล้างจานได้" }, handmadeNote],
   },
@@ -160,8 +175,7 @@ export const shopProducts: readonly ShopProduct[] = [
     compareAt: 2290,
     rating: 4.7,
     reviews: 186,
-    art: "throw",
-    tone: 1,
+    photo: "shop/linen-throw",
     colors: [{ en: "Natural", th: "สีธรรมชาติ" }, { en: "Rust", th: "สีสนิม" }],
     details: [{ en: "100% linen, 130 × 170 cm", th: "ลินิน 100% ขนาด 130 × 170 ซม." }, { en: "Machine wash cold", th: "ซักเครื่องด้วยน้ำเย็นได้" }],
   },
@@ -177,8 +191,7 @@ export const shopProducts: readonly ShopProduct[] = [
     price: 2450,
     rating: 4.8,
     reviews: 94,
-    art: "pendant",
-    tone: 2,
+    photo: "shop/paper-pendant",
     colors: [{ en: "White", th: "สีขาว" }, { en: "Natural", th: "สีธรรมชาติ" }],
     details: [{ en: "Ø 45 cm, 1.5 m cord", th: "Ø 45 ซม. สายยาว 1.5 ม." }, { en: "Bulb not included", th: "ไม่รวมหลอดไฟ" }],
   },
@@ -195,8 +208,7 @@ export const shopProducts: readonly ShopProduct[] = [
     rating: 4.9,
     reviews: 58,
     badge: "new",
-    art: "bowl",
-    tone: 3,
+    photo: "shop/serving-bowl",
     colors: [{ en: "Celadon", th: "สีเซลาดอน" }],
     details: [{ en: "Ø 24 cm, 7 cm deep", th: "Ø 24 ซม. ลึก 7 ซม." }, { en: "Dishwasher safe", th: "เข้าเครื่องล้างจานได้" }, handmadeNote],
   },
@@ -212,8 +224,7 @@ export const shopProducts: readonly ShopProduct[] = [
     price: 1290,
     rating: 4.6,
     reviews: 71,
-    art: "tray",
-    tone: 1,
+    photo: "shop/oak-tray",
     colors: [{ en: "Oak", th: "สีไม้โอ๊ค" }],
     details: [{ en: "45 × 30 × 4 cm", th: "45 × 30 × 4 ซม." }, { en: "Hand wash, re-oil yearly", th: "ล้างด้วยมือ ทาน้ำมันปีละครั้ง" }],
   },
@@ -229,8 +240,7 @@ export const shopProducts: readonly ShopProduct[] = [
     price: 790,
     rating: 4.7,
     reviews: 133,
-    art: "cushion",
-    tone: 0,
+    photo: "shop/woven-cushion",
     colors: [{ en: "Indigo", th: "สีคราม" }, { en: "Sand", th: "สีทราย" }, { en: "Terracotta", th: "สีอิฐ" }],
     details: [{ en: "50 × 50 cm", th: "50 × 50 ซม." }, { en: "Cover is machine washable", th: "ปลอกซักเครื่องได้" }, handmadeNote],
   },
@@ -247,8 +257,7 @@ export const shopProducts: readonly ShopProduct[] = [
     rating: 4.9,
     reviews: 27,
     badge: "new",
-    art: "lamp",
-    tone: 2,
+    photo: "shop/clay-table-lamp",
     colors: [{ en: "Terracotta", th: "สีอิฐ" }, { en: "Black clay", th: "ดินดำ" }],
     details: [{ en: "42 cm tall, Ø 28 cm shade", th: "สูง 42 ซม. โป๊ะ Ø 28 ซม." }, { en: "Inline switch, E27", th: "สวิตช์บนสาย ขั้ว E27" }],
   },
@@ -265,8 +274,7 @@ export const shopProducts: readonly ShopProduct[] = [
     compareAt: 1890,
     rating: 4.8,
     reviews: 165,
-    art: "dripper",
-    tone: 3,
+    photo: "shop/pour-over-set",
     colors: [{ en: "White", th: "สีขาว" }, { en: "Charcoal", th: "สีถ่าน" }],
     details: [{ en: "Fits size 02 filters", th: "ใช้กับกระดาษกรองเบอร์ 02" }, { en: "Carafe is heat-resistant glass", th: "โถเป็นแก้วทนความร้อน" }],
   },

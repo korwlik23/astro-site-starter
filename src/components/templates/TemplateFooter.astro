@@ -1,35 +1,39 @@
 ---
 import type { TemplateNavItem } from "./TemplateHeader.astro";
 
+export interface TemplateFooterColumn { title: string; lines: readonly string[] }
+
 interface Props {
   brand: string;
   homeHref: string;
   note: string;
-  address: string;
   navLabel: string;
   items: readonly TemplateNavItem[];
+  columns: readonly TemplateFooterColumn[];
   sampleNotice: string;
 }
 
-const { brand, homeHref, note, address, navLabel, items, sampleNotice } = Astro.props;
+const { brand, homeHref, note, navLabel, items, columns, sampleNotice } = Astro.props;
 const year = new Date().getFullYear();
 ---
 
-<footer class="site-footer template-footer">
-  <div class="site-footer__inner container template-footer__inner">
-    <div class="site-footer__brand">
-      <a class="brand" href={homeHref}>
-        <span class="brand-mark" aria-hidden="true"><span class="brand-mark__dot"></span></span>
-        <span class="brand__name">{brand}</span>
-      </a>
-      <p class="site-footer__note">{note}</p>
-      <p class="site-footer__note">{address}</p>
+<footer class="template-footer">
+  <div class="container template-footer__grid">
+    <div class="template-footer__brand">
+      <a class="template-wordmark template-footer__wordmark" href={homeHref}>{brand}</a>
+      <p>{note}</p>
     </div>
-    <nav class="template-footer__nav" aria-label={navLabel}>
+    {columns.map((column) => (
+      <div class="template-footer__column">
+        <h2>{column.title}</h2>
+        {column.lines.map((line) => <p>{line}</p>)}
+      </div>
+    ))}
+    <nav class="template-footer__column" aria-label={navLabel}>
       <ul>{items.map((item) => <li><a href={item.href}>{item.label}</a></li>)}</ul>
     </nav>
   </div>
-  <div class="site-footer__legal container">
+  <div class="container template-footer__legal">
     <p><bdi>© {year} {brand}</bdi> · {sampleNotice}</p>
   </div>
 </footer>

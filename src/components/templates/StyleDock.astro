@@ -1,21 +1,29 @@
 ---
-import { listThemePresets, type ThemePresetId } from "../../themes/registry";
+import { listThemePresets } from "../../themes/registry";
+import type { TemplateStyle } from "../../templates/registry";
 
 interface Props {
-  /** Page URL without query; each style link adds ?style=. */
+  /** Page URL without query; each site style link adds ?style=. */
   href: string;
-  current: ThemePresetId;
+  current: TemplateStyle;
   label: string;
+  brandLabel: string;
   allLabel: string;
   allHref: string;
 }
 
-const { href, current, label, allLabel, allHref } = Astro.props;
+const { href, current, label, brandLabel, allLabel, allHref } = Astro.props;
 ---
 
 <nav class="theme-dock" aria-label={label}>
   <a class="theme-dock__all" href={allHref}>{allLabel}</a>
   <ul>
+    <li>
+      <a href={href} aria-current={current === "brand" ? "page" : undefined}>
+        <span class="theme-dock__swatch theme-dock__swatch--brand" aria-hidden="true"></span>
+        {brandLabel}
+      </a>
+    </li>
     {listThemePresets().map((preset) => (
       <li>
         <a href={`${href}?style=${preset.id}`} aria-current={preset.id === current ? "page" : undefined}>

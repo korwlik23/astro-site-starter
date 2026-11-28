@@ -1,0 +1,57 @@
+/* Baan Saeng Kitchen (restaurant template, original look): a dark teak room by lamplight, saffron and chilli, Fraunces. */
+[data-template-brand="restaurant"] {
+  color-scheme: dark;
+  --color-canvas: #17120e;
+  --color-canvas-accent: #1f1914;
+  --color-surface: #211a15;
+  --color-surface-strong: #2c241d;
+  --color-text: #f1e7d6;
+  --color-text-muted: #b9a991;
+  --color-text-inverse: #17120e;
+  --color-border: #3a3028;
+  --color-border-strong: #8a7a66;
+  --color-action: #e0a94a;
+  --color-action-hover: #ecbd68;
+  --color-action-text: #e9b45a;
+  --color-action-soft: #3a2c17;
+  --color-on-action: #1a130b;
+  --color-accent: #d96a4f;
+  --color-accent-soft: #3b1d16;
+  --color-focus: #e9b45a;
+  --color-danger: #ff8f7a;
+  --color-danger-soft: #3b1d16;
+  --color-band: #efe4d1;
+  --color-on-band: #1d1712;
+  --color-on-band-muted: #5b4d3f;
+  --color-band-border: #cdbfa8;
+  --font-sans: "Newsreader", "Noto Serif Thai", Georgia, serif;
+  --font-display: "Fraunces", "Noto Serif Thai", Georgia, serif;
+  --eyebrow-font: "Instrument Sans", "IBM Plex Sans Thai", ui-sans-serif, sans-serif;
+  --display-weight: 500;
+  --display-tracking: -0.02em;
+  --display-transform: none;
+  --display-style: normal;
+  --eyebrow-tracking: 0.22em;
+  --eyebrow-transform: uppercase;
+  --text-lg: 1.2rem;
+  --line-tight: 1;
+  --radius-sm: 0;
+  --radius-md: 0;
+  --radius-lg: 0;
+  --radius-action: 0;
+  --shadow-surface: none;
+  --shadow-raised: none;
+  --shadow-action: none;
+  --hero-backdrop: none;
+}
+
+/* The room is dark by design, so the palette stays the same in both colour schemes. */
+@media (prefers-color-scheme: dark) {
+  [data-template-brand="restaurant"] {
+    color-scheme: dark;
+    --color-canvas: #17120e;
+    --color-text: #f1e7d6;
+    --color-action: #e0a94a;
+    --color-focus: #e9b45a;
+  }
+}

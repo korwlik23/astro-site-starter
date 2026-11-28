@@ -1,0 +1,74 @@
+/* Thread & Clay (shop template, original look): oatmeal paper, ink-black buttons, terracotta links, light serif display. */
+[data-template-brand="shop"] {
+  color-scheme: light;
+  --color-canvas: #f3efe7;
+  --color-canvas-accent: #ebe5da;
+  --color-surface: #faf8f3;
+  --color-surface-strong: #e4ddd0;
+  --color-text: #24201b;
+  --color-text-muted: #6b6359;
+  --color-text-inverse: #f6f2ea;
+  --color-border: #d9d1c4;
+  --color-border-strong: #24201b;
+  --color-action: #24201b;
+  --color-action-hover: #3d362e;
+  --color-action-text: #8a4b2d;
+  --color-action-soft: #efe4d8;
+  --color-on-action: #f6f2ea;
+  --color-accent: #a3542f;
+  --color-accent-soft: #f1dccd;
+  --color-focus: #a3542f;
+  --color-danger: #9b2c2c;
+  --color-danger-soft: #f6dede;
+  --color-band: #2b2620;
+  --color-on-band: #f3efe7;
+  --color-on-band-muted: #bfb5a6;
+  --color-band-border: #4a4238;
+  --font-sans: "Instrument Sans", "IBM Plex Sans Thai", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Instrument Serif", "Noto Serif Thai", Georgia, serif;
+  --eyebrow-font: "Instrument Sans", "IBM Plex Sans Thai", ui-sans-serif, sans-serif;
+  --display-weight: 400;
+  --display-tracking: -0.01em;
+  --display-transform: none;
+  --display-style: normal;
+  --eyebrow-tracking: 0.14em;
+  --eyebrow-transform: uppercase;
+  --line-tight: 1.02;
+  --radius-sm: 0;
+  --radius-md: 0;
+  --radius-lg: 0;
+  --radius-action: 0;
+  --shadow-surface: none;
+  --shadow-raised: none;
+  --shadow-action: none;
+  --hero-backdrop: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  [data-template-brand="shop"] {
+    color-scheme: dark;
+    --color-canvas: #1b1916;
+    --color-canvas-accent: #221f1b;
+    --color-surface: #23201c;
+    --color-surface-strong: #2f2b26;
+    --color-text: #ece6dc;
+    --color-text-muted: #a99f91;
+    --color-text-inverse: #1b1916;
+    --color-border: #36312b;
+    --color-border-strong: #ece6dc;
+    --color-action: #ece6dc;
+    --color-action-hover: #ffffff;
+    --color-action-text: #e3a683;
+    --color-action-soft: #3a2b22;
+    --color-on-action: #1b1916;
+    --color-accent: #e3a683;
+    --color-accent-soft: #3a2b22;
+    --color-focus: #e3a683;
+    --color-danger: #f2a0a0;
+    --color-danger-soft: #3d1d1d;
+    --color-band: #ece6dc;
+    --color-on-band: #1b1916;
+    --color-on-band-muted: #5d554b;
+    --color-band-border: #c9bfb0;
+  }
+}

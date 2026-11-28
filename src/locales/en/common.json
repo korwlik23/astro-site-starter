@@ -52,9 +52,10 @@
   "templates_summary": "Each template has its own pages and sections for one kind of business, filled with sample content. Every template works with all site styles.",
   "templates_all": "All templates",
   "templates_open": "Open template",
-  "templates_default_style": "Opens in the {style} style",
+  "templates_styles_note": "Its own look, plus {n} site styles to switch to",
   "templates_pages": "Pages",
   "templates_style_label": "Site style",
+  "templates_style_brand": "Original look",
   "templates_preview_notice": "Template preview with sample content",
   "templates_sample_notice": "Sample business for the template preview",
   "templates_demo_form": "Preview form: nothing is sent."

@@ -2,7 +2,8 @@ import { describe, expect, it } from "vitest";
 
 import { estateAgents, estateListings, estimateMonthlyPayment } from "../../src/templates/estate/sample";
 import { fill, formatBaht, templateLocale } from "../../src/templates/localized";
-import { getTemplate, isTemplateId, listTemplates, resolveTemplateStyle, templateIds } from "../../src/templates/registry";
+import { templateMedia } from "../../src/templates/media";
+import { documentStyle, getTemplate, isTemplateId, listTemplates, resolveTemplateStyle, templateIds } from "../../src/templates/registry";
 import * as restaurant from "../../src/templates/restaurant/sample";
 import { templateHref } from "../../src/templates/routes";
 import * as services from "../../src/templates/services/sample";
@@ -22,22 +23,24 @@ function missingTranslations(value: unknown, path = "$"): string[] {
 }
 
 describe("business templates", () => {
-  it("registers four templates whose default styles exist", () => {
+  it("registers four templates whose base styles exist", () => {
     expect(listTemplates().map((template) => template.id)).toEqual([...templateIds]);
-    for (const template of listTemplates()) expect(isThemePresetId(template.defaultStyle), template.id).toBe(true);
+    for (const template of listTemplates()) expect(isThemePresetId(template.baseStyle), template.id).toBe(true);
     expect(isTemplateId("shop")).toBe(true);
     expect(isTemplateId("__proto__")).toBe(false);
   });
 
-  it("only accepts a known ?style= and otherwise keeps the template default", () => {
+  it("only accepts a known ?style= and otherwise keeps the template's own brand look", () => {
     const shopTemplate = getTemplate("shop");
-    expect(resolveTemplateStyle(shopTemplate, "console")).toBe("console");
-    expect(resolveTemplateStyle(shopTemplate, "<script>")).toBe(shopTemplate.defaultStyle);
-    expect(resolveTemplateStyle(shopTemplate, null)).toBe(shopTemplate.defaultStyle);
+    expect(resolveTemplateStyle("console")).toBe("console");
+    expect(resolveTemplateStyle("<script>")).toBe("brand");
+    expect(resolveTemplateStyle(null)).toBe("brand");
+    expect(documentStyle(shopTemplate, "brand")).toBe(shopTemplate.baseStyle);
+    expect(documentStyle(shopTemplate, "swiss")).toBe("swiss");
   });
 
   it("keeps a non-default style and query values in template links", () => {
-    expect(templateHref("en", "shop", getTemplate("shop").defaultStyle)).toBe("/en/templates/shop/");
+    expect(templateHref("en", "shop", "brand")).toBe("/en/templates/shop/");
     expect(templateHref("th", "estate", "midnight", undefined, { deal: "rent", type: undefined }))
       .toBe("/th/templates/estate/?style=midnight&deal=rent");
     expect(templateHref("en", "shop", "swiss", "stoneware-mug")).toBe("/en/templates/shop/stoneware-mug/?style=swiss");
@@ -59,6 +62,14 @@ describe("business templates", () => {
       for (const slug of slugs) expect(slug).toMatch(/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
     }
     for (const listing of estateListings) expect(estateAgents[listing.agent], listing.slug).toBeDefined();
+  });
+
+  it("ships a small and a large file for every sample photo", async () => {
+    const { existsSync } = await import("node:fs");
+    for (const [id, size] of Object.entries(templateMedia)) {
+      for (const variant of ["sm", "lg"]) expect(existsSync(`public/template-media/${id}-${variant}.webp`), `${id}-${variant}`).toBe(true);
+      expect(size.width, id).toBeLessThanOrEqual(1600);
+    }
   });
 
   it("formats prices and fills placeholders", () => {

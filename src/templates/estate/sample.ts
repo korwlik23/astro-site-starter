@@ -1,5 +1,5 @@
-import type { ArtKind, ArtTone } from "../../components/templates/art-glyphs";
 import type { L } from "../localized";
+import type { TemplateMediaId } from "../media";
 
 export type EstateDeal = "sale" | "rent";
 export type EstateType = "condo" | "house" | "townhouse" | "villa";
@@ -21,8 +21,7 @@ export interface EstateListing {
   features: readonly L[];
   nearby: readonly L[];
   agent: number;
-  art: ArtKind;
-  tone: ArtTone;
+  photo: TemplateMediaId;
   featured?: boolean;
 }
 
@@ -32,6 +31,7 @@ export interface EstateAgent {
   languages: L;
   phone: string;
   deals: number;
+  photo: TemplateMediaId;
 }
 
 export const estateBrand: L = { en: "Riverside Homes", th: "ริเวอร์ไซด์ โฮมส์" };
@@ -137,16 +137,37 @@ export const estateCopy = {
     send: { en: "Request a viewing", th: "ขอนัดดูทรัพย์" },
     similar: { en: "Similar homes", th: "ทรัพย์ใกล้เคียง" },
   },
+  market: {
+    title: { en: "Prices by area", th: "ราคาตามทำเล" },
+    summary: { en: "Average asking prices from our listings this quarter.", th: "ราคาเสนอขายเฉลี่ยจากประกาศของเราในไตรมาสนี้" },
+    area: { en: "Area", th: "ทำเล" },
+    price: { en: "Average ฿ per m²", th: "ราคาเฉลี่ย ฿ ต่อ ตร.ม." },
+    yield: { en: "Rental yield", th: "ผลตอบแทนค่าเช่า" },
+    homes: { en: "Homes listed", th: "ทรัพย์ที่ลงประกาศ" },
+    view: { en: "View homes", th: "ดูทรัพย์" },
+  },
+  sell: {
+    title: { en: "Selling or letting? Get a valuation within 48 hours.", th: "อยากขายหรือปล่อยเช่า? รับราคาประเมินภายใน 48 ชั่วโมง" },
+    body: { en: "An agent visits, checks recent sales on your street and sends a written price range. No fee unless we close.", th: "นายหน้าลงพื้นที่ ดูราคาซื้อขายล่าสุดในซอยของคุณ แล้วส่งช่วงราคาเป็นลายลักษณ์อักษร ไม่มีค่าใช้จ่ายจนกว่าจะปิดการขาย" },
+    address: { en: "Property address or project name", th: "ที่อยู่ทรัพย์หรือชื่อโครงการ" },
+    phone: { en: "Phone", th: "เบอร์โทร" },
+    submit: { en: "Request a valuation", th: "ขอราคาประเมิน" },
+  },
   footer: {
     note: { en: "Licensed property brokerage, est. 2012.", th: "บริษัทนายหน้าอสังหาฯ ที่ได้รับอนุญาต ก่อตั้งปี 2012" },
+    office: { en: "Office", th: "สำนักงาน" },
+    hours: { en: "Mon–Sat, 09:00–18:00", th: "จันทร์–เสาร์ 09:00–18:00" },
+    contact: { en: "Contact", th: "ติดต่อ" },
+    phone: { en: "+66 2 000 0100", th: "02 000 0100" },
+    line: { en: "LINE @riversidehomes", th: "LINE @riversidehomes" },
     address: { en: "88 Charoen Krung Road, Bang Rak, Bangkok", th: "88 ถนนเจริญกรุง บางรัก กรุงเทพฯ" },
   },
 } as const;
 
 export const estateAgents: readonly EstateAgent[] = [
-  { name: { en: "Siriporn Chaiyo", th: "ศิริพร ไชยโย" }, role: { en: "Riverside and Sathorn", th: "ริมน้ำและสาทร" }, languages: { en: "Thai, English", th: "ไทย อังกฤษ" }, phone: "+66 2 000 0101", deals: 214 },
-  { name: { en: "Daniel Wu", th: "แดเนียล อู๋" }, role: { en: "Sukhumvit and Ari", th: "สุขุมวิทและอารีย์" }, languages: { en: "English, Chinese, Thai", th: "อังกฤษ จีน ไทย" }, phone: "+66 2 000 0102", deals: 167 },
-  { name: { en: "Arthit Kaewmanee", th: "อาทิตย์ แก้วมณี" }, role: { en: "Chiang Mai and Hua Hin", th: "เชียงใหม่และหัวหิน" }, languages: { en: "Thai, English", th: "ไทย อังกฤษ" }, phone: "+66 2 000 0103", deals: 98 },
+  { name: { en: "Siriporn Chaiyo", th: "ศิริพร ไชยโย" }, role: { en: "Riverside and Sathorn", th: "ริมน้ำและสาทร" }, languages: { en: "Thai, English", th: "ไทย อังกฤษ" }, phone: "+66 2 000 0101", deals: 214, photo: "estate/agent-1" },
+  { name: { en: "Daniel Wu", th: "แดเนียล อู๋" }, role: { en: "Sukhumvit and Ari", th: "สุขุมวิทและอารีย์" }, languages: { en: "English, Chinese, Thai", th: "อังกฤษ จีน ไทย" }, phone: "+66 2 000 0102", deals: 167, photo: "estate/agent-2" },
+  { name: { en: "Arthit Kaewmanee", th: "อาทิตย์ แก้วมณี" }, role: { en: "Chiang Mai and Hua Hin", th: "เชียงใหม่และหัวหิน" }, languages: { en: "Thai, English", th: "ไทย อังกฤษ" }, phone: "+66 2 000 0103", deals: 98, photo: "estate/agent-3" },
 ];
 
 const area = {
@@ -160,12 +181,12 @@ const area = {
 
 export type EstateAreaId = keyof typeof area;
 
-export const estateAreas: readonly { id: EstateAreaId; name: L; art: ArtKind; tone: ArtTone }[] = [
-  { id: "riverside", name: area.riverside, art: "condo", tone: 0 },
-  { id: "sukhumvit", name: area.sukhumvit, art: "condo", tone: 1 },
-  { id: "ari", name: area.ari, art: "townhouse", tone: 2 },
-  { id: "nimman", name: area.nimman, art: "house", tone: 3 },
-  { id: "huahin", name: area.huahin, art: "villa", tone: 0 },
+export const estateAreas: readonly { id: EstateAreaId; name: L; avgPrice: number; yieldPct: number }[] = [
+  { id: "riverside", name: area.riverside, avgPrice: 165000, yieldPct: 4.6 },
+  { id: "sukhumvit", name: area.sukhumvit, avgPrice: 182000, yieldPct: 5.1 },
+  { id: "ari", name: area.ari, avgPrice: 138000, yieldPct: 5.4 },
+  { id: "nimman", name: area.nimman, avgPrice: 72000, yieldPct: 6.2 },
+  { id: "huahin", name: area.huahin, avgPrice: 88000, yieldPct: 6.8 },
 ];
 
 export const estateListings: readonly (EstateListing & { areaId: EstateAreaId })[] = [
@@ -190,8 +211,7 @@ export const estateListings: readonly (EstateListing & { areaId: EstateAreaId })
     features: [{ en: "River view", th: "วิวแม่น้ำ" }, { en: "40 m pool", th: "สระว่ายน้ำ 40 ม." }, { en: "Shuttle boat", th: "เรือรับส่ง" }, { en: "One parking space", th: "ที่จอดรถ 1 คัน" }],
     nearby: [{ en: "Saphan Taksin BTS, 6 min by boat", th: "บีทีเอสสะพานตากสิน 6 นาทีโดยเรือ" }, { en: "ICONSIAM, 10 min", th: "ไอคอนสยาม 10 นาที" }],
     agent: 0,
-    art: "condo",
-    tone: 0,
+    photo: "estate/river-view-condo",
     featured: true,
   },
   {
@@ -214,8 +234,7 @@ export const estateListings: readonly (EstateListing & { areaId: EstateAreaId })
     features: [{ en: "Private garden", th: "สวนส่วนตัว" }, { en: "Separate studio", th: "สตูดิโอแยก" }, { en: "Solar panels", th: "แผงโซลาร์" }, { en: "Two parking spaces", th: "ที่จอดรถ 2 คัน" }],
     nearby: [{ en: "Chiang Mai University, 5 min", th: "มหาวิทยาลัยเชียงใหม่ 5 นาที" }, { en: "Maya mall, 8 min", th: "ห้างเมญ่า 8 นาที" }],
     agent: 2,
-    art: "house",
-    tone: 3,
+    photo: "estate/garden-house-nimman",
     featured: true,
   },
   {
@@ -238,8 +257,7 @@ export const estateListings: readonly (EstateListing & { areaId: EstateAreaId })
     features: [{ en: "Roof terrace", th: "ดาดฟ้า" }, { en: "Pets considered", th: "พิจารณาสัตว์เลี้ยง" }, { en: "Fully furnished", th: "เฟอร์นิเจอร์ครบ" }],
     nearby: [{ en: "Ari BTS, 5 min walk", th: "บีทีเอสอารีย์ เดิน 5 นาที" }, { en: "La Villa Ari, 7 min", th: "ลาวิลล่า อารีย์ 7 นาที" }],
     agent: 1,
-    art: "townhouse",
-    tone: 2,
+    photo: "estate/ari-townhouse",
   },
   {
     slug: "sukhumvit-studio",
@@ -262,8 +280,7 @@ export const estateListings: readonly (EstateListing & { areaId: EstateAreaId })
     features: [{ en: "Gym", th: "ฟิตเนส" }, { en: "Co-working space", th: "โคเวิร์กกิ้งสเปซ" }, { en: "Washing machine", th: "เครื่องซักผ้า" }],
     nearby: [{ en: "Phrom Phong BTS, 9 min walk", th: "บีทีเอสพร้อมพงษ์ เดิน 9 นาที" }, { en: "Benjakitti Park, 10 min", th: "สวนเบญจกิติ 10 นาที" }],
     agent: 1,
-    art: "condo",
-    tone: 1,
+    photo: "estate/sukhumvit-studio",
   },
   {
     slug: "hua-hin-pool-villa",
@@ -285,8 +302,7 @@ export const estateListings: readonly (EstateListing & { areaId: EstateAreaId })
     features: [{ en: "Salt-water pool", th: "สระน้ำเกลือ" }, { en: "Sold furnished", th: "ขายพร้อมเฟอร์นิเจอร์" }, { en: "Rental management", th: "บริการดูแลปล่อยเช่า" }],
     nearby: [{ en: "Khao Takiab beach, 5 min", th: "หาดเขาตะเกียบ 5 นาที" }, { en: "Hua Hin night market, 15 min", th: "ตลาดโต้รุ่งหัวหิน 15 นาที" }],
     agent: 2,
-    art: "villa",
-    tone: 0,
+    photo: "estate/hua-hin-pool-villa",
     featured: true,
   },
   {
@@ -310,8 +326,7 @@ export const estateListings: readonly (EstateListing & { areaId: EstateAreaId })
     features: [{ en: "Maid's room", th: "ห้องแม่บ้าน" }, { en: "Playground", th: "สนามเด็กเล่น" }, { en: "Two parking spaces", th: "ที่จอดรถ 2 คัน" }],
     nearby: [{ en: "Lumphini MRT, 8 min", th: "เอ็มอาร์ทีลุมพินี 8 นาที" }, { en: "International schools, 15 min", th: "โรงเรียนนานาชาติ 15 นาที" }],
     agent: 0,
-    art: "condo",
-    tone: 3,
+    photo: "estate/sathorn-family-condo",
   },
 ];
 

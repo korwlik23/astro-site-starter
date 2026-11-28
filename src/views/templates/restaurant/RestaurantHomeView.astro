@@ -1,6 +1,5 @@
 ---
-import SectionHeading from "../../../components/sections/SectionHeading.astro";
-import TemplateArt from "../../../components/templates/TemplateArt.astro";
+import Photo from "../../../components/templates/Photo.astro";
 import { requireCatalogEntry } from "../../../i18n/catalog-schema";
 import TemplateLayout from "../../../layouts/TemplateLayout.astro";
 import { fill, formatBaht, pick, templateLocale, type L } from "../../../templates/localized";
@@ -21,6 +20,7 @@ const t = (text: L) => pick(text, lang);
 const home = (hash = "") => `${templateHref(page.locale.code, "restaurant", page.style)}${hash}`;
 const copy = restaurantCopy;
 const guestCounts = [1, 2, 3, 4, 5, 6, 7, 8] as const;
+const [leadReview, ...moreReviews] = copy.reviews.items;
 const layout = {
   siteUrl: page.siteUrl,
   locale: page.locale,
@@ -28,143 +28,149 @@ const layout = {
   common: page.common,
   template: "restaurant" as const,
   style: page.style,
+  header: "overlay" as const,
   brand: t(restaurantBrand),
   navLabel: t(copy.nav.label),
   nav: [
     { label: t(copy.nav.menu), href: home("#menu") },
     { label: t(copy.nav.story), href: home("#story") },
     { label: t(copy.nav.visit), href: home("#visit") },
-    { label: t(copy.nav.reviews), href: home("#reviews") },
   ],
   action: { label: t(copy.action), href: home("#reserve") },
   footerNote: t(copy.footer.note),
-  footerAddress: t(copy.visit.address),
+  footerColumns: [
+    { title: t(copy.footer.find), lines: [t(copy.visit.address)] },
+    { title: t(copy.footer.contact), lines: [t(copy.footer.phone), t(copy.footer.line)] },
+  ],
 };
 ---
 
 <TemplateLayout {...layout} title={t(copy.hero.title)} description={t(copy.hero.summary)}>
-  <section class="restaurant-hero" aria-labelledby="restaurant-title">
-    <div class="container restaurant-hero__inner">
-      <p class="eyebrow">{t(copy.hero.eyebrow)}</p>
-      <h1 id="restaurant-title" class="display restaurant-hero__title">{t(copy.hero.title)}</h1>
-      <p class="restaurant-hero__summary">{t(copy.hero.summary)}</p>
-      <div class="action-row">
-        <a class="action action--on-band" href={home("#reserve")}>{t(copy.action)}<span class="arrow" aria-hidden="true">→</span></a>
-        <a class="action action--ghost-on-band" href={home("#menu")}>{t(copy.hero.menu)}</a>
+  <section class="table-hero" aria-labelledby="restaurant-title">
+    <Photo id="restaurant/restaurant-hero" alt="" sizes="100vw" eager class="table-hero__photo" />
+    <div class="container table-hero__copy">
+      <p class="table-hero__kicker">{t(copy.hero.eyebrow)}</p>
+      <h1 id="restaurant-title" class="table-hero__title">{t(copy.hero.title)}</h1>
+      <p class="table-hero__open">{t(copy.hero.open)}</p>
+      <div class="table-hero__links">
+        <a class="table-button" href={home("#reserve")}>{t(copy.action)}</a>
+        <a class="table-link" href={home("#menu")}>{t(copy.hero.menu)}</a>
       </div>
-      <p class="restaurant-hero__open"><span class="status-dot" aria-hidden="true"></span>{t(copy.hero.open)}</p>
     </div>
-    <ul class="restaurant-hero__strip container" aria-hidden="true">
-      {restaurantGallery.map((item) => <li><TemplateArt kind={item.art} tone={item.tone} /></li>)}
-    </ul>
   </section>
 
-  <section id="story" class="template-section" aria-labelledby="story-title">
-    <div class="container story">
-      <TemplateArt kind="noodles" tone={1} ratio="tall" class="story__art" />
-      <div class="story__copy">
-        <SectionHeading id="story-title" eyebrow={t(copy.story.eyebrow)} title={t(copy.story.title)} />
-        <p class="story__body">{t(copy.story.body)}</p>
-        <dl class="story__facts">
+  <section id="story" class="table-story" aria-labelledby="story-title">
+    <div class="container table-story__inner">
+      <div class="table-story__text">
+        <p class="table-kicker">{t(copy.story.eyebrow)}</p>
+        <h2 id="story-title" class="table-story__title">{t(copy.story.title)}</h2>
+        <p class="table-story__body">{t(copy.story.body)}</p>
+        <dl class="table-facts">
           {copy.story.facts.map((fact) => <div><dt>{t(fact.label)}</dt><dd>{fact.value}</dd></div>)}
         </dl>
       </div>
+      <div class="table-story__photos">
+        <Photo id="restaurant/restaurant-kitchen" alt="" ratio="4 / 5" sizes="(min-width: 64rem) 32vw, 70vw" class="table-story__main" />
+        <Photo id="restaurant/drinks" alt="" ratio="4 / 5" sizes="(min-width: 64rem) 18vw, 40vw" class="table-story__small" />
+      </div>
     </div>
   </section>
 
-  <section id="menu" class="template-section template-surface" aria-labelledby="menu-title">
-    <div class="container">
-      <SectionHeading id="menu-title" eyebrow={t(copy.menu.eyebrow)} title={t(copy.menu.title)} align="center" />
-      <nav class="chip-row chip-row--center" aria-label={t(copy.menu.courses)}>
-        {restaurantCourses.map((course) => <a class="chip" href={`#menu-${course.id}`}>{t(course.name)}</a>)}
-      </nav>
-      <div class="menu-columns">
+  <section id="menu" class="table-menu" aria-labelledby="menu-title">
+    <div class="container table-menu__card">
+      <header class="table-menu__head">
+        <p class="table-kicker">{t(copy.menu.title)}</p>
+        <h2 id="menu-title" class="table-menu__title">{t(copy.menu.eyebrow)}</h2>
+        <nav class="table-menu__nav" aria-label={t(copy.menu.courses)}>
+          {restaurantCourses.map((course) => <a href={home(`#course-${course.id}`)}>{t(course.name)}</a>)}
+        </nav>
+      </header>
+      <div class="table-menu__courses">
         {restaurantCourses.map((course) => (
-          <section class="menu-course" id={`menu-${course.id}`} aria-labelledby={`menu-${course.id}-title`}>
-            <h3 id={`menu-${course.id}-title`} class="menu-course__title">{t(course.name)}</h3>
-            <ul class="menu-list">
+          <section id={`course-${course.id}`} class="table-course" aria-labelledby={`course-${course.id}-title`}>
+            <h3 id={`course-${course.id}-title`} class="table-course__title">{t(course.name)}</h3>
+            <ul class="table-course__dishes">
               {course.dishes.map((dish) => (
-                <li class="menu-item">
-                  <p class="menu-item__line">
-                    <span class="menu-item__name">{t(dish.name)}</span>
-                    <span class="menu-item__leader" aria-hidden="true"></span>
-                    <span class="menu-item__price"><bdi>{formatBaht(dish.price, lang)}</bdi></span>
+                <li class="dish">
+                  <p class="dish__line">
+                    <span class="dish__name">{t(dish.name)}</span>
+                    <span class="dish__leader" aria-hidden="true"></span>
+                    <span class="dish__price"><bdi>{formatBaht(dish.price, lang)}</bdi></span>
                   </p>
-                  <p class="menu-item__description">{t(dish.description)}</p>
-                  {dish.tags ? (
-                    <ul class="menu-item__tags">
-                      {dish.tags.map((tag) => <li class={`menu-tag menu-tag--${tag}`}>{t(copy.menu.tags[tag])}</li>)}
-                    </ul>
-                  ) : null}
+                  <p class="dish__description">{t(dish.description)}</p>
+                  {dish.tags?.length ? <p class="dish__tags">{dish.tags.map((tag) => t(copy.menu.tags[tag])).join(" · ")}</p> : null}
                 </li>
               ))}
             </ul>
           </section>
         ))}
       </div>
-      <p class="menu-note">{t(copy.menu.note)}</p>
+      <p class="table-menu__note">{t(copy.menu.note)}</p>
     </div>
   </section>
 
-  <section id="visit" class="template-section" aria-labelledby="visit-title">
-    <div class="container visit">
-      <div>
-        <SectionHeading id="visit-title" eyebrow={t(copy.visit.eyebrow)} title={t(copy.visit.title)} />
-        <h3 class="visit__heading">{t(copy.visit.hours)}</h3>
-        <dl class="hours">
-          {copy.visit.days.map((row) => (
-            <div><dt>{t(row.day)}</dt><dd>{row.hours ?? t(copy.visit.closed)}</dd></div>
+  <section class="table-plates" aria-label={t(copy.gallery)}>
+    <ul class="table-plates__list">
+      {restaurantGallery.map((item) => (
+        <li>
+          <figure>
+            <Photo id={item.photo} alt="" ratio="4 / 5" sizes="(min-width: 64rem) 25vw, 70vw" />
+            <figcaption>{t(item.caption)}</figcaption>
+          </figure>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  {leadReview ? (
+    <section id="reviews" class="table-room" aria-label={t(copy.reviews.title)}>
+      <Photo id="restaurant/restaurant-room" alt="" sizes="100vw" class="table-room__photo" />
+      <figure class="container table-room__quote">
+        <blockquote><p>{t(leadReview.quote)}</p></blockquote>
+        <figcaption>{t(leadReview.name)}</figcaption>
+      </figure>
+    </section>
+  ) : null}
+
+  <section id="visit" class="table-visit" aria-labelledby="visit-title">
+    <div class="container table-visit__inner">
+      <div class="table-visit__info">
+        <p class="table-kicker">{t(copy.visit.eyebrow)}</p>
+        <h2 id="visit-title" class="table-visit__title">{t(copy.visit.title)}</h2>
+        <dl class="table-hours" aria-label={t(copy.visit.hours)}>
+          {copy.visit.days.map((day) => (
+            <div><dt>{t(day.day)}</dt><dd>{day.hours ?? t(copy.visit.closed)}</dd></div>
           ))}
         </dl>
-        <p class="visit__address">{t(copy.visit.address)}</p>
-        <p class="visit__note">{t(copy.visit.parking)}</p>
+        <address class="table-visit__address">{t(copy.visit.address)}</address>
+        <p class="table-visit__note">{t(copy.visit.parking)}</p>
+        <ul class="table-visit__reviews">
+          {moreReviews.map((review) => (
+            <li><figure><blockquote><p>{t(review.quote)}</p></blockquote><figcaption>{t(review.name)}</figcaption></figure></li>
+          ))}
+        </ul>
       </div>
-      <div class="map-placeholder map-placeholder--tall" role="img" aria-label={t(copy.visit.mapLabel)}>
-        <span class="map-placeholder__pin" aria-hidden="true"></span>
-      </div>
-    </div>
-  </section>
 
-  <section id="reserve" class="template-section template-band" aria-labelledby="reserve-title">
-    <div class="container reserve">
-      <div>
-        <p class="eyebrow">{t(copy.reserve.eyebrow)}</p>
-        <h2 id="reserve-title" class="display template-section__title">{t(copy.reserve.title)}</h2>
-        <p>{t(copy.reserve.body)}</p>
-      </div>
-      <form class="form-grid form-card" data-demo-form>
-        <label class="field"><span class="field__label">{t(copy.reserve.date)}</span><input class="field__input" type="date" required /></label>
-        <label class="field">
-          <span class="field__label">{t(copy.reserve.time)}</span>
-          <select class="field__input">{reservationTimes.map((time) => <option>{time}</option>)}</select>
-        </label>
-        <label class="field">
-          <span class="field__label">{t(copy.reserve.guests)}</span>
-          <select class="field__input">{guestCounts.map((n) => <option selected={n === 2}>{fill(t(copy.reserve.guestsValue), { n })}</option>)}</select>
-        </label>
-        <label class="field"><span class="field__label">{t(copy.reserve.name)}</span><input class="field__input" type="text" autocomplete="name" required /></label>
-        <label class="field"><span class="field__label">{t(copy.reserve.phone)}</span><input class="field__input" type="tel" autocomplete="tel" required /></label>
-        <label class="field field--wide"><span class="field__label">{t(copy.reserve.note)}</span><textarea class="field__input" rows="2"></textarea></label>
-        <button class="action action--primary field--wide" type="submit">{t(copy.reserve.submit)}</button>
-        <p class="form-note field--wide" role="status">{requireCatalogEntry(page.common, "templates_demo_form")}</p>
+      <form id="reserve" class="table-reserve" data-demo-form aria-labelledby="reserve-title">
+        <h2 id="reserve-title" class="table-reserve__title">{t(copy.reserve.title)}</h2>
+        <p class="table-reserve__body">{t(copy.reserve.body)}</p>
+        <div class="table-reserve__grid">
+          <label class="field"><span class="field__label">{t(copy.reserve.date)}</span><input class="field__input" type="date" required /></label>
+          <label class="field">
+            <span class="field__label">{t(copy.reserve.time)}</span>
+            <select class="field__input">{reservationTimes.map((time) => <option>{time}</option>)}</select>
+          </label>
+          <label class="field">
+            <span class="field__label">{t(copy.reserve.guests)}</span>
+            <select class="field__input">{guestCounts.map((n) => <option selected={n === 2}>{fill(t(copy.reserve.guestsValue), { n })}</option>)}</select>
+          </label>
+          <label class="field"><span class="field__label">{t(copy.reserve.name)}</span><input class="field__input" type="text" autocomplete="name" required /></label>
+          <label class="field table-reserve__wide"><span class="field__label">{t(copy.reserve.phone)}</span><input class="field__input" type="tel" autocomplete="tel" required /></label>
+          <label class="field table-reserve__wide"><span class="field__label">{t(copy.reserve.note)}</span><textarea class="field__input" rows="2"></textarea></label>
+        </div>
+        <button class="table-button table-button--wide" type="submit">{t(copy.reserve.submit)}</button>
+        <p class="form-note" role="status">{requireCatalogEntry(page.common, "templates_demo_form")}</p>
       </form>
-    </div>
-  </section>
-
-  <section id="reviews" class="template-section" aria-labelledby="reviews-title">
-    <div class="container">
-      <SectionHeading id="reviews-title" eyebrow={t(copy.reviews.eyebrow)} title={t(copy.reviews.title)} />
-      <ul class="quote-grid">
-        {copy.reviews.items.map((review) => (
-          <li>
-            <figure class="quote-card">
-              <p class="quote-card__stars" aria-hidden="true">★★★★★</p>
-              <blockquote><p>{t(review.quote)}</p></blockquote>
-              <figcaption><strong>{t(review.name)}</strong></figcaption>
-            </figure>
-          </li>
-        ))}
-      </ul>
     </div>
   </section>
 </TemplateLayout>

@@ -1,0 +1,41 @@
+---
+import { templateMedia, templateMediaSmallWidth, type TemplateMediaId } from "../../templates/media";
+
+/**
+ * Sample photo for a template preview. Each photo ships as two WebP files in
+ * public/template-media (a small and a large width) so phones never download the large one.
+ */
+interface Props {
+  id: TemplateMediaId;
+  /** Empty for decorative photos that repeat nearby text. */
+  alt: string;
+  /** Rendered width hint for srcset, e.g. "(min-width: 64rem) 25vw, 50vw". */
+  sizes: string;
+  /** CSS aspect-ratio to crop to; the photo's own ratio when omitted. */
+  ratio?: string | undefined;
+  /** CSS object-position, for crops that should not centre. */
+  focus?: string | undefined;
+  /** Above-the-fold photos load eagerly with high priority. */
+  eager?: boolean;
+  class?: string | undefined;
+}
+
+const { id, alt, sizes, ratio, focus, eager = false, class: className } = Astro.props;
+const media = templateMedia[id];
+const small = Math.min(templateMediaSmallWidth, media.width);
+const style = [ratio ? `aspect-ratio: ${ratio}` : "", focus ? `object-position: ${focus}` : ""].filter(Boolean).join("; ");
+---
+
+<img
+  class:list={["photo", className]}
+  src={`/template-media/${id}-lg.webp`}
+  srcset={`/template-media/${id}-sm.webp ${small}w, /template-media/${id}-lg.webp ${media.width}w`}
+  sizes={sizes}
+  width={media.width}
+  height={media.height}
+  alt={alt}
+  loading={eager ? "eager" : "lazy"}
+  fetchpriority={eager ? "high" : "auto"}
+  decoding="async"
+  style={style === "" ? undefined : style}
+/>

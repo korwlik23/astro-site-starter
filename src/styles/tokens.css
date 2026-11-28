@@ -76,6 +76,11 @@
   --content-reading: 44rem;
   --content-wide: 76rem;
   --touch-target: 2.75rem;
+  /* Text laid over photographs stays light in every theme; the scrim keeps it readable. */
+  --color-on-photo: #ffffff;
+  --color-on-photo-muted: rgb(255 255 255 / 82%);
+  --photo-scrim: linear-gradient(180deg, rgb(0 0 0 / 0%) 35%, rgb(0 0 0 / 62%) 100%);
+  --photo-scrim-top: linear-gradient(180deg, rgb(0 0 0 / 55%) 0%, rgb(0 0 0 / 0%) 100%);
 }
 
 @media (prefers-color-scheme: dark) {

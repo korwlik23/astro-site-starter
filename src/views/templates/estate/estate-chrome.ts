@@ -10,6 +10,7 @@ export function estateChrome(page: TemplatePageData) {
   const home = (query: Record<string, string | undefined> = {}, hash = "") =>
     `${templateHref(page.locale.code, "estate", page.style, undefined, query)}${hash}`;
   const listing = (slug: string) => templateHref(page.locale.code, "estate", page.style, slug);
+  const footer = estateCopy.footer;
   return {
     lang,
     t,
@@ -22,6 +23,7 @@ export function estateChrome(page: TemplatePageData) {
       common: page.common,
       template: "estate" as const,
       style: page.style,
+      header: "bar" as const,
       brand: t(estateBrand),
       navLabel: t(estateCopy.nav.label),
       nav: [
@@ -30,9 +32,12 @@ export function estateChrome(page: TemplatePageData) {
         { label: t(estateCopy.nav.areas), href: home({}, "#areas") },
         { label: t(estateCopy.nav.agents), href: home({}, "#agents") },
       ],
-      action: { label: t(estateCopy.action), href: home({}, "#agents") },
-      footerNote: t(estateCopy.footer.note),
-      footerAddress: t(estateCopy.footer.address),
+      action: { label: t(estateCopy.action), href: home({}, "#sell") },
+      footerNote: t(footer.note),
+      footerColumns: [
+        { title: t(footer.office), lines: [t(footer.address), t(footer.hours)] },
+        { title: t(footer.contact), lines: [t(footer.phone), t(footer.line)] },
+      ],
     },
   };
 }

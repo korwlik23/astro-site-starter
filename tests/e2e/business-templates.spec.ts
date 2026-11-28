@@ -25,25 +25,35 @@ for (const id of templates) {
   }
 }
 
-test("a known style applies and an unknown one falls back to the template default", async ({ page }) => {
+test("templates open in their own look, a known style replaces it and an unknown one is ignored", async ({ page }) => {
+  await page.goto("/en/templates/shop/");
+  await expect(page.locator("html")).toHaveAttribute("data-template-brand", "shop");
   await page.goto("/en/templates/shop/?style=console");
   await expect(page.locator("html")).toHaveAttribute("data-theme-preset", "console");
+  await expect(page.locator("html")).not.toHaveAttribute("data-template-brand", /.*/);
   // Links inside the preview keep the chosen style.
-  await expect(page.locator(".product-card__link").first()).toHaveAttribute("href", /\?style=console$/);
+  await expect(page.locator(".product-tile__link").first()).toHaveAttribute("href", /\?style=console$/);
   await page.goto("/en/templates/shop/?style=%3Cscript%3E");
-  await expect(page.locator("html")).toHaveAttribute("data-theme-preset", "mosaic");
+  await expect(page.locator("html")).toHaveAttribute("data-template-brand", "shop");
+});
+
+test("sample photos load", async ({ page }) => {
+  await page.goto("/en/templates/estate/");
+  const hero = page.locator(".estate-hero__photo");
+  await expect(hero).toBeVisible();
+  expect(await hero.evaluate((image: HTMLImageElement) => image.complete && image.naturalWidth > 0)).toBe(true);
 });
 
 test("property search filters listings on the server", async ({ page }) => {
   await page.goto("/en/templates/estate/");
-  const all = await page.locator(".listing-card").count();
+  const all = await page.locator(".listing").count();
   await page.getByRole("search").getByText("Rent", { exact: true }).click();
   await page.getByRole("search").getByRole("button").click();
   await expect(page).toHaveURL(/deal=rent/);
-  const rentals = page.locator(".listing-card");
+  const rentals = page.locator(".listing");
   expect(await rentals.count()).toBeGreaterThan(0);
   expect(await rentals.count()).toBeLessThan(all);
-  const deals = await rentals.locator(".listing-card__tags .badge:first-child").allTextContents();
+  const deals = await rentals.locator(".listing__deal").allTextContents();
   expect(new Set(deals)).toEqual(new Set(["For rent"]));
 });
 
@@ -58,7 +68,7 @@ test("item pages render, and unknown items or templates 404", async ({ page, req
 
 test("preview forms collect nothing and stay on the page", async ({ page }) => {
   await page.goto("/en/templates/restaurant/");
-  const form = page.locator("#reserve form");
+  const form = page.locator("form#reserve");
   // No field has a name, so even a script-free submit could not put personal data in a URL.
   expect(await form.locator("[name]").count()).toBe(0);
   await form.locator("input[type=date]").fill("2030-01-15");

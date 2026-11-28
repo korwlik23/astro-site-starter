@@ -52,9 +52,10 @@
   "templates_summary": "แต่ละเทมเพลตมีหน้าและ section เฉพาะสำหรับธุรกิจประเภทนั้น พร้อมเนื้อหาตัวอย่าง และใช้ได้กับทุกสไตล์ของเว็บ",
   "templates_all": "เทมเพลตทั้งหมด",
   "templates_open": "เปิดเทมเพลต",
-  "templates_default_style": "เปิดด้วยสไตล์ {style}",
+  "templates_styles_note": "มีหน้าตาของตัวเอง และสลับได้อีก {n} สไตล์",
   "templates_pages": "หน้า",
   "templates_style_label": "สไตล์เว็บ",
+  "templates_style_brand": "หน้าตาต้นฉบับ",
   "templates_preview_notice": "ตัวอย่างเทมเพลต ใช้เนื้อหาสมมติ",
   "templates_sample_notice": "ธุรกิจสมมติสำหรับตัวอย่างเทมเพลต",
   "templates_demo_form": "ฟอร์มตัวอย่าง: ข้อมูลจะไม่ถูกส่งไปที่ใด"

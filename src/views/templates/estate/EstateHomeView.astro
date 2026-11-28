@@ -1,6 +1,6 @@
 ---
-import SectionHeading from "../../../components/sections/SectionHeading.astro";
-import TemplateArt from "../../../components/templates/TemplateArt.astro";
+import Photo from "../../../components/templates/Photo.astro";
+import { requireCatalogEntry } from "../../../i18n/catalog-schema";
 import { localePath } from "../../../i18n/locale-url";
 import TemplateLayout from "../../../layouts/TemplateLayout.astro";
 import {
@@ -11,8 +11,7 @@ import {
   type EstateDeal,
   type EstateType,
 } from "../../../templates/estate/sample";
-import { fill } from "../../../templates/localized";
-import { getTemplate } from "../../../templates/registry";
+import { fill, formatNumber } from "../../../templates/localized";
 import { templatePath } from "../../../templates/routes";
 import type { TemplatePageData } from "../load-template-page";
 import ListingCard from "./ListingCard.astro";
@@ -40,27 +39,30 @@ const results = estateListings.filter((item) =>
   (area === undefined || item.areaId === area.id) &&
   (beds === undefined || item.beds >= beds));
 const formAction = localePath(page.locale.code, templatePath("estate"));
-const keepStyle = page.style !== getTemplate("estate").defaultStyle;
+const homesIn = (id: string) => estateListings.filter((listing) => listing.areaId === id).length;
 ---
 
 <TemplateLayout {...layout} title={t(copy.hero.title)} description={t(copy.hero.summary)}>
   <section class="estate-hero" aria-labelledby="estate-title">
-    <div class="container estate-hero__inner">
-      <div class="estate-hero__copy">
-        <p class="eyebrow">{t(copy.hero.eyebrow)}</p>
-        <h1 id="estate-title" class="display estate-hero__title">{t(copy.hero.title)}</h1>
-        <p class="estate-hero__summary">{t(copy.hero.summary)}</p>
-      </div>
-      <TemplateArt kind="house" tone={1} ratio="wide" class="estate-hero__art" />
-      <form class="estate-search" method="get" action={`${formAction}#listings`} role="search" aria-label={t(copy.search.label)}>
-        {keepStyle ? <input type="hidden" name="style" value={page.style} /> : null}
-        <fieldset class="estate-search__deal">
-          <legend class="visually-hidden">{t(copy.search.deal)}</legend>
-          <label class="segmented"><input type="radio" name="deal" value="" checked={deal === undefined} /><span>{t(copy.search.any)}</span></label>
-          {deals.map((value) => (
-            <label class="segmented"><input type="radio" name="deal" value={value} checked={deal === value} /><span>{t(copy.deals[value])}</span></label>
-          ))}
-        </fieldset>
+    <Photo id="estate/estate-hero" alt="" sizes="100vw" eager class="estate-hero__photo" />
+    <div class="container estate-hero__copy">
+      <p class="estate-hero__where">{t(copy.hero.eyebrow)}</p>
+      <h1 id="estate-title" class="estate-hero__title">{t(copy.hero.title)}</h1>
+      <p class="estate-hero__summary">{t(copy.hero.summary)}</p>
+    </div>
+  </section>
+
+  <div class="container estate-search-wrap">
+    <form class="estate-search" method="get" action={`${formAction}#listings`} role="search" aria-label={t(copy.search.label)}>
+      {page.style === "brand" ? null : <input type="hidden" name="style" value={page.style} />}
+      <fieldset class="estate-search__deal">
+        <legend class="visually-hidden">{t(copy.search.deal)}</legend>
+        <label><input type="radio" name="deal" value="" checked={deal === undefined} /><span>{t(copy.search.any)}</span></label>
+        {deals.map((value) => (
+          <label><input type="radio" name="deal" value={value} checked={deal === value} /><span>{t(copy.deals[value])}</span></label>
+        ))}
+      </fieldset>
+      <div class="estate-search__fields">
         <label class="field">
           <span class="field__label">{t(copy.search.type)}</span>
           <select class="field__input" name="type">
@@ -82,70 +84,101 @@ const keepStyle = page.style !== getTemplate("estate").defaultStyle;
             {bedOptions.map((value) => <option value={value} selected={beds === value}>{fill(t(copy.search.bedsMin), { n: value })}</option>)}
           </select>
         </label>
-        <button class="action action--primary estate-search__submit" type="submit">{t(copy.search.submit)}</button>
-      </form>
-    </div>
-  </section>
+        <button class="estate-button estate-search__submit" type="submit">{t(copy.search.submit)}</button>
+      </div>
+    </form>
+  </div>
 
-  <section id="listings" class="template-section" aria-labelledby="listings-title">
+  <section id="listings" class="estate-section" aria-labelledby="listings-title">
     <div class="container">
-      <div class="shop-products__head">
-        <SectionHeading id="listings-title" eyebrow={t(copy.results.eyebrow)} title={t(copy.results.title)} />
-        <p class="shop-products__count" aria-live="polite">
+      <header class="estate-results__head">
+        <h2 id="listings-title" class="estate-heading">{t(copy.results.title)}</h2>
+        <p class="estate-results__count" aria-live="polite">
           {fill(t(copy.results.count), { n: results.length })}
           {filtered ? <a href={home({}, "#listings")}>{t(copy.search.reset)}</a> : null}
         </p>
-      </div>
+      </header>
       {results.length > 0 ? (
         <div class="listing-grid">
           {results.map((item) => <ListingCard listing={item} href={listingHref(item.slug)} lang={lang} />)}
         </div>
       ) : (
-        <p class="empty-state">{t(copy.results.empty)}</p>
+        <p class="estate-empty">{t(copy.results.empty)}</p>
       )}
     </div>
   </section>
 
-  <section id="areas" class="template-section" aria-labelledby="areas-title">
+  <section id="areas" class="estate-section estate-section--tinted" aria-labelledby="areas-title">
+    <div class="container estate-market">
+      <div class="estate-market__intro">
+        <h2 id="areas-title" class="estate-heading">{t(copy.market.title)}</h2>
+        <p>{t(copy.market.summary)}</p>
+        <ul class="estate-why">
+          {copy.why.items.map((item) => <li><strong>{t(item.title)}</strong><span>{t(item.body)}</span></li>)}
+        </ul>
+      </div>
+      <div class="estate-table-wrap">
+        <table class="estate-table">
+          <thead>
+            <tr>
+              <th scope="col">{t(copy.market.area)}</th>
+              <th scope="col" class="num">{t(copy.market.price)}</th>
+              <th scope="col" class="num">{t(copy.market.yield)}</th>
+              <th scope="col" class="num">{t(copy.market.homes)}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {estateAreas.map((item) => (
+              <tr>
+                <th scope="row"><a href={home({ area: item.id }, "#listings")}>{t(item.name)}</a></th>
+                <td class="num">{formatNumber(item.avgPrice, lang)}</td>
+                <td class="num">{item.yieldPct.toFixed(1)}%</td>
+                <td class="num">{homesIn(item.id)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="agents" class="estate-section" aria-labelledby="agents-title">
     <div class="container">
-      <SectionHeading id="areas-title" eyebrow={t(copy.areas.eyebrow)} title={t(copy.areas.title)} />
-      <ul class="area-grid">
-        {estateAreas.map((item) => (
-          <li>
-            <a class="area-tile" href={home({ area: item.id }, "#listings")}>
-              <TemplateArt kind={item.art} tone={item.tone} />
-              <span class="area-tile__name">{t(item.name)}</span>
-              <span class="area-tile__count">{fill(t(copy.areas.count), { n: estateListings.filter((listing) => listing.areaId === item.id).length })}</span>
-            </a>
+      <h2 id="agents-title" class="estate-heading">{t(copy.agents.title)}</h2>
+      <ul class="agent-list">
+        {estateAgents.map((agent) => (
+          <li class="agent">
+            <Photo id={agent.photo} alt="" ratio="1" sizes="(min-width: 64rem) 7rem, 5.5rem" class="agent__photo" />
+            <div class="agent__text">
+              <h3>{t(agent.name)}</h3>
+              <p>{t(agent.role)}</p>
+              <p class="agent__meta">{t(agent.languages)} · {fill(t(copy.agents.deals), { n: agent.deals })}</p>
+              <a href={`tel:${agent.phone.replaceAll(" ", "")}`}><bdi dir="ltr">{agent.phone}</bdi></a>
+            </div>
           </li>
         ))}
       </ul>
     </div>
   </section>
 
-  <section class="template-section template-band" aria-labelledby="why-title">
-    <div class="container">
-      <SectionHeading id="why-title" eyebrow={t(copy.why.eyebrow)} title={t(copy.why.title)} />
-      <ol class="numbered-grid">
-        {copy.why.items.map((item) => <li><h3>{t(item.title)}</h3><p>{t(item.body)}</p></li>)}
-      </ol>
-    </div>
-  </section>
-
-  <section id="agents" class="template-section" aria-labelledby="agents-title">
-    <div class="container">
-      <SectionHeading id="agents-title" eyebrow={t(copy.agents.eyebrow)} title={t(copy.agents.title)} />
-      <ul class="person-grid">
-        {estateAgents.map((agent, index) => (
-          <li class="person-card">
-            <TemplateArt kind="person" tone={((index + 1) % 4) as 0 | 1 | 2 | 3} class="person-card__art" />
-            <h3>{t(agent.name)}</h3>
-            <p class="person-card__role">{t(agent.role)}</p>
-            <p class="person-card__meta">{t(agent.languages)} · {fill(t(copy.agents.deals), { n: agent.deals })}</p>
-            <a class="action action--secondary" href={`tel:${agent.phone.replaceAll(" ", "")}`}>{t(copy.agents.call)} <bdi dir="ltr">{agent.phone}</bdi></a>
-          </li>
-        ))}
-      </ul>
+  <section id="sell" class="estate-sell" aria-labelledby="sell-title">
+    <div class="container estate-sell__inner">
+      <div>
+        <h2 id="sell-title" class="estate-sell__title">{t(copy.sell.title)}</h2>
+        <p>{t(copy.sell.body)}</p>
+      </div>
+      <form class="estate-sell__form" data-demo-form>
+        <label class="field">
+          <span class="field__label">{t(copy.sell.address)}</span>
+          <input class="field__input" type="text" autocomplete="street-address" required />
+        </label>
+        <label class="field">
+          <span class="field__label">{t(copy.sell.phone)}</span>
+          <input class="field__input" type="tel" autocomplete="tel" required />
+        </label>
+        <button class="estate-button estate-button--light" type="submit">{t(copy.sell.submit)}</button>
+        <p class="form-note" role="status">{requireCatalogEntry(page.common, "templates_demo_form")}</p>
+      </form>
     </div>
   </section>
 </TemplateLayout>

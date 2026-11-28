@@ -1,0 +1,76 @@
+/* Clearwater Dental (clinic template, original look): clean white and pale sage, deep green actions, Manrope. */
+[data-template-brand="services"] {
+  color-scheme: light;
+  --color-canvas: #f6f8f6;
+  --color-canvas-accent: #e8f0ec;
+  --color-surface: #ffffff;
+  --color-surface-strong: #dde8e3;
+  --color-text: #12231e;
+  --color-text-muted: #52645e;
+  --color-text-inverse: #ffffff;
+  --color-border: #d8e2de;
+  --color-border-strong: #8fa59d;
+  --color-action: #1f6b57;
+  --color-action-hover: #175644;
+  --color-action-text: #1c6552;
+  --color-action-soft: #dcefe8;
+  --color-on-action: #ffffff;
+  --color-accent: #c2603f;
+  --color-accent-soft: #fbe6de;
+  --color-focus: #b4530a;
+  --color-danger: #b42335;
+  --color-danger-soft: #ffe3e7;
+  --color-band: #133a30;
+  --color-on-band: #eef6f2;
+  --color-on-band-muted: #a9c6bb;
+  --color-band-border: #24524a;
+  --font-sans: "Manrope", "Anuphan", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Manrope", "Anuphan", ui-sans-serif, system-ui, sans-serif;
+  --eyebrow-font: "Manrope", "Anuphan", ui-sans-serif, sans-serif;
+  --display-weight: 700;
+  --display-tracking: -0.03em;
+  --display-transform: none;
+  --display-style: normal;
+  --eyebrow-tracking: 0.04em;
+  --eyebrow-transform: none;
+  --line-tight: 1.1;
+  --radius-sm: 0.625rem;
+  --radius-md: 1rem;
+  --radius-lg: 1.5rem;
+  --radius-action: 999px;
+  --shadow-surface: 0 1px 2px rgb(18 35 30 / 6%);
+  --shadow-raised: 0 20px 50px -24px rgb(18 35 30 / 30%);
+  --shadow-action: none;
+  --hero-backdrop: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  [data-template-brand="services"] {
+    color-scheme: dark;
+    --color-canvas: #0e1714;
+    --color-canvas-accent: #13201b;
+    --color-surface: #15211d;
+    --color-surface-strong: #1e2d28;
+    --color-text: #e6efeb;
+    --color-text-muted: #9db3ab;
+    --color-text-inverse: #0e1714;
+    --color-border: #24352f;
+    --color-border-strong: #4f6a61;
+    --color-action: #6fd0b0;
+    --color-action-hover: #95dfc6;
+    --color-action-text: #6fd0b0;
+    --color-action-soft: #163a30;
+    --color-on-action: #08201a;
+    --color-accent: #f0a088;
+    --color-accent-soft: #3e2118;
+    --color-focus: #f0a088;
+    --color-danger: #ff9aa9;
+    --color-danger-soft: #45161e;
+    --color-band: #d7ece4;
+    --color-on-band: #0e1714;
+    --color-on-band-muted: #3c544c;
+    --color-band-border: #a9c6bb;
+    --shadow-surface: none;
+    --shadow-raised: 0 20px 50px -24px rgb(0 0 0 / 70%);
+  }
+}

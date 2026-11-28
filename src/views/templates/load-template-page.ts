@@ -4,8 +4,7 @@ import type { CatalogEntries } from "../../i18n/catalog-schema";
 import type { LocaleDefinition, LocaleRegistry } from "../../i18n/locale-registry";
 import { loadCatalog } from "../../i18n/load-catalog";
 import { getSiteRuntime } from "../../runtime/site-runtime";
-import { getTemplate, isTemplateId, resolveTemplateStyle, type TemplateDefinition } from "../../templates/registry";
-import type { ThemePresetId } from "../../themes/registry";
+import { getTemplate, isTemplateId, resolveTemplateStyle, type TemplateDefinition, type TemplateStyle } from "../../templates/registry";
 import { ThemeGalleryNotFoundError } from "../themes/load-gallery-page";
 
 export interface TemplatePageData {
@@ -14,7 +13,7 @@ export interface TemplatePageData {
   registry: LocaleRegistry;
   common: CatalogEntries;
   template: TemplateDefinition;
-  style: ThemePresetId;
+  style: TemplateStyle;
   query: URLSearchParams;
 }
 
@@ -36,7 +35,7 @@ export async function loadTemplatePage(localeCode: string, templateId: string, u
     registry,
     common,
     template,
-    style: resolveTemplateStyle(template, url.searchParams.get("style")),
+    style: resolveTemplateStyle(url.searchParams.get("style")),
     query: url.searchParams,
   };
 }
