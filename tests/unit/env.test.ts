@@ -31,6 +31,17 @@ describe("S2", () => {
     expect(parsed.server.themeGallery).toBe(true);
   });
 
+  it("treats empty optional settings as unset (compose passes ${VAR:-} as an empty string)", () => {
+    const parsed = parseSiteEnvironment({
+      SITE_API_BASE_URL: "https://api.tewarach-dev.me/api/v1",
+      PUBLIC_SITE_URL: "https://tewarach-dev.me",
+      PUBLIC_SITE_THEME: "",
+      SITE_THEME_GALLERY: "",
+    });
+    expect(parsed.public.theme).toBeUndefined();
+    expect(parsed.server.themeGallery).toBe(false);
+  });
+
   it("rejects unknown theme presets and non-boolean gallery flags", () => {
     const base = {
       SITE_API_BASE_URL: "https://api.tewarach-dev.me/api/v1",

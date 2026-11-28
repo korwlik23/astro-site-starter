@@ -3,12 +3,14 @@ import { z } from "zod";
 import { themePresetIds, type ThemePresetId } from "../themes/registry";
 
 const publicSecretPattern = /(SECRET|TOKEN|PASSWORD|PRIVATE|CREDENTIAL|KEY)/i;
-const booleanFlag = z.enum(["true", "false"]).optional();
+/** Optional setting where an empty value means unset: compose passes `${VAR:-}` as "". */
+const optionalSetting = <T extends z.ZodType>(schema: T) =>
+  z.preprocess((value) => (value === "" ? undefined : value), schema.optional());
 const environmentSchema = z.object({
   SITE_API_BASE_URL: z.url(),
   PUBLIC_SITE_URL: z.url(),
-  PUBLIC_SITE_THEME: z.enum(themePresetIds).optional(),
-  SITE_THEME_GALLERY: booleanFlag,
+  PUBLIC_SITE_THEME: optionalSetting(z.enum(themePresetIds)),
+  SITE_THEME_GALLERY: optionalSetting(z.enum(["true", "false"])),
 });
 
 export interface SiteEnvironment {
