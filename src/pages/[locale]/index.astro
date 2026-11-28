@@ -9,6 +9,7 @@ import SiteLayout from "../../layouts/SiteLayout.astro";
 import { getSiteRuntime } from "../../runtime/site-runtime";
 import type { ThemePresetId } from "../../themes/registry";
 import HomeView from "../../views/HomeView.astro";
+import StatusPage from "../../views/StatusPage.astro";
 
 export const prerender = false;
 
@@ -25,7 +26,7 @@ interface PageData {
 }
 
 let page: PageData | undefined;
-let errorMessage = "";
+let errorStatus: 404 | 503 | undefined;
 try {
   const runtime = getSiteRuntime();
   const registry = await runtime.locales.get();
@@ -50,14 +51,14 @@ try {
 } catch (error) {
   if (error instanceof LocaleNotAvailableError) {
     Astro.response.status = 404;
-    errorMessage = "Not found";
+    errorStatus = 404;
   } else if (
     error instanceof LocaleRegistryUnavailableError ||
     error instanceof APIRequestError
   ) {
     Astro.response.status = 503;
     Astro.response.headers.set("cache-control", "no-store");
-    errorMessage = "Service unavailable";
+    errorStatus = 503;
   } else {
     throw error;
   }
@@ -81,6 +82,4 @@ try {
       preset={page.preset}
     />
   </SiteLayout>
-) : (
-  <main><h1>{errorMessage}</h1></main>
-)}
+) : <StatusPage code={errorStatus ?? 404} />}

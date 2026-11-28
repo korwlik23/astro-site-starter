@@ -1,0 +1,8 @@
+---
+import StatusPage from "../views/StatusPage.astro";
+
+export const prerender = false;
+Astro.response.status = 404;
+---
+
+<StatusPage code={404} />

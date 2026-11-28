@@ -3,7 +3,8 @@ import { APIRequestError, LocaleRegistryUnavailableError } from "../../../api/er
 import { bundledCatalog } from "../../../i18n/load-catalog";
 import { requireAvailableLocale, LocaleNotAvailableError } from "../../../i18n/availability";
 import type { LocaleRegistry } from "../../../i18n/locale-registry";
-import BaseLayout from "../../../layouts/BaseLayout.astro";
+import SiteLayout from "../../../layouts/SiteLayout.astro";
+import StatusPage from "../../../views/StatusPage.astro";
 import ArticleView from "../../../views/ArticleView.astro";
 import { applyPublicCacheHeaders, requestMatchesETag } from "../../../cms/route-utils";
 import { getSiteRuntime } from "../../../runtime/site-runtime";
@@ -16,7 +17,7 @@ const runtime = getSiteRuntime();
 let registry: LocaleRegistry | undefined;
 let locale: Awaited<ReturnType<typeof requireAvailableLocale>> | undefined;
 let content: Awaited<ReturnType<typeof loadPost>> | undefined;
-let errorMessage = "";
+let errorStatus: 404 | 503 | undefined;
 try {
   registry = await runtime.locales.get();
   locale = requireAvailableLocale(registry, Astro.params.locale ?? "");
@@ -30,11 +31,11 @@ try {
 } catch (error) {
   if (error instanceof LocaleNotAvailableError || error instanceof APIRequestError && error.status === 404) {
     Astro.response.status = 404;
-    errorMessage = "Not found";
+    errorStatus = 404;
   } else if (error instanceof LocaleRegistryUnavailableError || error instanceof APIRequestError && error.status >= 500) {
     Astro.response.status = 503;
     Astro.response.headers.set("cache-control", "no-store");
-    errorMessage = "Service unavailable";
+    errorStatus = 503;
   } else {
     throw error;
   }
@@ -49,7 +50,7 @@ async function loadPost(code: string, slug: string) {
 ---
 
 {content && locale && registry ? (
-  <BaseLayout siteUrl={loadSiteConfig().public.siteUrl} locale={locale} registry={registry} common={bundledCatalog(locale.code, "common")} title={content.content.seo.title || content.content.title} description={content.content.seo.description || content.content.excerpt} metadata={buildPageMetadata({ siteUrl: loadSiteConfig().public.siteUrl, locale, registry, title: content.content.seo.title || content.content.title, description: content.content.seo.description || content.content.excerpt, content: content.content })}>
-    <ArticleView content={content.content} locale={locale} registry={registry} common={bundledCatalog(locale.code, "common")} />
-  </BaseLayout>
-) : <main><h1>{errorMessage}</h1></main>}
+  <SiteLayout siteUrl={loadSiteConfig().public.siteUrl} locale={locale} registry={registry} common={bundledCatalog(locale.code, "common")} navigation={bundledCatalog(locale.code, "navigation")} currentPath={`blog/${content.content.slug}`} title={content.content.seo.title || content.content.title} description={content.content.seo.description || content.content.excerpt} metadata={buildPageMetadata({ siteUrl: loadSiteConfig().public.siteUrl, locale, registry, title: content.content.seo.title || content.content.title, description: content.content.seo.description || content.content.excerpt, content: content.content })}>
+    <ArticleView content={content.content} locale={locale} registry={registry} common={bundledCatalog(locale.code, "common")} navigation={bundledCatalog(locale.code, "navigation")} />
+  </SiteLayout>
+) : <StatusPage code={errorStatus ?? 404} />}

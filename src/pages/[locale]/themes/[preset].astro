@@ -1,4 +1,5 @@
 ---
+import StatusPage from "../../../views/StatusPage.astro";
 import { APIRequestError, LocaleRegistryUnavailableError } from "../../../api/errors";
 import ThemeDock from "../../../components/themes/ThemeDock.astro";
 import { LocaleNotAvailableError } from "../../../i18n/availability";
@@ -11,7 +12,7 @@ import { loadGalleryPage, ThemeGalleryNotFoundError, type GalleryPageData } from
 export const prerender = false;
 
 let page: (GalleryPageData & { preset: ThemePresetId }) | undefined;
-let errorMessage = "";
+let errorStatus: 404 | 503 | undefined;
 try {
   const preset = Astro.params.preset ?? "";
   if (!isThemePresetId(preset)) throw new ThemeGalleryNotFoundError();
@@ -21,11 +22,11 @@ try {
 } catch (error) {
   if (error instanceof ThemeGalleryNotFoundError || error instanceof LocaleNotAvailableError) {
     Astro.response.status = 404;
-    errorMessage = "Not found";
+    errorStatus = 404;
   } else if (error instanceof LocaleRegistryUnavailableError || error instanceof APIRequestError) {
     Astro.response.status = 503;
     Astro.response.headers.set("cache-control", "no-store");
-    errorMessage = "Service unavailable";
+    errorStatus = 503;
   } else {
     throw error;
   }
@@ -56,5 +57,5 @@ try {
     />
   </SiteLayout>
 ) : (
-  <main><h1>{errorMessage}</h1></main>
+  <StatusPage code={errorStatus ?? 404} />
 )}

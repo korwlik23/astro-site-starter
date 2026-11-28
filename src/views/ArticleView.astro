@@ -1,8 +1,31 @@
 ---
-import CmsPageView from "./CmsPageView.astro";
+import BlockRenderer from "../blocks/BlockRenderer.astro";
+import Breadcrumbs from "../components/site/Breadcrumbs.astro";
+import { requireCatalogEntry } from "../i18n/catalog-schema";
+import { localePath } from "../i18n/locale-url";
+import { formatContentDate } from "./content-dates";
 import type { PublicContentProps } from "./public-content";
 
-const props = Astro.props as PublicContentProps;
+/** A blog post: reading column, publish date, and a way back to the list. */
+const { content, locale, common, navigation } = Astro.props as PublicContentProps;
+const blogHref = localePath(locale.code, "blog");
+const published = formatContentDate(content.published_at, locale.code);
 ---
 
-<CmsPageView {...props} />
+<div class="content-main">
+  <Breadcrumbs locale={locale} common={common} title={content.title} parent={{ label: requireCatalogEntry(navigation, "blog"), href: blogHref }} />
+  <article class="content-article">
+    <header class="content-title">
+      <p class="eyebrow">{requireCatalogEntry(common, "content_kind_post")}</p>
+      <h1>{content.title}</h1>
+      {content.excerpt ? <p class="excerpt">{content.excerpt}</p> : null}
+      {published ? <p class="content-meta">{requireCatalogEntry(common, "published_on")} <time datetime={content.published_at}>{published}</time></p> : null}
+    </header>
+    <div class="content-blocks">
+      {content.blocks.map((block) => <BlockRenderer block={block} />)}
+    </div>
+    <footer class="content-article__footer">
+      <a class="action action--secondary" href={blogHref}>← {requireCatalogEntry(common, "blog_title")}</a>
+    </footer>
+  </article>
+</div>

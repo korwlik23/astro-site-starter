@@ -6,6 +6,8 @@ import { getSiteRuntime } from "./runtime/site-runtime";
 
 const unlocalizedPaths = new Set([
   "",
+  "404",
+  "503",
   "healthz",
   "robots.txt",
   "rss",
@@ -13,6 +15,8 @@ const unlocalizedPaths = new Set([
   "sitemap-index.xml",
 ]);
 
+// Unknown locales and an unreachable locale registry render the shared status pages
+// (src/pages/404.astro, 503.astro) instead of a bare text response.
 export const onRequest = defineMiddleware(async ({ url }, next) => {
   const firstSegment = url.pathname.split("/").filter(Boolean)[0] ?? "";
   if (unlocalizedPaths.has(firstSegment) || firstSegment.startsWith("_")) {
@@ -25,13 +29,12 @@ export const onRequest = defineMiddleware(async ({ url }, next) => {
     return next();
   } catch (error) {
     if (error instanceof LocaleNotAvailableError) {
-      return new Response("Not found", { status: 404 });
+      return next("/404");
     }
     if (error instanceof LocaleRegistryUnavailableError) {
-      return new Response("Service unavailable", {
-        status: 503,
-        headers: { "cache-control": "no-store" },
-      });
+      const response = await next("/503");
+      response.headers.set("cache-control", "no-store");
+      return response;
     }
     throw error;
   }

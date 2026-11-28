@@ -1,0 +1,9 @@
+---
+import StatusPage from "../views/StatusPage.astro";
+
+export const prerender = false;
+Astro.response.status = 503;
+Astro.response.headers.set("cache-control", "no-store");
+---
+
+<StatusPage code={503} />

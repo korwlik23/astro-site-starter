@@ -1,32 +1,41 @@
 ---
-import { enabledLocales, type LocaleDefinition, type LocaleRegistry } from "../i18n/locale-registry";
+import { requireCatalogEntry, type CatalogEntries } from "../i18n/catalog-schema";
+import type { LocaleDefinition } from "../i18n/locale-registry";
 import { localePath } from "../i18n/locale-url";
-import type { CatalogEntries } from "../i18n/catalog-schema";
+import { formatContentDate } from "./content-dates";
 import type { PublicPostItem } from "./public-content";
 
 interface Props {
   posts: readonly PublicPostItem[];
   locale: LocaleDefinition;
-  registry: LocaleRegistry;
   common: CatalogEntries;
 }
 
-const { posts, locale, registry, common } = Astro.props as Props;
-const languages = enabledLocales(registry).filter((item) => item.selectable);
+const { posts, locale, common } = Astro.props;
 ---
 
-<header class="content-header">
-  <a class="brand" href={localePath(locale.code)}>{common.brand ?? "Go Lang Starter"}</a>
-  <div class="language-switcher" aria-label={common.language ?? "Language"}>
-    {languages.map((language) => <a href={localePath(language.code, "blog")} lang={language.code} aria-current={language.code === locale.code ? "page" : undefined}>{language.code.toUpperCase()}</a>)}
-  </div>
-</header>
-
-<main id="main" class="content-main">
-  <header class="content-title"><p class="eyebrow">BLOG</p><h1>Latest articles</h1><p class="excerpt">Published insights and updates.</p></header>
+<div class="content-main blog-index">
+  <header class="content-title blog-index__head">
+    <p class="eyebrow">{requireCatalogEntry(common, "blog_eyebrow")}</p>
+    <h1>{requireCatalogEntry(common, "blog_title")}</h1>
+    <p class="excerpt">{requireCatalogEntry(common, "blog_summary")}</p>
+  </header>
   {posts.length > 0 ? (
-    <div class="post-list">
-      {posts.map((post) => <article><p class="eyebrow">{post.updated_at.slice(0, 10)}</p><h2><a href={localePath(locale.code, `blog/${post.slug}`)}>{post.title}</a></h2></article>)}
+    <ol class="post-list">
+      {posts.map((post) => {
+        const date = formatContentDate(post.updated_at, locale.code);
+        return (
+          <li class="post-list__item">
+            {date ? <time class="post-list__date" datetime={post.updated_at}>{date}</time> : null}
+            <h2 class="post-list__title"><a href={localePath(locale.code, `blog/${post.slug}`)}>{post.title}</a></h2>
+          </li>
+        );
+      })}
+    </ol>
+  ) : (
+    <div class="empty-state" role="status">
+      <h2>{requireCatalogEntry(common, "blog_empty_title")}</h2>
+      <p>{requireCatalogEntry(common, "blog_empty_body")}</p>
     </div>
-  ) : <p class="empty-state">No published articles yet.</p>}
-</main>
+  )}
+</div>
