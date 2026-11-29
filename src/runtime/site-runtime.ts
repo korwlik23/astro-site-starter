@@ -1,4 +1,5 @@
 import { PublicAPIClient } from "../api/client";
+import { retryOnConnectionError } from "../api/retrying-fetch";
 import { SiteServerAPIClient } from "../api/server-client";
 import { LocaleRegistryCache } from "../cms/cache/locale-cache";
 import { PublicContentLoader } from "../cms/content-loader";
@@ -18,8 +19,10 @@ let runtime: SiteRuntime | undefined;
 export function getSiteRuntime(): SiteRuntime {
   if (runtime) return runtime;
   const config = loadSiteConfig();
-  const api = new SiteServerAPIClient(config.server.apiBaseUrl);
-  const publicApi = new PublicAPIClient(config.server.apiBaseUrl);
+  // API อยู่ใน network ภายใน — ตอน API rolling deploy ตัวใหม่อาจยังไม่รับ connection (ดู retrying-fetch)
+  const request = retryOnConnectionError(fetch);
+  const api = new SiteServerAPIClient(config.server.apiBaseUrl, request);
+  const publicApi = new PublicAPIClient(config.server.apiBaseUrl, request);
   runtime = {
     api,
     publicApi,

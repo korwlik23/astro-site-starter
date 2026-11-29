@@ -10,6 +10,6 @@ infra deploy shop
 
 | | |
 |---|---|
-| **URL ของ API** | `SITE_API_BASE_URL` = URL สาธารณะของ API (`https://shop-api.<โดเมน>/api/v1`) — ไม่ใช้ `http://api:8080` เพราะชื่อ service `api` ชนกันเมื่อมีหลาย suite ในเครื่องเดียว |
+| **URL ของ API** | `SITE_API_BASE_URL` = API ผ่าน network ภายใน (`http://shop-api:8080/api/v1`) — ชื่อ `shop-api` คือ network alias ของ API (ไม่ใช้ชื่อ service `api` เพราะชนกันเมื่อมีหลาย suite) · API อยู่คนละเครื่อง → ใช้ URL สาธารณะ |
 | **rolling deploy** | healthcheck ด้วย `node` ที่ `/healthz` (image node slim ไม่มี `wget`) + `/tmp/drain` · `/healthz` ไม่เรียก API — API ช้า เว็บไม่ถูกถอดตาม |
 | **read-only rootfs** | เขียนได้เฉพาะ `/tmp` (tmpfs) · session ของ Astro อยู่ในหน่วยความจำ (`lruCache`) |
