@@ -21,13 +21,14 @@ function envExample(): Map<string, string> {
 
 // token ที่ InfraStack รู้จัก (scripts/lib/project-tokens.sh)
 const knownToken =
-  /^__(PROJECT|DB_USER|DB_PASSWORD|DB_RUNTIME_USER|DB_RUNTIME_PASSWORD|GENERATE|GENERATE_B64|PROXY_CIDR|ROOT:[A-Z0-9_]+|SUITE_ORIGIN:(api|admin|site)|SUITE_HOST:(api|admin|site))__$/;
+  /^__(PROJECT|DB_USER|DB_PASSWORD|DB_RUNTIME_USER|DB_RUNTIME_PASSWORD|GENERATE|GENERATE_B64|PROXY_CIDR|ROOT:[A-Z0-9_]+|SUITE_ORIGIN:(api|admin|site)|SUITE_HOST:(api|admin|site)|SUITE_PROJECT:(api|admin|site))__$/;
 
 // ค่าที่ InfraStack ใส่ให้ suite "shop" บนโดเมน example.com
 const suite: Record<string, string> = {
   "__SUITE_ORIGIN:api__": "https://shop-api.example.com",
   "__SUITE_ORIGIN:site__": "https://shop.example.com",
   "__SUITE_HOST:site__": "shop.example.com",
+  "__SUITE_PROJECT:api__": "shop-api",
   __PROJECT__: "shop-site",
 };
 const resolveTokens = (value: string) =>
@@ -65,9 +66,8 @@ describe("InfraStack deploy template", () => {
       SITE_API_BASE_URL: resolveTokens(env.get("SITE_API_BASE_URL") ?? ""),
       PUBLIC_SITE_URL: resolveTokens(env.get("PUBLIC_SITE_URL") ?? ""),
     });
-    expect(parsed.server.apiBaseUrl).toBe(
-      "https://shop-api.example.com/api/v1",
-    );
+    // network ภายใน: alias ของ API (shop-api) — ไม่ผ่าน DNS / Cloudflare
+    expect(parsed.server.apiBaseUrl).toBe("http://shop-api:8080/api/v1");
     expect(parsed.public.siteUrl).toBe("https://shop.example.com");
   });
 
