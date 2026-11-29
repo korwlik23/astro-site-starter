@@ -1,10 +1,9 @@
 ---
-import SectionHeading from "../../../components/sections/SectionHeading.astro";
-import TemplateArt from "../../../components/templates/TemplateArt.astro";
+import Photo from "../../../components/templates/Photo.astro";
 import { requireCatalogEntry } from "../../../i18n/catalog-schema";
 import TemplateLayout from "../../../layouts/TemplateLayout.astro";
 import { fill } from "../../../templates/localized";
-import { shopCategories, shopCopy, shopProducts, shopReviews, findShopProduct } from "../../../templates/shop/sample";
+import { findShopProduct, shopCategories, shopCopy, shopProducts, shopReviews } from "../../../templates/shop/sample";
 import type { TemplatePageData } from "../load-template-page";
 import ProductCard from "./ProductCard.astro";
 import { shopChrome } from "./shop-chrome";
@@ -15,103 +14,87 @@ const { lang, t, home, product: productHref, layout } = shopChrome(page);
 const requested = page.query.get("category");
 const active = shopCategories.find((category) => category.id === requested);
 const products = active ? shopProducts.filter((item) => item.category === active.id) : shopProducts;
+const countIn = (id: string) => shopProducts.filter((item) => item.category === id).length;
 const copy = shopCopy;
+const [leadReview, ...moreReviews] = shopReviews;
+const leadProduct = leadReview ? findShopProduct(leadReview.product) : undefined;
 ---
 
 <TemplateLayout {...layout} title={t(copy.hero.title)} description={t(copy.hero.summary)}>
   <section class="shop-hero" aria-labelledby="shop-title">
-    <div class="container shop-hero__inner">
-      <div class="shop-hero__copy">
-        <p class="eyebrow">{t(copy.hero.eyebrow)}</p>
-        <h1 id="shop-title" class="display shop-hero__title">{t(copy.hero.title)}</h1>
-        <p class="shop-hero__summary">{t(copy.hero.summary)}</p>
-        <div class="action-row">
-          <a class="action action--primary" href={home({}, "#products")}>{t(copy.hero.primary)}<span class="arrow" aria-hidden="true">→</span></a>
-          <a class="action action--secondary" href={home({}, "#categories")}>{t(copy.hero.secondary)}</a>
-        </div>
-      </div>
-      <div class="shop-hero__collage" aria-hidden="true">
-        <TemplateArt kind="mug" tone={0} ratio="tall" class="shop-hero__art shop-hero__art--a" />
-        <TemplateArt kind="pendant" tone={2} class="shop-hero__art shop-hero__art--b" />
-        <TemplateArt kind="throw" tone={1} class="shop-hero__art shop-hero__art--c" />
-      </div>
+    <Photo id="shop/shop-hero" alt="" sizes="100vw" eager class="shop-hero__photo" />
+    <div class="container shop-hero__caption">
+      <p class="shop-hero__season">{t(copy.hero.eyebrow)}</p>
+      <h1 id="shop-title" class="shop-hero__title">{t(copy.hero.title)}</h1>
+      <a class="shop-link shop-link--light" href={home({}, "#products")}>{t(copy.hero.primary)}</a>
     </div>
   </section>
 
-  <section id="categories" class="template-section" aria-labelledby="categories-title">
+  <section id="products" class="shop-collection" aria-labelledby="products-title">
     <div class="container">
-      <SectionHeading id="categories-title" eyebrow={t(copy.categories.eyebrow)} title={t(copy.categories.title)} />
-      <ul class="shop-categories">
-        {shopCategories.map((category) => (
-          <li>
-            <a class="shop-category" href={home({ category: category.id }, "#products")}>
-              <TemplateArt kind={category.art} tone={category.tone} ratio="wide" />
-              <span class="shop-category__name">{t(category.name)}</span>
-              <span class="shop-category__blurb">{t(category.blurb)}</span>
+      <header class="shop-collection__head">
+        <h2 id="products-title" class="shop-collection__title">{active ? t(active.name) : t(copy.products.title)}</h2>
+        <nav class="shop-filter" aria-label={t(copy.products.filterLabel)}>
+          <a href={home({}, "#products")} aria-current={active ? undefined : "page"}>{t(copy.products.all)}<sup>{shopProducts.length}</sup></a>
+          {shopCategories.map((category) => (
+            <a href={home({ category: category.id }, "#products")} aria-current={active?.id === category.id ? "page" : undefined}>
+              {t(category.name)}<sup>{countIn(category.id)}</sup>
             </a>
-          </li>
-        ))}
-      </ul>
-    </div>
-  </section>
-
-  <section id="products" class="template-section" aria-labelledby="products-title">
-    <div class="container">
-      <div class="shop-products__head">
-        <SectionHeading id="products-title" eyebrow={t(copy.products.eyebrow)} title={active ? t(active.name) : t(copy.products.title)} />
-        <p class="shop-products__count" aria-live="polite">{fill(t(copy.products.count), { n: products.length })}</p>
-      </div>
-      <nav class="chip-row" aria-label={t(copy.products.filterLabel)}>
-        <a class="chip" href={home({}, "#products")} aria-current={active ? undefined : "page"}>{t(copy.products.all)}</a>
-        {shopCategories.map((category) => (
-          <a class="chip" href={home({ category: category.id }, "#products")} aria-current={active?.id === category.id ? "page" : undefined}>{t(category.name)}</a>
-        ))}
-      </nav>
-      <div class="product-grid">
-        {products.map((item) => <ProductCard product={item} href={productHref(item.slug)} lang={lang} />)}
+          ))}
+        </nav>
+        <p class="visually-hidden" aria-live="polite">{fill(t(copy.products.count), { n: products.length })}</p>
+      </header>
+      <div class="shop-grid">
+        {products.map((item, index) => <ProductCard product={item} href={productHref(item.slug)} lang={lang} eager={index < 2} />)}
       </div>
     </div>
   </section>
 
-  <section class="template-section" aria-labelledby="promo-title">
-    <div class="container">
-      <div class="shop-promo">
-        <div>
-          <p class="eyebrow">{t(copy.promo.eyebrow)}</p>
-          <h2 id="promo-title" class="display shop-promo__title">{t(copy.promo.title)}</h2>
-          <p>{t(copy.promo.body)}</p>
-        </div>
-        <a class="action action--on-band" href={home({ category: "ceramics" }, "#products")}>{t(copy.promo.action)}</a>
-        <TemplateArt kind="bowl" tone={0} class="shop-promo__art" />
+  <section class="shop-story" aria-labelledby="story-title">
+    <div class="container shop-story__inner">
+      <Photo id="shop/shop-studio" alt="" ratio="4 / 5" sizes="(min-width: 64rem) 45vw, 100vw" class="shop-story__photo" />
+      <div class="shop-story__text">
+        <p class="shop-kicker">{t(copy.story.eyebrow)}</p>
+        <h2 id="story-title" class="shop-story__title">{t(copy.story.title)}</h2>
+        <p class="shop-story__body">{t(copy.story.body)}</p>
+        <dl class="shop-facts">
+          {copy.story.facts.map((fact) => (
+            <div><dt>{t(fact.label)}</dt><dd>{fact.value}</dd></div>
+          ))}
+        </dl>
+        <a class="shop-link" href={home({}, "#products")}>{t(copy.story.link)}</a>
       </div>
     </div>
   </section>
 
-  <section id="delivery" class="template-section template-section--tight" aria-label={t(copy.nav.help)}>
-    <div class="container">
-      <ul class="perk-row">
-        {copy.perks.map((perk) => (
-          <li><strong>{t(perk.title)}</strong><span>{t(perk.body)}</span></li>
-        ))}
-      </ul>
+  <section class="shop-offer" aria-labelledby="offer-title">
+    <div class="container shop-offer__inner">
+      <h2 id="offer-title" class="shop-offer__title">{t(copy.promo.title)}</h2>
+      <p>{t(copy.promo.body)}</p>
+      <a class="shop-link" href={home({ category: "ceramics" }, "#products")}>{t(copy.promo.action)}</a>
     </div>
   </section>
 
-  <section id="reviews" class="template-section" aria-labelledby="reviews-title">
+  <section id="reviews" class="shop-reviews" aria-labelledby="reviews-title">
     <div class="container">
-      <SectionHeading id="reviews-title" eyebrow={t(copy.reviews.eyebrow)} title={t(copy.reviews.title)} summary={t(copy.reviews.average)} />
-      <ul class="quote-grid">
-        {shopReviews.map((review) => {
+      <h2 id="reviews-title" class="shop-kicker">{t(copy.reviews.title)} · {t(copy.reviews.average)}</h2>
+      {leadReview ? (
+        <figure class="shop-reviews__lead">
+          <blockquote><p>{t(leadReview.quote)}</p></blockquote>
+          <figcaption>
+            {t(leadReview.name)}
+            {leadProduct ? <> · <a href={productHref(leadProduct.slug)}>{t(leadProduct.name)}</a></> : null}
+          </figcaption>
+        </figure>
+      ) : null}
+      <ul class="shop-reviews__more">
+        {moreReviews.map((review) => {
           const reviewed = findShopProduct(review.product);
           return (
             <li>
-              <figure class="quote-card">
-                <p class="quote-card__stars" aria-hidden="true">★★★★★</p>
+              <figure>
                 <blockquote><p>{t(review.quote)}</p></blockquote>
-                <figcaption>
-                  <strong>{t(review.name)}</strong>
-                  {reviewed ? <a href={productHref(reviewed.slug)}>{t(reviewed.name)}</a> : null}
-                </figcaption>
+                <figcaption>{t(review.name)}{reviewed ? <> · <a href={productHref(reviewed.slug)}>{t(reviewed.name)}</a></> : null}</figcaption>
               </figure>
             </li>
           );
@@ -120,22 +103,28 @@ const copy = shopCopy;
     </div>
   </section>
 
-  <section class="template-section" aria-labelledby="newsletter-title">
+  <section id="delivery" class="shop-terms" aria-label={t(copy.nav.help)}>
     <div class="container">
-      <div class="newsletter">
-        <div>
-          <h2 id="newsletter-title" class="display newsletter__title">{t(copy.newsletter.title)}</h2>
-          <p>{t(copy.newsletter.body)}</p>
-        </div>
-        <form class="newsletter__form" data-demo-form>
-          <label class="field">
-            <span class="field__label">{t(copy.newsletter.label)}</span>
-            <input class="field__input" type="email" autocomplete="email" required />
-          </label>
-          <button class="action action--primary" type="submit">{t(copy.newsletter.action)}</button>
-          <p class="form-note" role="status">{requireCatalogEntry(page.common, "templates_demo_form")}</p>
-        </form>
+      <ul class="shop-terms__list">
+        {copy.perks.map((perk) => <li><strong>{t(perk.title)}</strong><span>{t(perk.body)}</span></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="shop-letter" aria-labelledby="newsletter-title">
+    <div class="container shop-letter__inner">
+      <div>
+        <h2 id="newsletter-title" class="shop-letter__title">{t(copy.newsletter.title)}</h2>
+        <p>{t(copy.newsletter.body)}</p>
       </div>
+      <form class="shop-letter__form" data-demo-form>
+        <label class="field">
+          <span class="field__label">{t(copy.newsletter.label)}</span>
+          <input class="field__input" type="email" autocomplete="email" required />
+        </label>
+        <button class="shop-button" type="submit">{t(copy.newsletter.action)}</button>
+        <p class="form-note" role="status">{requireCatalogEntry(page.common, "templates_demo_form")}</p>
+      </form>
     </div>
   </section>
 </TemplateLayout>

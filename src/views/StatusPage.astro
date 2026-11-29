@@ -1,0 +1,47 @@
+---
+/*
+ * Error document for 404 and 503. It is self-contained on purpose: it renders from bundled
+ * copy only, so it still works when the API (locales, catalogs, theme) is the thing that failed.
+ */
+import { requireCatalogEntry } from "../i18n/catalog-schema";
+import { fill } from "../templates/localized";
+import { statusCatalog } from "../i18n/status-locale";
+import { localePath } from "../i18n/locale-url";
+import { defaultThemePreset } from "../themes/registry";
+import "../styles/global.css";
+
+interface Props { code: 404 | 503 }
+const { code } = Astro.props;
+// originPathname keeps the visitor's path (and so their language) when the middleware rewrote to /404 or /503.
+const requestPath = Astro.originPathname || Astro.url.pathname;
+const { locale, common } = statusCatalog(requestPath);
+const title = requireCatalogEntry(common, `status_${code}_title`);
+const body = requireCatalogEntry(common, `status_${code}_body`);
+const home = localePath(locale);
+---
+
+<!doctype html>
+<html lang={locale} dir="ltr" data-theme-preset={defaultThemePreset}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>{title} | {common.brand}</title>
+  </head>
+  <body>
+    <main id="main" class="status-page">
+      <a class="status-page__brand" href={home}>{common.brand}</a>
+      <div class="status-page__body">
+        <p class="status-page__code" aria-hidden="true">{code}</p>
+        <p class="eyebrow">{fill(requireCatalogEntry(common, "status_eyebrow"), { code })}</p>
+        <h1 class="status-page__title">{title}</h1>
+        <p class="status-page__text">{body}</p>
+        <div class="status-page__actions">
+          {code === 503 ? <a class="action action--primary" href="">{requireCatalogEntry(common, "status_retry")}</a> : null}
+          <a class={code === 503 ? "action action--secondary" : "action action--primary"} href={home}>{requireCatalogEntry(common, "status_home")}</a>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>

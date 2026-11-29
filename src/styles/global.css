@@ -10,6 +10,10 @@
 @import "./themes/duo.css";
 @import "./themes/atlas.css";
 @import "./themes/console.css";
+@import "./brands/shop.css";
+@import "./brands/estate.css";
+@import "./brands/restaurant.css";
+@import "./brands/services.css";
 @import "./base.css";
 @import "./components/actions.css";
 @import "./components/shell.css";

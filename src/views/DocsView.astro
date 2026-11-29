@@ -1,8 +1,34 @@
 ---
-import CmsPageView from "./CmsPageView.astro";
+import BlockRenderer from "../blocks/BlockRenderer.astro";
+import Breadcrumbs from "../components/site/Breadcrumbs.astro";
+import DocsSidebar from "../components/site/DocsSidebar.astro";
+import type { DocsLink } from "../cms/docs-menu";
+import { requireCatalogEntry } from "../i18n/catalog-schema";
+import { formatContentDate } from "./content-dates";
 import type { PublicContentProps } from "./public-content";
 
-const props = Astro.props as PublicContentProps;
+/** A docs page: CMS menu as a sidebar (when one is published) beside the reading column. */
+interface Props extends PublicContentProps { links: readonly DocsLink[]; docsPath: string }
+const { content, locale, common, navigation, links, docsPath } = Astro.props;
+const docsLabel = requireCatalogEntry(navigation, "docs");
+const updated = formatContentDate(content.updated_at, locale.code);
+const first = links.find((link) => !link.external);
 ---
 
-<CmsPageView {...props} />
+<div class:list={["content-main", "docs-page", { "docs-page--with-sidebar": links.length > 0 }]}>
+  <Breadcrumbs locale={locale} common={common} title={content.title} parent={first ? { label: docsLabel, href: first.href } : undefined} />
+  <div class="docs-page__layout">
+    {links.length > 0 ? <DocsSidebar links={links} currentPath={docsPath} label={docsLabel} /> : null}
+    <article class="content-article docs-page__article">
+      <header class="content-title">
+        <p class="eyebrow">{docsLabel}</p>
+        <h1>{content.title}</h1>
+        {content.excerpt ? <p class="excerpt">{content.excerpt}</p> : null}
+        {updated ? <p class="content-meta">{requireCatalogEntry(common, "updated_on")} <time datetime={content.updated_at}>{updated}</time></p> : null}
+      </header>
+      <div class="content-blocks">
+        {content.blocks.map((block) => <BlockRenderer block={block} />)}
+      </div>
+    </article>
+  </div>
+</div>

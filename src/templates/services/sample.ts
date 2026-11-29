@@ -1,5 +1,5 @@
-import type { ArtKind, ArtTone } from "../../components/templates/art-glyphs";
 import type { L } from "../localized";
+import type { TemplateMediaId } from "../media";
 
 export interface ClinicService {
   id: string;
@@ -8,8 +8,6 @@ export interface ClinicService {
   duration: L;
   price: number;
   from?: boolean;
-  art: ArtKind;
-  tone: ArtTone;
 }
 
 export interface ClinicPackage {
@@ -106,25 +104,39 @@ export const servicesCopy = {
     phone: { en: "Phone or LINE ID", th: "เบอร์โทรหรือ LINE ID" },
     submit: { en: "Request appointment", th: "ส่งคำขอนัดหมาย" },
   },
+  utility: { en: "Open daily 09:00–20:00 · 02 000 0199 · LINE @clearwater", th: "เปิดทุกวัน 09:00–20:00 · 02 000 0199 · LINE @clearwater" },
+  table: {
+    treatment: { en: "Treatment", th: "บริการ" },
+    time: { en: "Time", th: "ระยะเวลา" },
+    price: { en: "Price", th: "ราคา" },
+  },
+  tour: {
+    title: { en: "A clinic that does not feel like one", th: "คลินิกที่ไม่รู้สึกเหมือนคลินิก" },
+    body: { en: "Daylight in every room, a screen at every chair so you see what the dentist sees, and no waiting-room television.", th: "ทุกห้องมีแสงธรรมชาติ ทุกเก้าอี้มีจอให้คุณเห็นสิ่งที่ทันตแพทย์เห็น และไม่มีทีวีเสียงดังในห้องรอ" },
+  },
   footer: {
     note: { en: "Licensed dental clinic. Open daily 09:00–20:00.", th: "สถานพยาบาลได้รับอนุญาต เปิดทุกวัน 09:00–20:00 น." },
+    visit: { en: "Visit", th: "ที่ตั้ง" },
+    contact: { en: "Contact", th: "ติดต่อ" },
+    phone: { en: "02 000 0199", th: "02 000 0199" },
+    line: { en: "LINE @clearwater", th: "LINE @clearwater" },
     address: { en: "5th floor, 55 Thong Lo Road, Watthana, Bangkok", th: "ชั้น 5 เลขที่ 55 ถนนทองหล่อ วัฒนา กรุงเทพฯ" },
   },
 } as const;
 
 export const clinicServices: readonly ClinicService[] = [
-  { id: "checkup", name: { en: "Check-up and cleaning", th: "ตรวจและขูดหินปูน" }, description: { en: "Exam, two X-rays, scaling and polish.", th: "ตรวจฟัน เอกซเรย์ 2 ฟิล์ม ขูดหินปูนและขัดฟัน" }, duration: { en: "45 min", th: "45 นาที" }, price: 1200, art: "tooth", tone: 0 },
-  { id: "whitening", name: { en: "In-clinic whitening", th: "ฟอกสีฟันในคลินิก" }, description: { en: "One session, up to eight shades brighter.", th: "หนึ่งครั้ง ขาวขึ้นได้ถึงแปดระดับ" }, duration: { en: "90 min", th: "90 นาที" }, price: 6500, art: "sparkle", tone: 1 },
-  { id: "aligners", name: { en: "Clear aligners", th: "จัดฟันแบบใส" }, description: { en: "Scan, plan and all aligners until you finish.", th: "สแกน วางแผน และชุดอุปกรณ์จนจบการรักษา" }, duration: { en: "6–18 months", th: "6–18 เดือน" }, price: 45000, from: true, art: "sparkle", tone: 2 },
-  { id: "implants", name: { en: "Dental implants", th: "รากฟันเทียม" }, description: { en: "Implant, abutment and crown by a specialist.", th: "รากเทียม แกนต่อ และครอบฟัน โดยทันตแพทย์เฉพาะทาง" }, duration: { en: "3–6 months", th: "3–6 เดือน" }, price: 39000, from: true, art: "tooth", tone: 3 },
-  { id: "kids", name: { en: "Children's dentistry", th: "ทันตกรรมสำหรับเด็ก" }, description: { en: "Gentle check-ups and fluoride for ages 3–12.", th: "ตรวจฟันอย่างอ่อนโยนและเคลือบฟลูออไรด์ อายุ 3–12 ปี" }, duration: { en: "30 min", th: "30 นาที" }, price: 900, art: "sparkle", tone: 0 },
-  { id: "emergency", name: { en: "Same-day emergency", th: "ฉุกเฉินภายในวัน" }, description: { en: "Toothache, broken teeth and lost fillings.", th: "ปวดฟัน ฟันแตก อุดฟันหลุด" }, duration: { en: "30–60 min", th: "30–60 นาที" }, price: 800, from: true, art: "calendar", tone: 1 },
+  { id: "checkup", name: { en: "Check-up and cleaning", th: "ตรวจและขูดหินปูน" }, description: { en: "Exam, two X-rays, scaling and polish.", th: "ตรวจฟัน เอกซเรย์ 2 ฟิล์ม ขูดหินปูนและขัดฟัน" }, duration: { en: "45 min", th: "45 นาที" }, price: 1200 },
+  { id: "whitening", name: { en: "In-clinic whitening", th: "ฟอกสีฟันในคลินิก" }, description: { en: "One session, up to eight shades brighter.", th: "หนึ่งครั้ง ขาวขึ้นได้ถึงแปดระดับ" }, duration: { en: "90 min", th: "90 นาที" }, price: 6500 },
+  { id: "aligners", name: { en: "Clear aligners", th: "จัดฟันแบบใส" }, description: { en: "Scan, plan and all aligners until you finish.", th: "สแกน วางแผน และชุดอุปกรณ์จนจบการรักษา" }, duration: { en: "6–18 months", th: "6–18 เดือน" }, price: 45000, from: true },
+  { id: "implants", name: { en: "Dental implants", th: "รากฟันเทียม" }, description: { en: "Implant, abutment and crown by a specialist.", th: "รากเทียม แกนต่อ และครอบฟัน โดยทันตแพทย์เฉพาะทาง" }, duration: { en: "3–6 months", th: "3–6 เดือน" }, price: 39000, from: true },
+  { id: "kids", name: { en: "Children's dentistry", th: "ทันตกรรมสำหรับเด็ก" }, description: { en: "Gentle check-ups and fluoride for ages 3–12.", th: "ตรวจฟันอย่างอ่อนโยนและเคลือบฟลูออไรด์ อายุ 3–12 ปี" }, duration: { en: "30 min", th: "30 นาที" }, price: 900 },
+  { id: "emergency", name: { en: "Same-day emergency", th: "ฉุกเฉินภายในวัน" }, description: { en: "Toothache, broken teeth and lost fillings.", th: "ปวดฟัน ฟันแตก อุดฟันหลุด" }, duration: { en: "30–60 min", th: "30–60 นาที" }, price: 800, from: true },
 ];
 
-export const clinicTeam: readonly { name: L; role: L; note: L }[] = [
-  { name: { en: "Dr. Napat Srisuk", th: "ทพ.ณภัทร ศรีสุข" }, role: { en: "Implants and oral surgery", th: "รากฟันเทียมและศัลยกรรมช่องปาก" }, note: { en: "15 years · Chulalongkorn University", th: "ประสบการณ์ 15 ปี · จุฬาลงกรณ์มหาวิทยาลัย" } },
-  { name: { en: "Dr. Kanya Wongsa", th: "ทพญ.กัญญา วงศา" }, role: { en: "Orthodontics and aligners", th: "ทันตกรรมจัดฟันและจัดฟันใส" }, note: { en: "11 years · Mahidol University", th: "ประสบการณ์ 11 ปี · มหาวิทยาลัยมหิดล" } },
-  { name: { en: "Dr. Pawin Rattanakul", th: "ทพ.ภาวิน รัตนกุล" }, role: { en: "Children's dentistry", th: "ทันตกรรมสำหรับเด็ก" }, note: { en: "8 years · Chiang Mai University", th: "ประสบการณ์ 8 ปี · มหาวิทยาลัยเชียงใหม่" } },
+export const clinicTeam: readonly { name: L; role: L; note: L; photo: TemplateMediaId }[] = [
+  { name: { en: "Dr. Napat Srisuk", th: "ทพ.ณภัทร ศรีสุข" }, role: { en: "Implants and oral surgery", th: "รากฟันเทียมและศัลยกรรมช่องปาก" }, note: { en: "15 years · Chulalongkorn University", th: "ประสบการณ์ 15 ปี · จุฬาลงกรณ์มหาวิทยาลัย" }, photo: "services/dentist-1" },
+  { name: { en: "Dr. Kanya Wongsa", th: "ทพญ.กัญญา วงศา" }, role: { en: "Orthodontics and aligners", th: "ทันตกรรมจัดฟันและจัดฟันใส" }, note: { en: "11 years · Mahidol University", th: "ประสบการณ์ 11 ปี · มหาวิทยาลัยมหิดล" }, photo: "services/dentist-2" },
+  { name: { en: "Dr. Pawin Rattanakul", th: "ทพ.ภาวิน รัตนกุล" }, role: { en: "Children's dentistry", th: "ทันตกรรมสำหรับเด็ก" }, note: { en: "8 years · Chiang Mai University", th: "ประสบการณ์ 8 ปี · มหาวิทยาลัยเชียงใหม่" }, photo: "services/dentist-3" },
 ];
 
 export const clinicPackages: readonly ClinicPackage[] = [

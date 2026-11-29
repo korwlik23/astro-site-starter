@@ -4,10 +4,16 @@ import type { L } from "./localized";
 export const templateIds = ["shop", "estate", "restaurant", "services"] as const;
 export type TemplateId = (typeof templateIds)[number];
 
+/**
+ * Look of a template preview: "brand" is the template's own identity (palette, type and
+ * shape tokens in src/styles/brands/<id>.css); any site style can replace it with ?style=.
+ */
+export type TemplateStyle = "brand" | ThemePresetId;
+
 export interface TemplateDefinition {
   id: TemplateId;
-  /** Style a preview opens with; any of the site styles can be applied with ?style=. */
-  defaultStyle: ThemePresetId;
+  /** Site style the brand layer sits on, for tokens the brand does not set. */
+  baseStyle: ThemePresetId;
   /** Whether the template has item pages at /templates/{id}/{slug}/. */
   hasItemPages: boolean;
   name: L;
@@ -17,7 +23,7 @@ export interface TemplateDefinition {
 const templates: Record<TemplateId, TemplateDefinition> = {
   shop: {
     id: "shop",
-    defaultStyle: "mosaic",
+    baseStyle: "mosaic",
     hasItemPages: true,
     name: { en: "Online shop", th: "ร้านค้าออนไลน์" },
     summary: {
@@ -27,7 +33,7 @@ const templates: Record<TemplateId, TemplateDefinition> = {
   },
   estate: {
     id: "estate",
-    defaultStyle: "corporate",
+    baseStyle: "corporate",
     hasItemPages: true,
     name: { en: "Real estate", th: "อสังหาริมทรัพย์" },
     summary: {
@@ -37,7 +43,7 @@ const templates: Record<TemplateId, TemplateDefinition> = {
   },
   restaurant: {
     id: "restaurant",
-    defaultStyle: "editorial",
+    baseStyle: "editorial",
     hasItemPages: false,
     name: { en: "Restaurant & cafe", th: "ร้านอาหารและคาเฟ่" },
     summary: {
@@ -47,7 +53,7 @@ const templates: Record<TemplateId, TemplateDefinition> = {
   },
   services: {
     id: "services",
-    defaultStyle: "aurora",
+    baseStyle: "aurora",
     hasItemPages: false,
     name: { en: "Clinic & services", th: "คลินิกและธุรกิจบริการ" },
     summary: {
@@ -69,7 +75,12 @@ export function listTemplates(): readonly TemplateDefinition[] {
   return templateIds.map((id) => templates[id]);
 }
 
-/** A valid ?style= wins; anything else falls back to the template's own default. */
-export function resolveTemplateStyle(template: TemplateDefinition, requested: string | null): ThemePresetId {
-  return isThemePresetId(requested) ? requested : template.defaultStyle;
+/** A valid ?style= wins; anything else keeps the template's own brand look. */
+export function resolveTemplateStyle(requested: string | null): TemplateStyle {
+  return isThemePresetId(requested) ? requested : "brand";
+}
+
+/** Site style applied to the document: the requested one, or the base under the brand layer. */
+export function documentStyle(template: TemplateDefinition, style: TemplateStyle): ThemePresetId {
+  return style === "brand" ? template.baseStyle : style;
 }

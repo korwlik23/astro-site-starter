@@ -1,8 +1,9 @@
 ---
+import StatusPage from "../../../views/StatusPage.astro";
 export const prerender = false;
 Astro.response.status = 404;
 Astro.response.headers.set("cache-control", "no-store");
 Astro.response.headers.set("x-robots-tag", "noindex, nofollow");
 ---
 
-<main><h1>Not found</h1></main>
+<StatusPage code={404} />

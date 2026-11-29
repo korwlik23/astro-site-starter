@@ -1,31 +1,32 @@
 ---
-import Price from "../../../components/templates/Price.astro";
-import TemplateArt from "../../../components/templates/TemplateArt.astro";
+import Photo from "../../../components/templates/Photo.astro";
 import { estateCopy, type EstateListing } from "../../../templates/estate/sample";
-import { fill, formatNumber, pick, type L, type TemplateLocale } from "../../../templates/localized";
+import { fill, formatBaht, formatNumber, pick, type TemplateLocale } from "../../../templates/localized";
 
-interface Props { listing: EstateListing; href: string; lang: TemplateLocale }
-const { listing, href, lang } = Astro.props;
-const t = (text: L) => pick(text, lang);
+/** Listing in search results: photo, price first, then the facts buyers scan for. */
+interface Props { listing: EstateListing; href: string; lang: TemplateLocale; eager?: boolean }
+const { listing, href, lang, eager = false } = Astro.props;
+const t = (text: { en: string; th: string }) => pick(text, lang);
 const copy = estateCopy.results;
 ---
 
-<article class="listing-card">
-  <div class="listing-card__media">
-    <TemplateArt kind={listing.art} tone={listing.tone} ratio="wide" />
-    <p class="listing-card__tags">
-      <span class="badge">{t(estateCopy.dealBadge[listing.deal])}</span>
-      {listing.featured ? <span class="badge badge--sale">{t(copy.featured)}</span> : null}
-    </p>
-  </div>
-  <div class="listing-card__body">
-    <Price amount={listing.price} locale={lang} suffix={listing.deal === "rent" ? t(copy.perMonth) : undefined} />
-    <h3 class="listing-card__title"><a href={href}>{t(listing.title)}</a></h3>
-    <p class="listing-card__area">{t(listing.area)} · {t(estateCopy.types[listing.type])}</p>
-    <ul class="listing-facts">
-      <li>{fill(t(copy.beds), { n: listing.beds })}</li>
-      <li>{fill(t(copy.baths), { n: listing.baths })}</li>
-      <li>{fill(t(copy.sqm), { n: formatNumber(listing.sqm, lang) })}</li>
-    </ul>
-  </div>
+<article class="listing">
+  <a class="listing__link" href={href}>
+    <span class="listing__frame">
+      <Photo id={listing.photo} alt="" ratio="3 / 2" sizes="(min-width: 64rem) 31vw, (min-width: 40rem) 48vw, 100vw" eager={eager} />
+      <span class:list={["listing__deal", `listing__deal--${listing.deal}`]}>{t(estateCopy.dealBadge[listing.deal])}</span>
+    </span>
+    <span class="listing__body">
+      <span class="listing__price">
+        <bdi>{formatBaht(listing.price, lang)}</bdi>{listing.deal === "rent" ? <span>{t(copy.perMonth)}</span> : null}
+      </span>
+      <span class="listing__title">{t(listing.title)}</span>
+      <span class="listing__area">{t(listing.area)}</span>
+      <span class="listing__specs">
+        <span>{fill(t(copy.beds), { n: listing.beds })}</span>
+        <span>{fill(t(copy.baths), { n: listing.baths })}</span>
+        <span>{fill(t(copy.sqm), { n: formatNumber(listing.sqm, lang) })}</span>
+      </span>
+    </span>
+  </a>
 </article>

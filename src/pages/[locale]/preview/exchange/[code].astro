@@ -1,4 +1,5 @@
 ---
+import StatusPage from "../../../../views/StatusPage.astro";
 import { APIRequestError, LocaleRegistryUnavailableError } from "../../../../api/errors";
 import { bundledCatalog } from "../../../../i18n/load-catalog";
 import { requireAvailableLocale, LocaleNotAvailableError } from "../../../../i18n/availability";
@@ -15,7 +16,7 @@ const runtime = getSiteRuntime();
 let registry: LocaleRegistry | undefined;
 let locale: Awaited<ReturnType<typeof requireAvailableLocale>> | undefined;
 let document: Awaited<ReturnType<typeof loadPreview>> | undefined;
-let errorMessage = "";
+let errorStatus: 404 | 503 | undefined;
 for (const [key, value] of previewHeaders()) Astro.response.headers.set(key, value);
 try {
   registry = await runtime.locales.get();
@@ -24,10 +25,10 @@ try {
 } catch (error) {
   if (error instanceof LocaleNotAvailableError || error instanceof APIRequestError && error.status === 404) {
     Astro.response.status = 404;
-    errorMessage = "Not found";
+    errorStatus = 404;
   } else if (error instanceof LocaleRegistryUnavailableError || error instanceof APIRequestError && error.status >= 500) {
     Astro.response.status = 503;
-    errorMessage = "Service unavailable";
+    errorStatus = 503;
   } else {
     throw error;
   }
@@ -47,4 +48,4 @@ async function loadPreview(code: string) {
   <BaseLayout indexable={false} siteUrl={loadSiteConfig().public.siteUrl} locale={locale} registry={registry} common={bundledCatalog(locale.code, "common")} title={`Preview: ${document.title}`} description={document.excerpt}>
     <PreviewView document={document} locale={locale} registry={registry} common={bundledCatalog(locale.code, "common")} />
   </BaseLayout>
-) : <main><h1>{errorMessage}</h1></main>}
+) : <StatusPage code={errorStatus ?? 404} />}

@@ -7,13 +7,17 @@ interface Props {
   locale: LocaleDefinition;
   common: CatalogEntries;
   title: string;
+  /** Optional section between Home and the page, such as Blog or Docs. */
+  parent?: { label: string; href: string } | undefined;
 }
-const { locale, common, title } = Astro.props;
+const { locale, common, title, parent } = Astro.props;
 ---
 
 <nav class="breadcrumbs" aria-label={requireCatalogEntry(common, "breadcrumbs_label")}>
   <ol>
     <li><a href={localePath(locale.code)}>{requireCatalogEntry(common, "home")}</a></li>
+    {parent ? <li aria-hidden="true">/</li> : null}
+    {parent ? <li><a href={parent.href}>{parent.label}</a></li> : null}
     <li aria-hidden="true">/</li>
     <li aria-current="page">{title}</li>
   </ol>

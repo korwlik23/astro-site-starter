@@ -1,5 +1,5 @@
-import type { ArtKind, ArtTone } from "../../components/templates/art-glyphs";
 import type { L } from "../localized";
+import type { TemplateMediaId } from "../media";
 
 export type DishTag = "vegetarian" | "spicy" | "signature";
 
@@ -100,6 +100,10 @@ export const restaurantCopy = {
   },
   footer: {
     note: { en: "Northern Thai cooking since 1978.", th: "อาหารเหนือตำรับดั้งเดิม ตั้งแต่ปี 2521" },
+    find: { en: "Find us", th: "ที่ตั้งร้าน" },
+    contact: { en: "Reservations", th: "จองโต๊ะ" },
+    phone: { en: "+66 53 000 0177", th: "053 000 0177" },
+    line: { en: "LINE @baansaeng", th: "LINE @baansaeng" },
   },
 } as const;
 
@@ -140,11 +144,11 @@ export const restaurantCourses: readonly MenuCourse[] = [
   },
 ];
 
-export const restaurantGallery: readonly { art: ArtKind; tone: ArtTone }[] = [
-  { art: "noodles", tone: 0 },
-  { art: "plate", tone: 1 },
-  { art: "coffee", tone: 2 },
-  { art: "dessert", tone: 3 },
+export const restaurantGallery: readonly { photo: TemplateMediaId; caption: L }[] = [
+  { photo: "restaurant/khao-soi", caption: { en: "Khao soi with braised chicken", th: "ข้าวซอยไก่ตุ๋น" } },
+  { photo: "restaurant/sai-ua", caption: { en: "Grilled sai ua", th: "ไส้อั่วย่าง" } },
+  { photo: "restaurant/hung-lay", caption: { en: "Gaeng hung lay", th: "แกงฮังเล" } },
+  { photo: "restaurant/mango-sticky-rice", caption: { en: "Mango sticky rice", th: "ข้าวเหนียวมะม่วง" } },
 ];
 
 export const reservationTimes = ["11:30", "12:00", "12:30", "13:00", "18:00", "18:30", "19:00", "19:30", "20:00"] as const;

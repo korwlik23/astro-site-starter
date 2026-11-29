@@ -1,19 +1,22 @@
 ---
 import BlockRenderer from "../blocks/BlockRenderer.astro";
 import Breadcrumbs from "../components/site/Breadcrumbs.astro";
+import { requireCatalogEntry } from "../i18n/catalog-schema";
+import { formatContentDate } from "./content-dates";
 import type { PublicContentProps } from "./public-content";
 
 const { content, locale, common } = Astro.props as PublicContentProps;
+const updated = formatContentDate(content.updated_at, locale.code);
 ---
 
 <div class="content-main">
   <Breadcrumbs locale={locale} common={common} title={content.title} />
   <article class="content-article">
     <header class="content-title">
-      <p class="eyebrow">{content.kind === "post" ? "ARTICLE" : "PAGE"}</p>
+      <p class="eyebrow">{requireCatalogEntry(common, content.kind === "post" ? "content_kind_post" : "content_kind_page")}</p>
       <h1>{content.title}</h1>
       {content.excerpt ? <p class="excerpt">{content.excerpt}</p> : null}
-      {content.published_at ? <time datetime={content.published_at}>{new Date(content.published_at).toLocaleDateString(locale.code)}</time> : null}
+      {updated ? <p class="content-meta">{requireCatalogEntry(common, "updated_on")} <time datetime={content.updated_at}>{updated}</time></p> : null}
     </header>
     <div class="content-blocks">
       {content.blocks.map((block) => <BlockRenderer block={block} />)}

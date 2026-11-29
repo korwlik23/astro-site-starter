@@ -164,6 +164,58 @@ const platformGuides = {
   ),
 };
 
+const contentDocument = (locale, fields) => ({
+  ...platformGuide,
+  aeo: {},
+  alternates: [],
+  geo: {},
+  locale_id: `locale-${locale}`,
+  seo: { description: fields.excerpt, title: fields.title },
+  translation_id: `translation-${fields.slug}-${locale}`,
+  content_id: `content-${fields.slug}`,
+  content_key: fields.slug,
+  ...fields,
+});
+
+const posts = {
+  en: [
+    { slug: "release-notes-0-1", title: "What shipped in the first release", excerpt: "Identity, publishing and four business templates.", updated_at: "2026-11-20T09:00:00Z", text: "The first release brings sign-in with roles, a publishing workflow with review and scheduling, and four business templates for the public site." },
+    { slug: "choosing-a-database", title: "PostgreSQL or MariaDB: which one to run", excerpt: "How the starter keeps both databases supported.", updated_at: "2026-10-02T09:00:00Z", text: "PostgreSQL is the primary target. MariaDB, including XAMPP, is supported through portable migrations and a shared query layer." },
+  ],
+  th: [
+    { slug: "release-notes-0-1", title: "มีอะไรใหม่ในรุ่นแรก", excerpt: "ระบบล็อกอิน การเผยแพร่ และเทมเพลตธุรกิจ 4 แบบ", updated_at: "2026-11-20T09:00:00Z", text: "รุ่นแรกมีระบบล็อกอินพร้อมสิทธิ์ เวิร์กโฟลว์เผยแพร่ที่มีการตรวจทานและตั้งเวลา และเทมเพลตธุรกิจ 4 แบบสำหรับหน้าเว็บ" },
+  ],
+};
+
+const postDocument = (locale, post) => contentDocument(locale, {
+  kind: "post",
+  slug: post.slug,
+  path: `blog/${post.slug}`,
+  title: post.title,
+  excerpt: post.excerpt,
+  published_at: post.updated_at,
+  updated_at: post.updated_at,
+  blocks: [{ type: "text", data: { text: post.text } }],
+});
+
+const docs = {
+  "getting-started": { en: ["Getting started", "Run the API, admin and site on your machine.", "Install Go, Node 24 and Docker, then start the stack with one command. The site listens on port 4321."], th: ["เริ่มต้นใช้งาน", "รัน API แอดมิน และเว็บไซต์บนเครื่องของคุณ", "ติดตั้ง Go, Node 24 และ Docker แล้วเริ่มทั้งระบบด้วยคำสั่งเดียว เว็บไซต์จะเปิดที่พอร์ต 4321"] },
+  deploy: { en: ["Deploy", "Ship a release with pinned images.", "Every release pins the API, admin and site to exact commits so a deploy can always be rolled back."], th: ["ดีพลอย", "ออกรุ่นด้วย image ที่ปักเวอร์ชันไว้", "ทุกรุ่นปักเวอร์ชัน API แอดมิน และเว็บไซต์ไว้ที่ commit แน่นอน จึงย้อนกลับได้เสมอ"] },
+};
+
+const docsMenu = (locale) => ({
+  id: "menu-docs",
+  key: "docs",
+  name: "Docs",
+  locale_id: `locale-${locale}`,
+  version: 1,
+  items: [
+    { id: "docs-1", label: docs["getting-started"][locale][0], position: 1, target: "getting-started", target_kind: "internal_path" },
+    { id: "docs-2", label: docs.deploy[locale][0], position: 2, target: "deploy", target_kind: "internal_path" },
+    { id: "docs-3", label: "Unresolved key", position: 3, target: "about", target_kind: "content_key" },
+  ],
+});
+
 const server = createServer((request, response) => {
   const url = new URL(request.url ?? "/", "http://127.0.0.1");
   response.setHeader("content-type", "application/json; charset=utf-8");
@@ -205,6 +257,31 @@ const server = createServer((request, response) => {
     );
     response.setHeader("cache-control", "public, max-age=60, stale-while-revalidate=120");
     response.end(JSON.stringify(platformGuides[locale]));
+    return;
+  }
+  const postsMatch = url.pathname.match(/^\/api\/v1\/public\/posts\/(en|th)(?:\/([a-z0-9-]+))?$/);
+  if (postsMatch) {
+    const [, locale, slug] = postsMatch;
+    if (slug === undefined) {
+      response.end(JSON.stringify({ items: posts[locale].map((post) => ({ content_id: `content-${post.slug}`, locale_id: `locale-${locale}`, path: `blog/${post.slug}`, slug: post.slug, title: post.title, translation_id: `translation-${post.slug}-${locale}`, updated_at: post.updated_at })) }));
+      return;
+    }
+    const post = posts[locale].find((item) => item.slug === slug);
+    if (post) {
+      response.end(JSON.stringify(postDocument(locale, post)));
+      return;
+    }
+  }
+  const docsMatch = url.pathname.match(/^\/api\/v1\/public\/content\/(en|th)\/(getting-started|deploy)$/);
+  if (docsMatch) {
+    const [, locale, slug] = docsMatch;
+    const [title, excerpt, text] = docs[slug][locale];
+    response.end(JSON.stringify(contentDocument(locale, { kind: "page", slug, path: slug, title, excerpt, blocks: [{ type: "text", data: { text } }] })));
+    return;
+  }
+  const menuMatch = url.pathname.match(/^\/api\/v1\/public\/menus\/(en|th)\/docs$/);
+  if (menuMatch) {
+    response.end(JSON.stringify(docsMenu(menuMatch[1])));
     return;
   }
   response.statusCode = 404;

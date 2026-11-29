@@ -4,7 +4,14 @@ import LanguageSwitcher from "../site/LanguageSwitcher.astro";
 
 export interface TemplateNavItem { label: string; href: string }
 
+/**
+ * Header arrangement. "centered": navigation left, wordmark centred (shop). "bar": wordmark,
+ * navigation, then action (estate, clinic). "overlay": transparent over a full-bleed hero (restaurant).
+ */
+export type TemplateHeaderVariant = "centered" | "bar" | "overlay";
+
 interface Props {
+  variant: TemplateHeaderVariant;
   brand: string;
   homeHref: string;
   navLabel: string;
@@ -17,27 +24,23 @@ interface Props {
   currentPath: string;
 }
 
-const { brand, homeHref, navLabel, items, action, menuLabel, languageLabel, locale, registry, currentPath } = Astro.props;
+const { variant, brand, homeHref, navLabel, items, action, menuLabel, languageLabel, locale, registry, currentPath } = Astro.props;
 ---
 
-<header class="site-header site-header--bar template-header">
-  <div class="site-header__inner container">
-    <a class="brand" href={homeHref}>
-      <span class="brand-mark" aria-hidden="true"><span class="brand-mark__dot"></span></span>
-      <span class="brand__name">{brand}</span>
-    </a>
-    <nav class="desktop-navigation" aria-label={navLabel}>
+<header class={`template-header template-header--${variant}`}>
+  <div class="template-header__inner container">
+    <a class="template-wordmark" href={homeHref}>{brand}</a>
+    <nav class="template-header__nav" aria-label={navLabel}>
       <ul>{items.map((item) => <li><a href={item.href}>{item.label}</a></li>)}</ul>
     </nav>
-    {action ? <a class="action action--primary template-header__action" href={action.href}>{action.label}</a> : null}
-    <LanguageSwitcher locale={locale} registry={registry} label={languageLabel} currentPath={currentPath} />
-    <details class="mobile-navigation" data-mobile-navigation>
-      <summary>
-        <span class="mobile-navigation__icon" aria-hidden="true"></span>
-        {menuLabel}
-      </summary>
-      <div class="mobile-navigation__panel">
-        <nav class="mobile-navigation__primary" aria-label={navLabel}>
+    <div class="template-header__end">
+      <LanguageSwitcher locale={locale} registry={registry} label={languageLabel} currentPath={currentPath} />
+      {action ? <a class="template-header__action" href={action.href}>{action.label}</a> : null}
+    </div>
+    <details class="template-menu" data-template-menu>
+      <summary>{menuLabel}</summary>
+      <div class="template-menu__panel">
+        <nav aria-label={navLabel}>
           <ul>
             {items.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
             {action ? <li><a href={action.href}>{action.label}</a></li> : null}
@@ -50,7 +53,7 @@ const { brand, homeHref, navLabel, items, action, menuLabel, languageLabel, loca
 </header>
 
 <script>
-  for (const element of document.querySelectorAll("[data-mobile-navigation]")) {
+  for (const element of document.querySelectorAll("[data-template-menu]")) {
     if (!(element instanceof HTMLDetailsElement)) continue;
     const summary = element.querySelector("summary");
     element.addEventListener("click", (event) => {

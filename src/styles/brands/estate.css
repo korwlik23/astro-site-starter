@@ -1,0 +1,76 @@
+/* Riverside Homes (estate template, original look): white pages, deep navy, brass accents, IBM Plex for figures. */
+[data-template-brand="estate"] {
+  color-scheme: light;
+  --color-canvas: #ffffff;
+  --color-canvas-accent: #f3f5f7;
+  --color-surface: #ffffff;
+  --color-surface-strong: #e8ecf0;
+  --color-text: #0e1b2c;
+  --color-text-muted: #566476;
+  --color-text-inverse: #ffffff;
+  --color-border: #dde3ea;
+  --color-border-strong: #9aa7b6;
+  --color-action: #12355b;
+  --color-action-hover: #0c2742;
+  --color-action-text: #12355b;
+  --color-action-soft: #e3ecf5;
+  --color-on-action: #ffffff;
+  --color-accent: #9a6a1c;
+  --color-accent-soft: #f6ead6;
+  --color-focus: #1d6fd1;
+  --color-danger: #b42335;
+  --color-danger-soft: #fde4e7;
+  --color-band: #0e1b2c;
+  --color-on-band: #f2f5f8;
+  --color-on-band-muted: #a9b6c5;
+  --color-band-border: #22344b;
+  --font-sans: "IBM Plex Sans", "IBM Plex Sans Thai", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "IBM Plex Sans", "IBM Plex Sans Thai", ui-sans-serif, system-ui, sans-serif;
+  --eyebrow-font: "IBM Plex Sans", "IBM Plex Sans Thai", ui-sans-serif, sans-serif;
+  --display-weight: 600;
+  --display-tracking: -0.02em;
+  --display-transform: none;
+  --display-style: normal;
+  --eyebrow-tracking: 0.08em;
+  --eyebrow-transform: uppercase;
+  --line-tight: 1.1;
+  --radius-sm: 0.25rem;
+  --radius-md: 0.375rem;
+  --radius-lg: 0.5rem;
+  --radius-action: 0.25rem;
+  --shadow-surface: 0 1px 2px rgb(14 27 44 / 8%);
+  --shadow-raised: 0 18px 48px -18px rgb(14 27 44 / 35%);
+  --shadow-action: none;
+  --hero-backdrop: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  [data-template-brand="estate"] {
+    color-scheme: dark;
+    --color-canvas: #0c1522;
+    --color-canvas-accent: #111d2d;
+    --color-surface: #121e2e;
+    --color-surface-strong: #1b2a3e;
+    --color-text: #e8eef5;
+    --color-text-muted: #9fb0c3;
+    --color-text-inverse: #0c1522;
+    --color-border: #22324a;
+    --color-border-strong: #5d708a;
+    --color-action: #8cbcf0;
+    --color-action-hover: #b0d2f6;
+    --color-action-text: #8cbcf0;
+    --color-action-soft: #17304d;
+    --color-on-action: #0a1626;
+    --color-accent: #e2b468;
+    --color-accent-soft: #3a2c14;
+    --color-focus: #8cbcf0;
+    --color-danger: #ff9aa9;
+    --color-danger-soft: #45161e;
+    --color-band: #e8eef5;
+    --color-on-band: #0c1522;
+    --color-on-band-muted: #46566b;
+    --color-band-border: #c3cedb;
+    --shadow-surface: none;
+    --shadow-raised: 0 18px 48px -18px rgb(0 0 0 / 70%);
+  }
+}

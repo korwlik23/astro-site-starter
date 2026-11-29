@@ -1,6 +1,5 @@
 ---
-import Price from "../../../components/templates/Price.astro";
-import TemplateArt from "../../../components/templates/TemplateArt.astro";
+import Photo from "../../../components/templates/Photo.astro";
 import { requireCatalogEntry } from "../../../i18n/catalog-schema";
 import TemplateLayout from "../../../layouts/TemplateLayout.astro";
 import {
@@ -33,80 +32,82 @@ const facts = [
   ...(listing.floor === undefined ? [] : [[copy.floor, String(listing.floor)] as const]),
   [copy.built, String(listing.built)],
 ] as const;
-const tones = [0, 1, 2] as const;
+const perMonth = listing.deal === "rent" ? t(estateCopy.results.perMonth) : "";
 ---
 
 <TemplateLayout {...layout} slug={listing.slug} title={t(listing.title)} description={t(listing.summary)}>
   <div class="container">
-    <p class="crumbs"><a href={home({}, "#listings")}>← {t(copy.back)}</a></p>
+    <p class="estate-back"><a href={home({}, "#listings")}>← {t(copy.back)}</a></p>
 
-    <div class="listing-gallery">
-      <TemplateArt kind={listing.art} tone={listing.tone} ratio="wide" label={t(listing.title)} class="listing-gallery__main" />
-      {tones.map((tone) => <TemplateArt kind={listing.art} tone={((listing.tone + tone + 1) % 4) as 0 | 1 | 2 | 3} class="listing-gallery__side" />)}
+    <div class="estate-gallery">
+      <Photo id={listing.photo} alt={t(listing.title)} ratio="3 / 2" sizes="(min-width: 64rem) 66vw, 100vw" eager class="estate-gallery__main" />
+      <Photo id="estate/interior-kitchen" alt="" ratio="3 / 2" sizes="(min-width: 64rem) 33vw, 50vw" class="estate-gallery__side" />
+      <Photo id="estate/interior-bedroom" alt="" ratio="3 / 2" sizes="(min-width: 64rem) 33vw, 50vw" class="estate-gallery__side" />
     </div>
 
-    <div class="listing-detail">
-      <div class="listing-detail__main">
-        <p class="listing-card__tags"><span class="badge">{t(estateCopy.dealBadge[listing.deal])}</span></p>
-        <h1 class="display listing-detail__title">{t(listing.title)}</h1>
-        <p class="listing-card__area">{t(listing.area)}</p>
-        <Price amount={listing.price} locale={lang} size="lg" suffix={listing.deal === "rent" ? t(estateCopy.results.perMonth) : undefined} />
+    <div class="estate-detail">
+      <div class="estate-detail__main">
+        <header class="estate-detail__head">
+          <p class:list={["listing__deal", "listing__deal--inline", `listing__deal--${listing.deal}`]}>{t(estateCopy.dealBadge[listing.deal])}</p>
+          <h1 class="estate-detail__title">{t(listing.title)}</h1>
+          <p class="estate-detail__area">{t(listing.area)}</p>
+          <p class="estate-detail__price"><bdi>{formatBaht(listing.price, lang)}</bdi><span>{perMonth}</span></p>
+        </header>
 
-        <h2 class="listing-detail__heading">{t(copy.facts)}</h2>
-        <dl class="fact-grid">
+        <dl class="estate-facts" aria-label={t(copy.facts)}>
           {facts.map(([label, value]) => <div><dt>{t(label)}</dt><dd>{value}</dd></div>)}
         </dl>
 
-        <h2 class="listing-detail__heading">{t(copy.about)}</h2>
-        <p>{t(listing.description)}</p>
+        <section class="estate-detail__block" aria-labelledby="about-title">
+          <h2 id="about-title">{t(copy.about)}</h2>
+          <p class="estate-detail__description">{t(listing.description)}</p>
+        </section>
 
-        <h2 class="listing-detail__heading">{t(copy.features)}</h2>
-        <ul class="chip-list">{listing.features.map((item) => <li>{t(item)}</li>)}</ul>
+        <section class="estate-detail__block" aria-labelledby="features-title">
+          <h2 id="features-title">{t(copy.features)}</h2>
+          <ul class="estate-checks">{listing.features.map((item) => <li>{t(item)}</li>)}</ul>
+        </section>
 
-        <h2 class="listing-detail__heading">{t(copy.location)}</h2>
-        <div class="map-placeholder" role="img" aria-label={fill(t(copy.mapLabel), { area: t(listing.area) })}>
-          <span class="map-placeholder__pin" aria-hidden="true"></span>
-        </div>
-        <h3 class="listing-detail__subheading">{t(copy.nearby)}</h3>
-        <ul class="plain-list">{listing.nearby.map((item) => <li>{t(item)}</li>)}</ul>
+        <section class="estate-detail__block" aria-labelledby="nearby-title">
+          <h2 id="nearby-title">{t(copy.nearby)}</h2>
+          <ul class="estate-nearby">{listing.nearby.map((item) => <li>{t(item)}</li>)}</ul>
+        </section>
+
+        {listing.deal === "sale" ? (
+          <section class="estate-detail__block estate-loan" aria-labelledby="loan-title">
+            <h2 id="loan-title">{t(copy.loan)}</h2>
+            <p class="estate-loan__value"><bdi>{formatBaht(estimateMonthlyPayment(listing.price), lang)}</bdi><span>{t(estateCopy.results.perMonth)}</span></p>
+            <p class="estate-loan__note">{t(copy.loanTerms)}</p>
+          </section>
+        ) : (
+          <p class="estate-loan__note">{t(copy.deposit)}</p>
+        )}
       </div>
 
-      <aside class="listing-detail__aside" aria-label={t(copy.contact)}>
-        <div class="aside-card">
-          {listing.deal === "sale" ? (
-            <>
-              <p class="aside-card__label">{t(copy.loan)}</p>
-              <p class="aside-card__value"><bdi>{formatBaht(estimateMonthlyPayment(listing.price), lang)}</bdi>{t(estateCopy.results.perMonth)}</p>
-              <p class="aside-card__note">{t(copy.loanTerms)}</p>
-            </>
-          ) : (
-            <p class="aside-card__note">{t(copy.deposit)}</p>
-          )}
-        </div>
-        <div class="aside-card">
-          <div class="aside-card__agent">
-            <TemplateArt kind="person" tone={1} class="aside-card__avatar" />
-            <div>
-              <p class="aside-card__name">{t(agent.name)}</p>
-              <p class="aside-card__note">{t(agent.role)}</p>
-            </div>
+      <aside class="estate-contact" aria-label={t(copy.contact)}>
+        <div class="estate-contact__agent">
+          <Photo id={agent.photo} alt="" ratio="1" sizes="4.5rem" class="estate-contact__photo" />
+          <div>
+            <p class="estate-contact__name">{t(agent.name)}</p>
+            <p class="estate-contact__role">{t(agent.role)}</p>
+            <a href={`tel:${agent.phone.replaceAll(" ", "")}`}><bdi dir="ltr">{agent.phone}</bdi></a>
           </div>
-          <form class="stack-form" data-demo-form>
-            <h2 class="listing-detail__subheading">{t(copy.contact)}</h2>
-            <label class="field"><span class="field__label">{t(copy.name)}</span><input class="field__input" type="text" autocomplete="name" required /></label>
-            <label class="field"><span class="field__label">{t(copy.phone)}</span><input class="field__input" type="tel" autocomplete="tel" required /></label>
-            <label class="field"><span class="field__label">{t(copy.message)}</span><textarea class="field__input" rows="3">{t(copy.messageDefault)}</textarea></label>
-            <button class="action action--primary" type="submit">{t(copy.send)}</button>
-            <p class="form-note" role="status">{requireCatalogEntry(page.common, "templates_demo_form")}</p>
-          </form>
         </div>
+        <form class="estate-contact__form" data-demo-form>
+          <h2>{t(copy.contact)}</h2>
+          <label class="field"><span class="field__label">{t(copy.name)}</span><input class="field__input" type="text" autocomplete="name" required /></label>
+          <label class="field"><span class="field__label">{t(copy.phone)}</span><input class="field__input" type="tel" autocomplete="tel" required /></label>
+          <label class="field"><span class="field__label">{t(copy.message)}</span><textarea class="field__input" rows="3">{t(copy.messageDefault)}</textarea></label>
+          <button class="estate-button" type="submit">{t(copy.send)}</button>
+          <p class="form-note" role="status">{requireCatalogEntry(page.common, "templates_demo_form")}</p>
+        </form>
       </aside>
     </div>
   </div>
 
-  <section class="template-section" aria-labelledby="similar-title">
+  <section class="estate-section estate-section--tinted" aria-labelledby="similar-title">
     <div class="container">
-      <h2 id="similar-title" class="display template-section__title">{t(copy.similar)}</h2>
+      <h2 id="similar-title" class="estate-heading">{t(copy.similar)}</h2>
       <div class="listing-grid">
         {similar.map((item) => <ListingCard listing={item} href={listingHref(item.slug)} lang={lang} />)}
       </div>

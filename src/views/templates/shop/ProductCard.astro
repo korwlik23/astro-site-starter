@@ -1,29 +1,28 @@
 ---
-import Price from "../../../components/templates/Price.astro";
-import Rating from "../../../components/templates/Rating.astro";
-import TemplateArt from "../../../components/templates/TemplateArt.astro";
-import { fill, pick, type TemplateLocale } from "../../../templates/localized";
+import Photo from "../../../components/templates/Photo.astro";
+import { formatBaht, pick, type TemplateLocale } from "../../../templates/localized";
 import { shopCopy, type ShopProduct } from "../../../templates/shop/sample";
 
-interface Props { product: ShopProduct; href: string; lang: TemplateLocale }
-const { product, href, lang } = Astro.props;
+/** Product tile: photo first, then one quiet line of name and price, like a printed catalogue. */
+interface Props { product: ShopProduct; href: string; lang: TemplateLocale; eager?: boolean }
+const { product, href, lang, eager = false } = Astro.props;
 const t = (text: { en: string; th: string }) => pick(text, lang);
 const badge = product.badge ? t(shopCopy.products[product.badge]) : product.compareAt ? t(shopCopy.products.sale) : undefined;
 ---
 
-<article class="product-card">
-  <a class="product-card__link" href={href}>
-    <TemplateArt kind={product.art} tone={product.tone} class="product-card__art" />
-    <h3 class="product-card__name">{t(product.name)}</h3>
+<article class="product-tile">
+  <a class="product-tile__link" href={href}>
+    <span class="product-tile__frame">
+      <Photo id={product.photo} alt="" ratio="4 / 5" sizes="(min-width: 64rem) 24vw, 48vw" eager={eager} class="product-tile__photo" />
+      {badge ? <span class:list={["product-tile__badge", { "product-tile__badge--sale": !product.badge }]}>{badge}</span> : null}
+    </span>
+    <span class="product-tile__line">
+      <span class="product-tile__name">{t(product.name)}</span>
+      <span class="product-tile__price">
+        {product.compareAt !== undefined ? <s><bdi>{formatBaht(product.compareAt, lang)}</bdi></s> : null}
+        <bdi>{formatBaht(product.price, lang)}</bdi>
+      </span>
+    </span>
+    <span class="product-tile__short">{t(product.short)}</span>
   </a>
-  {badge ? <p class:list={["badge", { "badge--sale": !product.badge }]}>{badge}</p> : null}
-  <p class="product-card__short">{t(product.short)}</p>
-  <div class="product-card__meta">
-    <Price amount={product.price} compareAt={product.compareAt} locale={lang} />
-    <Rating
-      value={product.rating}
-      label={fill(t(shopCopy.products.rating), { r: product.rating })}
-      count={fill(t(shopCopy.products.reviews), { n: product.reviews })}
-    />
-  </div>
 </article>

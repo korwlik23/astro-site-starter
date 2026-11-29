@@ -15,6 +15,8 @@ interface Props {
   metadata?: ReturnType<typeof buildPageMetadata>;
   indexable?: boolean;
   themePreset?: ThemePresetId;
+  /** Business template whose brand tokens (src/styles/brands) sit over the preset. */
+  templateBrand?: string | undefined;
 }
 
 const {
@@ -27,12 +29,13 @@ const {
   metadata: suppliedMetadata,
   indexable = true,
   themePreset = defaultThemePreset,
+  templateBrand,
 } = Astro.props;
 const metadata = suppliedMetadata ?? buildPageMetadata({ siteUrl, locale, registry, title, description });
 ---
 
 <!doctype html>
-<html lang={locale.code} dir={locale.direction} data-theme-preset={themePreset}>
+<html lang={locale.code} dir={locale.direction} data-theme-preset={themePreset} data-template-brand={templateBrand}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />

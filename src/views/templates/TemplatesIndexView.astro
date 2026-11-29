@@ -1,20 +1,20 @@
 ---
-import TemplateArt from "../../components/templates/TemplateArt.astro";
-import type { ArtKind } from "../../components/templates/art-glyphs";
+import Photo from "../../components/templates/Photo.astro";
 import { requireCatalogEntry, type CatalogEntries } from "../../i18n/catalog-schema";
 import { fill, pick, templateLocale } from "../../templates/localized";
+import type { TemplateMediaId } from "../../templates/media";
 import { listTemplates, type TemplateId } from "../../templates/registry";
 import { templateHref } from "../../templates/routes";
-import { getThemePreset } from "../../themes/registry";
+import { themePresetIds } from "../../themes/registry";
 
 interface Props { locale: string; common: CatalogEntries }
 const { locale, common } = Astro.props;
 const lang = templateLocale(locale);
-const art: Record<TemplateId, readonly [ArtKind, ArtKind, ArtKind]> = {
-  shop: ["mug", "lamp", "throw"],
-  estate: ["condo", "house", "villa"],
-  restaurant: ["noodles", "coffee", "dessert"],
-  services: ["tooth", "calendar", "person"],
+const cover: Record<TemplateId, TemplateMediaId> = {
+  shop: "shop/shop-hero",
+  estate: "estate/estate-hero",
+  restaurant: "restaurant/restaurant-hero",
+  services: "services/clinic-hero",
 };
 ---
 
@@ -25,20 +25,17 @@ const art: Record<TemplateId, readonly [ArtKind, ArtKind, ArtKind]> = {
     <p class="templates-index__summary">{requireCatalogEntry(common, "templates_summary")}</p>
   </section>
   <ul class="container template-cards">
-    {listTemplates().map((template) => {
-      const href = templateHref(locale, template.id, template.defaultStyle);
-      const [a, b, c] = art[template.id];
+    {listTemplates().map((template, index) => {
+      const href = templateHref(locale, template.id, "brand");
       return (
         <li class="template-card">
-          <a class="template-card__preview" href={href} data-theme-preset={template.defaultStyle} tabindex="-1" aria-hidden="true">
-            <TemplateArt kind={a} tone={0} ratio="tall" class="template-card__art template-card__art--a" />
-            <TemplateArt kind={b} tone={1} class="template-card__art template-card__art--b" />
-            <TemplateArt kind={c} tone={2} class="template-card__art template-card__art--c" />
+          <a class="template-card__preview" href={href} tabindex="-1" aria-hidden="true">
+            <Photo id={cover[template.id]} alt="" sizes="(min-width: 64rem) 46vw, 100vw" eager={index < 2} />
           </a>
           <div class="template-card__body">
             <h2 class="template-card__name"><a href={href}>{pick(template.name, lang)}</a></h2>
             <p>{pick(template.summary, lang)}</p>
-            <p class="template-card__style">{fill(requireCatalogEntry(common, "templates_default_style"), { style: getThemePreset(template.defaultStyle).name })}</p>
+            <p class="template-card__style">{fill(requireCatalogEntry(common, "templates_styles_note"), { n: themePresetIds.length })}</p>
           </div>
         </li>
       );
