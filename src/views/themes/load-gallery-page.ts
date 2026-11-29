@@ -2,7 +2,6 @@ import { loadSiteConfig } from "../../config/site";
 import { requireAvailableLocale } from "../../i18n/availability";
 import type { CatalogEntries } from "../../i18n/catalog-schema";
 import type { LocaleDefinition, LocaleRegistry } from "../../i18n/locale-registry";
-import { loadCatalog } from "../../i18n/load-catalog";
 import { getSiteRuntime } from "../../runtime/site-runtime";
 import type { ThemePresetId } from "../../themes/registry";
 
@@ -30,9 +29,9 @@ export async function loadGalleryPage(localeCode: string): Promise<GalleryPageDa
   const registry = await runtime.locales.get();
   const locale = requireAvailableLocale(registry, localeCode);
   const [common, navigation, marketing, activePreset] = await Promise.all([
-    loadCatalog(runtime.api, locale.code, "common"),
-    loadCatalog(runtime.api, locale.code, "navigation"),
-    loadCatalog(runtime.api, locale.code, "marketing"),
+    runtime.catalogs.get(locale.code, "common"),
+    runtime.catalogs.get(locale.code, "navigation"),
+    runtime.catalogs.get(locale.code, "marketing"),
     runtime.theme.get(),
   ]);
   return { siteUrl: config.public.siteUrl, locale, registry, common, navigation, marketing, activePreset };

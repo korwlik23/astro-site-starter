@@ -4,7 +4,6 @@ import { loadSiteConfig } from "../../config/site";
 import { requireAvailableLocale, LocaleNotAvailableError } from "../../i18n/availability";
 import { requireCatalogEntry, type CatalogEntries } from "../../i18n/catalog-schema";
 import type { LocaleDefinition, LocaleRegistry } from "../../i18n/locale-registry";
-import { loadCatalog } from "../../i18n/load-catalog";
 import SiteLayout from "../../layouts/SiteLayout.astro";
 import { getSiteRuntime } from "../../runtime/site-runtime";
 import type { ThemePresetId } from "../../themes/registry";
@@ -32,9 +31,9 @@ try {
   const registry = await runtime.locales.get();
   const locale = requireAvailableLocale(registry, Astro.params.locale ?? "");
   const [common, navigation, marketing, preset] = await Promise.all([
-    loadCatalog(runtime.api, locale.code, "common"),
-    loadCatalog(runtime.api, locale.code, "navigation"),
-    loadCatalog(runtime.api, locale.code, "marketing"),
+    runtime.catalogs.get(locale.code, "common"),
+    runtime.catalogs.get(locale.code, "navigation"),
+    runtime.catalogs.get(locale.code, "marketing"),
     runtime.theme.get(),
   ]);
   page = {

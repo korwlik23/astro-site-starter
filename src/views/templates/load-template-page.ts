@@ -2,7 +2,6 @@ import { loadSiteConfig } from "../../config/site";
 import { requireAvailableLocale } from "../../i18n/availability";
 import type { CatalogEntries } from "../../i18n/catalog-schema";
 import type { LocaleDefinition, LocaleRegistry } from "../../i18n/locale-registry";
-import { loadCatalog } from "../../i18n/load-catalog";
 import { getSiteRuntime } from "../../runtime/site-runtime";
 import { getTemplate, isTemplateId, resolveTemplateStyle, type TemplateDefinition, type TemplateStyle } from "../../templates/registry";
 import { ThemeGalleryNotFoundError } from "../themes/load-gallery-page";
@@ -27,7 +26,7 @@ export async function loadTemplatePage(localeCode: string, templateId: string, u
   const runtime = getSiteRuntime();
   const registry = await runtime.locales.get();
   const locale = requireAvailableLocale(registry, localeCode);
-  const common = await loadCatalog(runtime.api, locale.code, "common");
+  const common = await runtime.catalogs.get(locale.code, "common");
   const template = getTemplate(templateId);
   return {
     siteUrl: config.public.siteUrl,
