@@ -14,7 +14,7 @@ export const GET: APIRoute = async ({ params }) => {
     const runtime = getSiteRuntime();
     const registry = await runtime.locales.get();
     const locale = requireAvailableLocale(registry, params.locale ?? "");
-    const posts = await runtime.publicApi.listPosts(locale.code);
+    const posts = await runtime.posts.list(locale.code);
     if (posts.value === undefined) throw new APIRequestError("Sitemap response is empty", 502);
     const siteUrl = loadSiteConfig().public.siteUrl;
     const entries = [

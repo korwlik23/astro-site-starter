@@ -42,7 +42,7 @@ try {
 }
 
 async function loadPosts(code: string) {
-  const response = await runtime.publicApi.listPosts(code);
+  const response = await runtime.posts.list(code);
   if (response.value === undefined) throw new APIRequestError("Public posts response is empty", 502);
   return { posts: response.value.items, etag: response.etag };
 }

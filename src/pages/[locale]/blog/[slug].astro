@@ -43,7 +43,7 @@ try {
 
 async function loadPost(code: string, slug: string) {
   if (slug.trim() === "") throw new APIRequestError("Public post was not found", 404);
-  const response = await runtime.publicApi.getPost(code, slug);
+  const response = await runtime.posts.get(code, slug);
   if (response.value === undefined) throw new APIRequestError("Public post response is empty", 502);
   return { content: response.value, etag: response.etag };
 }

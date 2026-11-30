@@ -6,6 +6,7 @@ import { CatalogCache } from "../i18n/catalog-cache";
 import { loadCatalog } from "../i18n/load-catalog";
 import { LocaleRegistryCache } from "../cms/cache/locale-cache";
 import { PublicContentLoader } from "../cms/content-loader";
+import { PostCache } from "../cms/post-cache";
 import { loadSiteConfig } from "../config/site";
 import { ThemeSource } from "../themes/theme-source";
 
@@ -15,6 +16,7 @@ export interface SiteRuntime {
   locales: LocaleRegistryCache;
   catalogs: CatalogCache;
   content: PublicContentLoader;
+  posts: PostCache;
   theme: ThemeSource;
 }
 
@@ -37,6 +39,7 @@ export function getSiteRuntime(): SiteRuntime {
       staleIfErrorMs: 120_000,
       siteKey: config.public.siteUrl,
     }),
+    posts: new PostCache(publicApi, { ttlMs: 60_000 }),
     theme: new ThemeSource(
       async () => (await api.getSiteSettings()).theme,
       config.public.theme,

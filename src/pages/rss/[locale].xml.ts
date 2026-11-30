@@ -13,7 +13,7 @@ export const GET: APIRoute = async ({ params }) => {
     const runtime = getSiteRuntime();
     const registry = await runtime.locales.get();
     const locale = requireAvailableLocale(registry, params.locale ?? "");
-    const posts = await runtime.publicApi.listPosts(locale.code);
+    const posts = await runtime.posts.list(locale.code);
     if (posts.value === undefined) throw new APIRequestError("RSS response is empty", 502);
     return new Response(buildRSSXML(loadSiteConfig().public.siteUrl, locale.code, posts.value.items), { headers: { "content-type": "application/rss+xml; charset=utf-8", "cache-control": "public, max-age=300" } });
   } catch (error) {
