@@ -123,6 +123,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/public/flags": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Read the flags marked public.
+         * @description The response is the same for every visitor so it can be cached. For a partial rollout the client decides per subject: take the first four bytes of SHA-256("<key>:<subject>") as a big-endian integer, modulo 100; the flag is on when that is below rollout_percentage.
+         */
+        get: operations["getPublicFeatureFlags"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/public/menus/{locale}/{location}": {
         parameters: {
             query?: never;
@@ -332,6 +352,14 @@ export interface components {
             translation_version: number;
             /** Format: date-time */
             updated_at: string;
+        };
+        PublicFeatureFlag: {
+            enabled: boolean;
+            key: string;
+            rollout_percentage: number;
+        };
+        PublicFeatureFlagListResponse: {
+            items: components["schemas"]["PublicFeatureFlag"][];
         };
         PublicGEO: {
             locality?: string;
@@ -666,6 +694,39 @@ export interface operations {
                 };
             };
             /** @description The published content has not changed. */
+            304: {
+                headers: {
+                    ETag?: string;
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            404: components["responses"]["NotFound"];
+            429: components["responses"]["TooManyRequests"];
+            500: components["responses"]["InternalServerError"];
+        };
+    };
+    getPublicFeatureFlags: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Public flags without descriptions or versions. */
+            200: {
+                headers: {
+                    "Cache-Control"?: string;
+                    ETag?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PublicFeatureFlagListResponse"];
+                };
+            };
+            /** @description The public flags have not changed. */
             304: {
                 headers: {
                     ETag?: string;
