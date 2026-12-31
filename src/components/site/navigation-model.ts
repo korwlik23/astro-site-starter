@@ -6,10 +6,11 @@ export interface NavigationCatalog {
   architecture: string;
   faq: string;
   blog: string;
+  search: string;
 }
 
 export interface NavigationItem {
-  id: "features" | "architecture" | "faq" | "blog";
+  id: "features" | "architecture" | "faq" | "blog" | "search";
   label: string;
   href: string;
 }
@@ -17,6 +18,8 @@ export interface NavigationItem {
 export function buildPrimaryNavigation(
   locale: string,
   catalog: NavigationCatalog,
+  /** False while the API has search off. */
+  searchEnabled: boolean,
 ): readonly NavigationItem[] {
   const home = localePath(locale);
   return [
@@ -24,6 +27,7 @@ export function buildPrimaryNavigation(
     { id: "architecture", label: catalog.architecture, href: `${home}#architecture` },
     { id: "faq", label: catalog.faq, href: `${home}#faq` },
     { id: "blog", label: catalog.blog, href: localePath(locale, "blog") },
+    ...(searchEnabled ? [{ id: "search" as const, label: catalog.search, href: localePath(locale, "search") }] : []),
   ];
 }
 

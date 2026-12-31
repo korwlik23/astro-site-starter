@@ -20,7 +20,7 @@ test("header renders one desktop navigation model", async ({ page }) => {
 
   await expect(page.locator(".desktop-navigation")).toBeVisible();
   await expect(page.locator(".mobile-navigation")).toBeHidden();
-  await expect(page.locator(".desktop-navigation a")).toHaveCount(4);
+  await expect(page.locator(".desktop-navigation a")).toHaveCount(5);
 });
 
 for (const width of [320, 375, 414, 768]) {
@@ -36,7 +36,7 @@ for (const width of [320, 375, 414, 768]) {
 
     const navigation = page.locator(".mobile-navigation__primary");
     await expect(navigation).toBeVisible();
-    await expect(navigation.getByRole("link")).toHaveCount(4);
+    await expect(navigation.getByRole("link")).toHaveCount(5);
     const firstLinkBox = await navigation.getByRole("link").first().boundingBox();
     expect(firstLinkBox?.height).toBeGreaterThanOrEqual(44);
     // Every width keeps exactly one reachable language switcher: in the menu when the header is narrow.

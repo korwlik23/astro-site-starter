@@ -1,0 +1,58 @@
+---
+import SearchForm from "../components/site/SearchForm.astro";
+import { searchHitPath, searchPageSize, searchPath, type SearchPage } from "../cms/search-page";
+import { requireCatalogEntry, type CatalogEntries } from "../i18n/catalog-schema";
+import type { LocaleDefinition } from "../i18n/locale-registry";
+import { fill } from "../templates/localized";
+
+interface Props {
+  search: SearchPage;
+  locale: LocaleDefinition;
+  common: CatalogEntries;
+}
+
+const { search, locale, common } = Astro.props;
+const text = (key: string) => requireCatalogEntry(common, key);
+const items = search.state === "results" ? search.items : [];
+const hasMore = search.state === "results" && search.hasMore;
+---
+
+<div class="content-main blog-index">
+  <header class="content-title blog-index__head">
+    <h1>{text("search_title")}</h1>
+    <p class="excerpt">{text("search_summary")}</p>
+    <SearchForm locale={locale.code} common={common} text={search.text} />
+  </header>
+  {items.length > 0 ? (
+    <section aria-labelledby="search-results">
+      <h2 id="search-results" class="search-results__title">{fill(text("search_results"), { text: search.text })}</h2>
+      <ol class="post-list" start={(search.page - 1) * searchPageSize + 1}>
+        {items.map((hit) => (
+          <li class="post-list__item">
+            <span class="post-list__date">{text(`content_kind_${hit.kind}`)}</span>
+            <h3 class="post-list__title"><a href={searchHitPath(locale.code, hit)}>{hit.title}</a></h3>
+            {hit.summary ? <p class="search-results__summary">{hit.summary}</p> : null}
+          </li>
+        ))}
+      </ol>
+    </section>
+  ) : null}
+  {search.state === "results" && items.length === 0 ? (
+    <div class="empty-state" role="status">
+      <h2>{fill(text("search_empty_title"), { text: search.text })}</h2>
+      <p>{text("search_empty_body")}</p>
+    </div>
+  ) : null}
+  {search.state !== "results" && search.state !== "idle" ? (
+    <div class="empty-state" role="alert">
+      <h2>{text(`search_${search.state}_title`)}</h2>
+      <p>{text(`search_${search.state}_body`)}</p>
+    </div>
+  ) : null}
+  {search.state === "results" && (search.page > 1 || hasMore) ? (
+    <nav class="search-pages" aria-label={text("search_pages")}>
+      {search.page > 1 ? <a class="action action--secondary" rel="prev" href={searchPath(locale.code, search.text, search.page - 1)}>{text("search_previous")}</a> : null}
+      {hasMore ? <a class="action action--secondary" rel="next" href={searchPath(locale.code, search.text, search.page + 1)}>{text("search_next")}</a> : null}
+    </nav>
+  ) : null}
+</div>

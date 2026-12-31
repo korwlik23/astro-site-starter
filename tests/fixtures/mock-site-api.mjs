@@ -216,6 +216,25 @@ const docsMenu = (locale) => ({
   ],
 });
 
+/** Posts and docs whose title or text contains the words; "many" fills more than one page. */
+const searchAnswer = (locale, query) => {
+  const text = (query.get("q") ?? "").trim().toLowerCase();
+  const offset = Number(query.get("offset") ?? "0");
+  const limit = Number(query.get("limit") ?? "10");
+  if (Array.from(text).length < 2) return [400, { code: "invalid_search" }];
+  if (text === "limited") return [429, { code: "rate_limited" }];
+  if (text === "broken") return [500, { code: "search_failed" }];
+  const hit = (kind, slug, path, title, summary) => ({ content_id: `content-${slug}`, kind, slug, path, title, summary, updated_at: "2026-12-01T09:00:00Z" });
+  const all = [
+    ...(posts[locale] ?? []).map((post) => [hit("post", post.slug, `/blog/${post.slug}`, post.title, post.excerpt), post.text]),
+    ...Object.entries(docs).flatMap(([slug, byLocale]) => byLocale[locale] ? [[hit("page", slug, `/${slug}`, byLocale[locale][0], byLocale[locale][1]), byLocale[locale][2]]] : []),
+  ];
+  const found = text === "many"
+    ? Array.from({ length: 12 }, (_, index) => hit("page", `many-${index + 1}`, `/many-${index + 1}`, `Many ${index + 1}`, ""))
+    : all.filter(([item, body]) => `${item.title} ${item.summary} ${body}`.toLowerCase().includes(text)).map(([item]) => item);
+  return [200, { items: found.slice(offset, offset + limit), has_more: found.length > offset + limit }];
+};
+
 const server = createServer((request, response) => {
   const url = new URL(request.url ?? "/", "http://127.0.0.1");
   response.setHeader("content-type", "application/json; charset=utf-8");
@@ -271,6 +290,13 @@ const server = createServer((request, response) => {
       response.end(JSON.stringify(postDocument(locale, post)));
       return;
     }
+  }
+  const searchMatch = url.pathname.match(/^\/api\/v1\/public\/search\/(en|th|ar)$/);
+  if (searchMatch && process.env.MOCK_SEARCH !== "off") {
+    const [status, body] = searchAnswer(searchMatch[1], url.searchParams);
+    response.statusCode = status;
+    response.end(JSON.stringify(body));
+    return;
   }
   const docsMatch = url.pathname.match(/^\/api\/v1\/public\/content\/(en|th)\/(getting-started|deploy)$/);
   if (docsMatch) {

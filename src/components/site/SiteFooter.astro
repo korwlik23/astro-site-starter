@@ -4,7 +4,7 @@ import { enabledLocales, type LocaleDefinition, type LocaleRegistry } from "../.
 import { localePath } from "../../i18n/locale-url";
 import type { FooterVariant } from "../../themes/registry";
 import BrandMark from "./BrandMark.astro";
-import { buildPrimaryNavigation, languagePath, type NavigationCatalog } from "./navigation-model";
+import { buildPrimaryNavigation, languagePath, type NavigationCatalog, type NavigationItem } from "./navigation-model";
 
 interface Props {
   common: CatalogEntries;
@@ -12,14 +12,16 @@ interface Props {
   locale: LocaleDefinition;
   registry: LocaleRegistry;
   currentPath: string;
+  searchEnabled: boolean;
   variant?: FooterVariant;
 }
 
-const { common, navigation, locale, registry, currentPath, variant = "simple" } = Astro.props;
+const { common, navigation, locale, registry, currentPath, searchEnabled, variant = "simple" } = Astro.props;
 const brand = requireCatalogEntry(common, "brand");
 const note = requireCatalogEntry(common, "footer_note");
 const navigationCatalog = navigation as unknown as NavigationCatalog;
-const sections = buildPrimaryNavigation(locale.code, navigationCatalog).filter((item) => item.id !== "blog");
+const items = buildPrimaryNavigation(locale.code, navigationCatalog, searchEnabled);
+const isContent = (item: NavigationItem) => item.id === "blog" || item.id === "search";
 const languages = enabledLocales(registry).filter((item) => item.selectable);
 const year = new Date().getFullYear();
 ---
@@ -37,11 +39,11 @@ const year = new Date().getFullYear();
       <div class="site-footer__columns">
         <nav aria-label={requireCatalogEntry(common, "footer_explore")}>
           <p class="site-footer__heading">{requireCatalogEntry(common, "footer_explore")}</p>
-          <ul>{sections.map((item) => <li><a href={item.href}>{item.label}</a></li>)}</ul>
+          <ul>{items.filter((item) => !isContent(item)).map((item) => <li><a href={item.href}>{item.label}</a></li>)}</ul>
         </nav>
         <nav aria-label={requireCatalogEntry(common, "footer_content")}>
           <p class="site-footer__heading">{requireCatalogEntry(common, "footer_content")}</p>
-          <ul><li><a href={localePath(locale.code, "blog")}>{navigationCatalog.blog}</a></li></ul>
+          <ul>{items.filter(isContent).map((item) => <li><a href={item.href}>{item.label}</a></li>)}</ul>
         </nav>
         <nav aria-label={requireCatalogEntry(common, "footer_language")}>
           <p class="site-footer__heading">{requireCatalogEntry(common, "footer_language")}</p>

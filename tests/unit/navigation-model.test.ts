@@ -12,16 +12,21 @@ const navigation = {
   architecture: "Architecture",
   faq: "FAQ",
   blog: "Blog",
+  search: "Search",
 };
 
 describe("localized navigation model", () => {
   it("links the home sections and the blog index", () => {
-    expect(buildPrimaryNavigation("en", navigation)).toEqual([
+    expect(buildPrimaryNavigation("en", navigation, false)).toEqual([
       { id: "features", label: "Features", href: "/en/#features" },
       { id: "architecture", label: "Architecture", href: "/en/#architecture" },
       { id: "faq", label: "FAQ", href: "/en/#faq" },
       { id: "blog", label: "Blog", href: "/en/blog/" },
     ]);
+  });
+
+  it("adds search only while the API has it on", () => {
+    expect(buildPrimaryNavigation("th", navigation, true).at(-1)).toEqual({ id: "search", label: "Search", href: "/th/search/" });
   });
 
   it.each([

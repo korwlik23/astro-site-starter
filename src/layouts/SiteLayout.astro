@@ -36,7 +36,11 @@ const {
   indexable = true,
   themePreset,
 } = Astro.props;
-const presetId = themePreset ?? await getSiteRuntime().theme.get();
+const runtime = getSiteRuntime();
+const [presetId, searchEnabled] = await Promise.all([
+  themePreset ?? runtime.theme.get(),
+  runtime.search.get(locale.code),
+]);
 const { layout } = getThemePreset(presetId);
 ---
 
@@ -58,6 +62,7 @@ const { layout } = getThemePreset(presetId);
       common={common}
       navigation={navigation}
       currentPath={currentPath}
+      searchEnabled={searchEnabled}
       variant={layout.header}
     />
     <main id="main">
@@ -69,6 +74,7 @@ const { layout } = getThemePreset(presetId);
       locale={locale}
       registry={registry}
       currentPath={currentPath}
+      searchEnabled={searchEnabled}
       variant={layout.footer}
     />
   </div>

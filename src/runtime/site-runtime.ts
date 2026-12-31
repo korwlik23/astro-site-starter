@@ -7,6 +7,7 @@ import { loadCatalog } from "../i18n/load-catalog";
 import { LocaleRegistryCache } from "../cms/cache/locale-cache";
 import { PublicContentLoader } from "../cms/content-loader";
 import { PostCache } from "../cms/post-cache";
+import { SearchAvailability } from "../cms/search-availability";
 import { loadSiteConfig } from "../config/site";
 import { ThemeSource } from "../themes/theme-source";
 
@@ -17,6 +18,7 @@ export interface SiteRuntime {
   catalogs: CatalogCache;
   content: PublicContentLoader;
   posts: PostCache;
+  search: SearchAvailability;
   theme: ThemeSource;
 }
 
@@ -40,6 +42,7 @@ export function getSiteRuntime(): SiteRuntime {
       siteKey: config.public.siteUrl,
     }),
     posts: new PostCache(publicApi, { ttlMs: 60_000 }),
+    search: new SearchAvailability((locale) => publicApi.searchAvailable(locale), { ttlMs: 60_000 }),
     theme: new ThemeSource(
       async () => (await api.getSiteSettings()).theme,
       config.public.theme,

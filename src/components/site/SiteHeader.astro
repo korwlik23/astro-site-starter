@@ -17,12 +17,13 @@ interface Props {
   common: CatalogEntries;
   navigation: CatalogEntries;
   currentPath: string;
+  searchEnabled: boolean;
   variant?: HeaderVariant;
 }
 
-const { locale, registry, common, navigation, currentPath, variant = "bar" } = Astro.props;
+const { locale, registry, common, navigation, currentPath, searchEnabled, variant = "bar" } = Astro.props;
 const navigationCatalog = navigation as unknown as NavigationCatalog;
-const items = buildPrimaryNavigation(locale.code, navigationCatalog);
+const items = buildPrimaryNavigation(locale.code, navigationCatalog, searchEnabled);
 const brand = requireCatalogEntry(common, "brand");
 const languageLabel = requireCatalogEntry(common, "language");
 const menuLabel = requireCatalogEntry(common, "menu");

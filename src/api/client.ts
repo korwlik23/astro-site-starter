@@ -7,6 +7,7 @@ type LocaleListResponse = components["schemas"]["LocaleListResponse"];
 type PublicContent = components["schemas"]["PublicContent"];
 type PublicMenu = components["schemas"]["PublicMenu"];
 type PublicPostListResponse = components["schemas"]["PublicPostListResponse"];
+type PublicSearchResponse = components["schemas"]["PublicSearchResponse"];
 type PreviewExchangeResponse = components["schemas"]["PreviewExchangeResponse"];
 
 export interface PublicResponse<T> {
@@ -109,6 +110,19 @@ const publicPostListSchema = z.object({
   next: z.object({ id: z.string().min(1), updated_at: z.string() }).optional(),
 }) as unknown as z.ZodType<PublicPostListResponse>;
 
+const publicSearchSchema = z.object({
+  items: z.array(z.object({
+    content_id: z.string().min(1),
+    kind: z.enum(["page", "post"]),
+    path: z.string(),
+    slug: z.string(),
+    summary: z.string(),
+    title: z.string(),
+    updated_at: z.string(),
+  })),
+  has_more: z.boolean(),
+}) as unknown as z.ZodType<PublicSearchResponse>;
+
 const previewExchangeSchema = z.object({
   content_id: z.string().min(1),
   expires_at: z.string(),
@@ -145,6 +159,22 @@ export class PublicAPIClient {
 
   async getPost(locale: string, slug: string, options: PublicRequestOptions = {}): Promise<PublicResponse<PublicContent>> {
     return this.getJSON(`/public/posts/${encodeURIComponent(locale)}/${encodeURIComponent(slug)}`, publicContentSchema, options);
+  }
+
+  async search(locale: string, text: string, limit: number, offset: number): Promise<PublicSearchResponse> {
+    const query = new URLSearchParams({ q: text, limit: String(limit), offset: String(offset) });
+    return requireValue(await this.getJSON(`${searchEndpoint(locale)}?${query.toString()}`, publicSearchSchema));
+  }
+
+  /** Asks without a text: the API refuses that cheaply (400), or answers 404 while its search module is off. */
+  async searchAvailable(locale: string): Promise<boolean> {
+    try {
+      await this.getJSON(searchEndpoint(locale), publicSearchSchema);
+      return true;
+    } catch (error) {
+      if (error instanceof APIRequestError && error.status < 500) return error.status !== 404;
+      throw error;
+    }
   }
 
   async exchangePreview(token: string): Promise<PreviewExchangeResponse> {
@@ -187,6 +217,10 @@ export class PublicAPIClient {
     if (!parsed.success) throw new APIRequestError("Public API returned an invalid response", 502);
     return { status: response.status, value: parsed.data, ...(etag === undefined ? {} : { etag }), ...(cacheControl === undefined ? {} : { cacheControl }) };
   }
+}
+
+function searchEndpoint(locale: string): string {
+  return `/public/search/${encodeURIComponent(locale)}`;
 }
 
 function publicContentPath(locale: string, path: string): string {

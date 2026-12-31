@@ -1,0 +1,33 @@
+---
+import { searchTextLimit } from "../../cms/search-page";
+import { requireCatalogEntry, type CatalogEntries } from "../../i18n/catalog-schema";
+import { localePath } from "../../i18n/locale-url";
+
+/** Plain GET form: works without JavaScript and gives every search its own address. */
+interface Props {
+  locale: string;
+  common: CatalogEntries;
+  text: string;
+}
+
+const { locale, common, text } = Astro.props;
+---
+
+<form class="search-form" role="search" method="get" action={localePath(locale, "search")}>
+  <div class="field search-form__text">
+    <label class="field__label" for="search-text">{requireCatalogEntry(common, "search_label")}</label>
+    <input
+      id="search-text"
+      class="field__input"
+      type="search"
+      name="q"
+      value={text}
+      required
+      minlength="2"
+      maxlength={searchTextLimit}
+      autocomplete="off"
+      enterkeyhint="search"
+    />
+  </div>
+  <button class="action action--primary search-form__submit" type="submit">{requireCatalogEntry(common, "search_submit")}</button>
+</form>

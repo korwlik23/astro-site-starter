@@ -1,0 +1,7 @@
+/* Search page: the form in the page head, the result list (.post-list) and its pages. */
+.search-form { display: flex; flex-wrap: wrap; align-items: end; gap: var(--space-3); margin-block-start: var(--space-4); }
+.search-form__text { flex: 1 1 14rem; }
+.search-form__submit { cursor: pointer; font-size: var(--text-md); }
+.search-results__title { margin: var(--space-8) 0 0; font-family: var(--font-display); font-size: var(--text-lg); overflow-wrap: anywhere; }
+.search-results__summary { margin: 0; color: var(--color-text-muted); overflow-wrap: anywhere; }
+.search-pages { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-block-start: var(--space-8); }

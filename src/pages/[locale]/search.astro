@@ -1,0 +1,49 @@
+---
+import { APIRequestError, LocaleRegistryUnavailableError } from "../../api/errors";
+import { loadSearchPage, type SearchPage } from "../../cms/search-page";
+import { loadSiteConfig } from "../../config/site";
+import { requireAvailableLocale, LocaleNotAvailableError } from "../../i18n/availability";
+import { requireCatalogEntry } from "../../i18n/catalog-schema";
+import { bundledCatalog } from "../../i18n/load-catalog";
+import type { LocaleRegistry } from "../../i18n/locale-registry";
+import SiteLayout from "../../layouts/SiteLayout.astro";
+import { getSiteRuntime } from "../../runtime/site-runtime";
+import SearchView from "../../views/SearchView.astro";
+import StatusPage from "../../views/StatusPage.astro";
+
+export const prerender = false;
+
+const statusOf = { results: 200, idle: 200, invalid: 400, limited: 429, unavailable: 503 } as const;
+
+const runtime = getSiteRuntime();
+let registry: LocaleRegistry | undefined;
+let locale: ReturnType<typeof requireAvailableLocale> | undefined;
+let search: SearchPage | undefined;
+let errorStatus: 404 | 503 | undefined;
+try {
+  registry = await runtime.locales.get();
+  const current = requireAvailableLocale(registry, Astro.params.locale ?? "");
+  locale = current;
+  search = await loadSearchPage(runtime.publicApi, () => runtime.search.get(current.code), current.code, Astro.url.searchParams);
+  Astro.response.status = statusOf[search.state];
+  // Same lifetime as the API answer, so content that was taken down does not linger here.
+  Astro.response.headers.set("cache-control", Astro.response.status === 200 ? "public, max-age=60, stale-while-revalidate=30" : "no-store");
+} catch (error) {
+  if (error instanceof LocaleNotAvailableError || error instanceof APIRequestError && error.status === 404) {
+    errorStatus = 404;
+  } else if (error instanceof LocaleRegistryUnavailableError) {
+    errorStatus = 503;
+    Astro.response.headers.set("cache-control", "no-store");
+  } else {
+    throw error;
+  }
+  Astro.response.status = errorStatus;
+}
+const common = locale && bundledCatalog(locale.code, "common");
+---
+
+{search && locale && registry && common ? (
+  <SiteLayout siteUrl={loadSiteConfig().public.siteUrl} locale={locale} registry={registry} common={common} navigation={bundledCatalog(locale.code, "navigation")} currentPath="search" title={requireCatalogEntry(common, "search_title")} description={requireCatalogEntry(common, "search_summary")} indexable={false}>
+    <SearchView search={search} locale={locale} common={common} />
+  </SiteLayout>
+) : <StatusPage code={errorStatus ?? 404} />}
