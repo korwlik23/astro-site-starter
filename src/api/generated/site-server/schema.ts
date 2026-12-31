@@ -106,6 +106,46 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/public/analytics": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Tell whether page views are counted.
+         * @description Available only when MODULES_ENABLED includes analytics; otherwise 404. The site asks visitors for consent only when this answers.
+         */
+        get: operations["getPublicAnalyticsStatus"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/public/analytics/views": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Count one page view.
+         * @description Counts only with consent. Adds one to the total of the page, language and day (UTC). The query of the address, the client address and the browser name are not stored. Views by crawlers are accepted and ignored.
+         */
+        post: operations["recordPageView"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/public/content/{locale}/{path}": {
         parameters: {
             query?: never;
@@ -317,6 +357,13 @@ export interface components {
         LocaleListResponse: {
             items: components["schemas"]["Locale"][];
         };
+        PageViewRequest: {
+            /** @enum {string} */
+            consent: "granted";
+            locale: string;
+            /** @description Address within the language, for example /about. */
+            path: string;
+        };
         PreviewExchangeRequest: {
             token: string;
         };
@@ -355,6 +402,9 @@ export interface components {
             title: string;
             /** Format: uuid */
             translation_id: string;
+        };
+        PublicAnalyticsStatus: {
+            enabled: boolean;
         };
         PublicBlock: {
             data: {
@@ -727,6 +777,55 @@ export interface operations {
             };
             404: components["responses"]["NotFound"];
             429: components["responses"]["TooManyRequests"];
+        };
+    };
+    getPublicAnalyticsStatus: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Page views are counted after consent. */
+            200: {
+                headers: {
+                    "Cache-Control"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PublicAnalyticsStatus"];
+                };
+            };
+            404: components["responses"]["NotFound"];
+            429: components["responses"]["TooManyRequests"];
+        };
+    };
+    recordPageView: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PageViewRequest"];
+            };
+        };
+        responses: {
+            /** @description Accepted. */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            400: components["responses"]["BadRequest"];
+            404: components["responses"]["NotFound"];
+            429: components["responses"]["TooManyRequests"];
+            500: components["responses"]["InternalServerError"];
         };
     };
     getPublicContent: {

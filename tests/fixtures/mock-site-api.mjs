@@ -256,6 +256,15 @@ const server = createServer((request, response) => {
     response.end(JSON.stringify({ theme: process.env.MOCK_SITE_THEME ?? "aurora" }));
     return;
   }
+  if (url.pathname === "/api/v1/public/analytics") {
+    response.end(JSON.stringify({ enabled: true }));
+    return;
+  }
+  if (url.pathname === "/api/v1/public/analytics/views" && request.method === "POST") {
+    response.statusCode = 204;
+    response.end();
+    return;
+  }
   if (url.pathname === "/api/v1/localization/catalog") {
     const category = url.searchParams.get("category");
     const locale = url.searchParams.get("locale");

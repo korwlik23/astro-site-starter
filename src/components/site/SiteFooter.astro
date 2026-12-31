@@ -13,10 +13,12 @@ interface Props {
   registry: LocaleRegistry;
   currentPath: string;
   searchEnabled: boolean;
+  /** Shows the button that opens the consent banner again. */
+  statisticsChoice?: boolean;
   variant?: FooterVariant;
 }
 
-const { common, navigation, locale, registry, currentPath, searchEnabled, variant = "simple" } = Astro.props;
+const { common, navigation, locale, registry, currentPath, searchEnabled, statisticsChoice = false, variant = "simple" } = Astro.props;
 const brand = requireCatalogEntry(common, "brand");
 const note = requireCatalogEntry(common, "footer_note");
 const navigationCatalog = navigation as unknown as NavigationCatalog;
@@ -65,5 +67,6 @@ const year = new Date().getFullYear();
   </div>
   <div class="site-footer__legal container">
     <p><bdi>© {year} {brand}</bdi></p>
+    {statisticsChoice ? <button class="consent-open" type="button" data-consent-open>{requireCatalogEntry(common, "consent_open")}</button> : null}
   </div>
 </footer>

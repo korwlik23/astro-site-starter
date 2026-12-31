@@ -16,6 +16,7 @@ const unlocalizedPaths = new Set([
   "rss",
   "sitemap",
   "sitemap-index.xml",
+  "stats",
 ]);
 
 // Unknown locales and an unreachable locale registry render the shared status pages

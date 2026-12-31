@@ -7,8 +7,9 @@ import { loadCatalog } from "../i18n/load-catalog";
 import { LocaleRegistryCache } from "../cms/cache/locale-cache";
 import { PublicContentLoader } from "../cms/content-loader";
 import { PostCache } from "../cms/post-cache";
-import { SearchAvailability } from "../cms/search-availability";
+import { ModuleAvailability } from "../cms/module-availability";
 import { loadSiteConfig } from "../config/site";
+import { FlagSource } from "../flags/flag-source";
 import { ThemeSource } from "../themes/theme-source";
 
 export interface SiteRuntime {
@@ -18,7 +19,10 @@ export interface SiteRuntime {
   catalogs: CatalogCache;
   content: PublicContentLoader;
   posts: PostCache;
-  search: SearchAvailability;
+  search: ModuleAvailability;
+  analytics: ModuleAvailability;
+  /** Public feature flags: `await getSiteRuntime().flags.isOn("new-home")`. */
+  flags: FlagSource;
   theme: ThemeSource;
 }
 
@@ -42,7 +46,9 @@ export function getSiteRuntime(): SiteRuntime {
       siteKey: config.public.siteUrl,
     }),
     posts: new PostCache(publicApi, { ttlMs: 60_000 }),
-    search: new SearchAvailability((locale) => publicApi.searchAvailable(locale), { ttlMs: 60_000 }),
+    search: new ModuleAvailability((locale) => publicApi.searchAvailable(locale), { ttlMs: 60_000 }),
+    analytics: new ModuleAvailability(() => publicApi.analyticsAvailable(), { ttlMs: 60_000 }),
+    flags: new FlagSource(() => publicApi.listFlags(), { ttlMs: 60_000 }),
     theme: new ThemeSource(
       async () => (await api.getSiteSettings()).theme,
       config.public.theme,

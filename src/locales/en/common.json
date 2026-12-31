@@ -74,5 +74,10 @@
   "templates_style_brand": "Original look",
   "templates_preview_notice": "Template preview with sample content",
   "templates_sample_notice": "Sample business for the template preview",
-  "templates_demo_form": "Preview form: nothing is sent."
+  "templates_demo_form": "Preview form: nothing is sent.",
+  "consent_title": "May we count page views?",
+  "consent_body": "We count how often each page is opened, as daily totals. We store nothing about you: no name, address or cookie.",
+  "consent_allow": "Allow",
+  "consent_decline": "Decline",
+  "consent_open": "Statistics choice"
 }

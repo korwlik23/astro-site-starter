@@ -1,0 +1,29 @@
+---
+import { requireCatalogEntry, type CatalogEntries } from "../../i18n/catalog-schema";
+
+/** Asks before page views are counted. Both answers look alike on purpose: neither is the easy one. */
+interface Props {
+  common: CatalogEntries;
+}
+
+const { common } = Astro.props;
+const text = (key: string) => requireCatalogEntry(common, key);
+---
+
+<section class="consent" aria-labelledby="consent-title" data-consent hidden>
+  <div class="consent__text">
+    <h2 id="consent-title" class="consent__title">{text("consent_title")}</h2>
+    <p>{text("consent_body")}</p>
+  </div>
+  <div class="consent__choices">
+    <button class="action action--secondary" type="button" data-consent-choice="denied">{text("consent_decline")}</button>
+    <button class="action action--secondary" type="button" data-consent-choice="granted">{text("consent_allow")}</button>
+  </div>
+</section>
+
+<script>
+  import { startConsent } from "../../consent/consent-banner";
+
+  const banner = document.querySelector<HTMLElement>("[data-consent]");
+  if (banner) startConsent(banner, document.querySelector<HTMLElement>("[data-consent-open]"));
+</script>

@@ -8,6 +8,7 @@ type PublicContent = components["schemas"]["PublicContent"];
 type PublicMenu = components["schemas"]["PublicMenu"];
 type PublicPostListResponse = components["schemas"]["PublicPostListResponse"];
 type PublicSearchResponse = components["schemas"]["PublicSearchResponse"];
+type PublicFeatureFlag = components["schemas"]["PublicFeatureFlag"];
 type PreviewExchangeResponse = components["schemas"]["PreviewExchangeResponse"];
 
 export interface PublicResponse<T> {
@@ -25,6 +26,12 @@ export function parsePublicContent(value: unknown): PublicContent | undefined {
   const parsed = publicContentSchema.safeParse(value);
   return parsed.success ? parsed.data : undefined;
 }
+
+const analyticsStatusSchema = z.object({ enabled: z.boolean() });
+
+const flagListSchema = z.object({
+  items: z.array(z.object({ key: z.string().min(1), enabled: z.boolean(), rollout_percentage: z.number().int().min(0).max(100) })),
+});
 
 const localeListSchema = z.object({
   items: z.array(z.object({
@@ -173,6 +180,43 @@ export class PublicAPIClient {
       return true;
     } catch (error) {
       if (error instanceof APIRequestError && error.status < 500) return error.status !== 404;
+      throw error;
+    }
+  }
+
+  /** False when the API has the analytics module off. */
+  async analyticsAvailable(): Promise<boolean> {
+    try {
+      return requireValue(await this.getJSON("/public/analytics", analyticsStatusSchema)).enabled;
+    } catch (error) {
+      if (error instanceof APIRequestError && error.status === 404) return false;
+      throw error;
+    }
+  }
+
+  /** Call only for visitors who agreed. */
+  async recordPageView(view: { locale: string; path: string }, userAgent: string): Promise<void> {
+    let response: Response;
+    try {
+      response = await this.request(new URL("public/analytics/views", `${this.baseUrl}/`), {
+        method: "POST",
+        headers: { "content-type": "application/json", "user-agent": userAgent },
+        body: JSON.stringify({ consent: "granted", ...view }),
+        signal: AbortSignal.timeout(this.timeoutMs),
+      });
+    } catch {
+      throw new APIRequestError("Public API is temporarily unavailable", 503);
+    }
+    await response.body?.cancel();
+    if (!response.ok) throw new APIRequestError("Public API request failed", response.status);
+  }
+
+  /** Empty when the API has the feature flags module off. */
+  async listFlags(): Promise<readonly PublicFeatureFlag[]> {
+    try {
+      return requireValue(await this.getJSON("/public/flags", flagListSchema)).items;
+    } catch (error) {
+      if (error instanceof APIRequestError && error.status === 404) return [];
       throw error;
     }
   }

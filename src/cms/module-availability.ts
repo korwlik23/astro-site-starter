@@ -1,22 +1,22 @@
-export interface SearchAvailabilityOptions {
+export interface ModuleAvailabilityOptions {
   ttlMs: number;
   now?: () => number;
 }
 
 /**
- * Whether the API has its optional search module on, cached for a short TTL. It only decides if links
- * to search are shown, so a failed check never fails a page: the last answer stays, else search is hidden.
+ * Whether the API has one of its optional modules on, cached for a short TTL. It only decides what a page
+ * offers, so a failed check never fails a page: the last answer stays, else the module counts as off.
  */
-export class SearchAvailability {
+export class ModuleAvailability {
   private cached?: { available: boolean; expiresAt: number };
   private refresh: Promise<boolean> | undefined;
   private readonly now: () => number;
 
   constructor(
     private readonly probe: (locale: string) => Promise<boolean>,
-    private readonly options: SearchAvailabilityOptions,
+    private readonly options: ModuleAvailabilityOptions,
   ) {
-    if (!Number.isFinite(options.ttlMs) || options.ttlMs <= 0) throw new Error("Search availability TTL must be positive");
+    if (!Number.isFinite(options.ttlMs) || options.ttlMs <= 0) throw new Error("Module availability TTL must be positive");
     this.now = options.now ?? Date.now;
   }
 

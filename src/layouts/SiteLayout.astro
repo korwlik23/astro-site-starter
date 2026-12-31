@@ -2,6 +2,7 @@
 import type { CatalogEntries } from "../i18n/catalog-schema";
 import type { LocaleDefinition, LocaleRegistry } from "../i18n/locale-registry";
 import type { buildPageMetadata } from "../seo/page-metadata";
+import ConsentBanner from "../components/site/ConsentBanner.astro";
 import SiteFooter from "../components/site/SiteFooter.astro";
 import SiteHeader from "../components/site/SiteHeader.astro";
 import { getSiteRuntime } from "../runtime/site-runtime";
@@ -37,9 +38,11 @@ const {
   themePreset,
 } = Astro.props;
 const runtime = getSiteRuntime();
-const [presetId, searchEnabled] = await Promise.all([
+// Previews and search results are not indexed and not counted, so they do not ask for consent either.
+const [presetId, searchEnabled, countsViews] = await Promise.all([
   themePreset ?? runtime.theme.get(),
   runtime.search.get(locale.code),
+  indexable ? runtime.analytics.get(locale.code) : false,
 ]);
 const { layout } = getThemePreset(presetId);
 ---
@@ -75,7 +78,9 @@ const { layout } = getThemePreset(presetId);
       registry={registry}
       currentPath={currentPath}
       searchEnabled={searchEnabled}
+      statisticsChoice={countsViews}
       variant={layout.footer}
     />
   </div>
+  {countsViews ? <ConsentBanner common={common} /> : null}
 </BaseLayout>
