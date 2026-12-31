@@ -143,6 +143,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/public/search/{locale}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Find published content by its text.
+         * @description Available only when MODULES_ENABLED includes search. Content matches when it contains every term, in any position, so Thai needs no spaces between words. At least one term needs two characters.
+         */
+        get: operations["searchPublicContent"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/public/site-settings": {
         parameters: {
             query?: never;
@@ -317,6 +337,22 @@ export interface components {
             items: components["schemas"]["PublicPostItem"][];
             next?: components["schemas"]["PublicPostCursor"];
         };
+        PublicSearchHit: {
+            content_id: string;
+            /** @enum {string} */
+            kind: "page" | "post";
+            path: string;
+            slug: string;
+            /** @description The excerpt or the start of the text. Plain text. */
+            summary: string;
+            title: string;
+            /** Format: date-time */
+            updated_at: string;
+        };
+        PublicSearchResponse: {
+            has_more: boolean;
+            items: components["schemas"]["PublicSearchHit"][];
+        };
         PublicSEO: {
             /** Format: uri-reference */
             canonical_url?: string;
@@ -378,7 +414,11 @@ export interface components {
             };
         };
     };
-    parameters: never;
+    parameters: {
+        SearchLimit: number;
+        SearchOffset: number;
+        SearchText: string;
+    };
     requestBodies: never;
     headers: never;
     pathItems: never;
@@ -635,6 +675,37 @@ export interface operations {
                     "application/json": components["schemas"]["PreviewExchangeResponse"];
                 };
             };
+            404: components["responses"]["NotFound"];
+            429: components["responses"]["TooManyRequests"];
+            500: components["responses"]["InternalServerError"];
+        };
+    };
+    searchPublicContent: {
+        parameters: {
+            query: {
+                limit?: components["parameters"]["SearchLimit"];
+                offset?: components["parameters"]["SearchOffset"];
+                q: components["parameters"]["SearchText"];
+            };
+            header?: never;
+            path: {
+                locale: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Published content, best match first. */
+            200: {
+                headers: {
+                    "Cache-Control"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PublicSearchResponse"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
             404: components["responses"]["NotFound"];
             429: components["responses"]["TooManyRequests"];
             500: components["responses"]["InternalServerError"];
