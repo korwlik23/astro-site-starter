@@ -11,6 +11,7 @@ const unlocalizedPaths = new Set([
   "404",
   "503",
   "healthz",
+  "media",
   "robots.txt",
   "rss",
   "sitemap",

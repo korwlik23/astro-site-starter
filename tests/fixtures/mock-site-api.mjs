@@ -177,6 +177,16 @@ const contentDocument = (locale, fields) => ({
   ...fields,
 });
 
+/** One block of every type, written the way the back office saves them. */
+const allBlocks = [
+  { type: "text", data: { text: "Every block type on one page.\nA second line." } },
+  { type: "callout", data: { heading: "Before you start", body: "Make a backup of the database first." } },
+  { type: "steps", data: { title: "Set it up", steps: ["Install the tools", { title: "Start the stack", body: "One command starts all three applications." }] } },
+  { type: "comparison", data: { title: "Plans", columns: ["Free", "Pro"], rows: [{ label: "Users", values: ["1", "Unlimited"] }, { label: "Support", values: ["", "Every day"] }] } },
+  { type: "answer", data: { question: "Is it free?", answer: "Yes, the starter is free to use." } },
+  { type: "image", data: { asset_id: "asset-chart", alt: "A chart of visits", width: 640, height: 320, caption: "Visits this month" } },
+];
+
 const posts = {
   en: [
     { slug: "release-notes-0-1", title: "What shipped in the first release", excerpt: "Identity, publishing and four business templates.", updated_at: "2026-11-20T09:00:00Z", text: "The first release brings sign-in with roles, a publishing workflow with review and scheduling, and four business templates for the public site." },
@@ -296,6 +306,17 @@ const server = createServer((request, response) => {
     const [status, body] = searchAnswer(searchMatch[1], url.searchParams);
     response.statusCode = status;
     response.end(JSON.stringify(body));
+    return;
+  }
+  if (url.pathname === "/api/v1/public/content/en/blocks") {
+    response.end(JSON.stringify(contentDocument("en", { kind: "page", slug: "blocks", path: "blocks", title: "All blocks", excerpt: "", blocks: allBlocks })));
+    return;
+  }
+  if (url.pathname === "/api/v1/public/media/translation-blocks-en/asset-chart") {
+    response.setHeader("content-type", "image/svg+xml");
+    response.setHeader("cache-control", "public, max-age=300");
+    response.setHeader("etag", '"chart"');
+    response.end('<svg xmlns="http://www.w3.org/2000/svg" width="640" height="320"><rect width="640" height="320" fill="#0c6b58"/><path d="M40 280 200 180 360 220 600 60" fill="none" stroke="#fff" stroke-width="8"/></svg>');
     return;
   }
   const docsMatch = url.pathname.match(/^\/api\/v1\/public\/content\/(en|th)\/(getting-started|deploy)$/);

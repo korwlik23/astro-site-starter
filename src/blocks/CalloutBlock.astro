@@ -1,16 +1,14 @@
 ---
+import { calloutContent } from "./block-content";
 import type { PublicBlock } from "./types";
-import { boundedText, stringField } from "./types";
 
 interface Props { block: PublicBlock }
-const { block } = Astro.props;
-const title = stringField(block.data, "title");
-const body = stringField(block.data, "body");
+const callout = calloutContent(Astro.props.block.data);
 ---
 
-{body ? (
+{callout ? (
   <aside class="callout-block">
-    {title ? <h2>{boundedText(title, 500)}</h2> : null}
-    <p>{boundedText(body)}</p>
+    {callout.title ? <h2>{callout.title}</h2> : null}
+    <p>{callout.body}</p>
   </aside>
 ) : null}

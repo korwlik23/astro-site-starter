@@ -19,7 +19,7 @@ const updated = formatContentDate(content.updated_at, locale.code);
       {updated ? <p class="content-meta">{requireCatalogEntry(common, "updated_on")} <time datetime={content.updated_at}>{updated}</time></p> : null}
     </header>
     <div class="content-blocks">
-      {content.blocks.map((block) => <BlockRenderer block={block} />)}
+      {content.blocks.map((block) => <BlockRenderer block={block} translationId={content.translation_id} />)}
     </div>
     {(content.geo.locality || content.geo.region) ? <p class="geo-signals">{[content.geo.locality, content.geo.region].filter(Boolean).join(" · ")}</p> : null}
   </article>

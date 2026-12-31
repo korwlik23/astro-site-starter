@@ -22,7 +22,7 @@ const published = formatContentDate(content.published_at, locale.code);
       {published ? <p class="content-meta">{requireCatalogEntry(common, "published_on")} <time datetime={content.published_at}>{published}</time></p> : null}
     </header>
     <div class="content-blocks">
-      {content.blocks.map((block) => <BlockRenderer block={block} />)}
+      {content.blocks.map((block) => <BlockRenderer block={block} translationId={content.translation_id} />)}
     </div>
     <footer class="content-article__footer">
       <a class="action action--secondary" href={blogHref}>← {requireCatalogEntry(common, "blog_title")}</a>

@@ -4,4 +4,31 @@
   font-size: var(--text-lg);
   line-height: var(--line-normal);
   overflow-wrap: anywhere;
+  white-space: pre-line;
 }
+.callout-block,
+.answer-block,
+.steps-block,
+.comparison-block { display: grid; gap: var(--space-3); min-width: 0; overflow-wrap: anywhere; }
+.callout-block h2,
+.answer-block h2,
+.steps-block h2,
+.comparison-block h2 { margin: 0; font-family: var(--font-display); font-size: var(--text-2xl); line-height: var(--line-heading); }
+.callout-block p,
+.answer-block p { margin: 0; line-height: var(--line-normal); white-space: pre-line; }
+.callout-block { padding: var(--space-6); background: var(--color-action-soft); border-inline-start: var(--space-1) solid var(--color-action); border-radius: var(--radius-md); }
+.answer-block { padding: var(--space-6); background: var(--color-surface); border: var(--border-width) solid var(--color-border); border-radius: var(--radius-md); }
+.steps-block ol { display: grid; gap: var(--space-4); margin: 0; padding: 0; counter-reset: step; list-style: none; }
+.steps-block li { position: relative; display: grid; gap: var(--space-1); min-height: 2.25rem; align-content: center; padding-inline-start: var(--space-12); counter-increment: step; line-height: var(--line-normal); }
+.steps-block li::before { position: absolute; inset-block-start: 0; inset-inline-start: 0; display: grid; width: 2.25rem; height: 2.25rem; place-items: center; color: var(--color-action-text); background: var(--color-action-soft); border-radius: var(--radius-pill); content: counter(step); font-weight: 700; }
+.comparison-block__scroll { overflow-x: auto; border: var(--border-width) solid var(--color-border); border-radius: var(--radius-md); }
+.comparison-block table { width: 100%; border-collapse: collapse; font-size: var(--text-sm); }
+.comparison-block th,
+.comparison-block td { min-width: 7rem; padding: var(--space-3) var(--space-4); text-align: start; vertical-align: top; }
+.comparison-block thead { background: var(--color-surface-strong); }
+.comparison-block tbody tr { border-block-start: var(--border-width) solid var(--color-border); }
+.comparison-block tbody tr:first-child { border-block-start: 0; }
+.image-block { display: grid; gap: var(--space-2); margin: 0; }
+.image-block img { display: block; max-width: 100%; height: auto; border-radius: var(--radius-md); }
+.image-block__pending { display: grid; min-height: 12rem; padding: var(--space-6); place-items: center; color: var(--color-text-muted); background: var(--color-surface); border: var(--border-width) dashed var(--color-border-strong); border-radius: var(--radius-md); text-align: center; }
+.image-block figcaption { color: var(--color-text-muted); font-size: var(--text-sm); }

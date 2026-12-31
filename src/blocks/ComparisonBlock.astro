@@ -1,22 +1,19 @@
 ---
+import { comparisonContent } from "./block-content";
 import type { PublicBlock } from "./types";
-import { boundedText, stringArrayField, stringField } from "./types";
 
 interface Props { block: PublicBlock }
-const { block } = Astro.props;
-const title = stringField(block.data, "title");
-const rows = Array.isArray(block.data.rows) ? block.data.rows.filter((row): row is Record<string, unknown> => typeof row === "object" && row !== null && !Array.isArray(row)) : [];
+const comparison = comparisonContent(Astro.props.block.data);
 ---
 
-{rows.length > 0 ? (
+{comparison ? (
   <section class="comparison-block">
-    {title ? <h2>{boundedText(title, 500)}</h2> : null}
-    <div class="comparison-grid">
-      {rows.map((row) => {
-        const label = stringField(row, "label");
-        const values = stringArrayField(row, "values");
-        return label && values.length > 0 ? <article><h3>{boundedText(label, 500)}</h3><ul>{values.map((value) => <li>{boundedText(value)}</li>)}</ul></article> : null;
-      })}
+    {comparison.title ? <h2>{comparison.title}</h2> : null}
+    <div class="comparison-block__scroll" role="region" aria-label={comparison.title ?? comparison.rows[0]?.label} tabindex="0">
+      <table>
+        {comparison.headings.length > 0 ? <thead><tr>{comparison.headings.map((heading) => heading ? <th scope="col">{heading}</th> : <td />)}</tr></thead> : null}
+        <tbody>{comparison.rows.map((row) => <tr><th scope="row">{row.label}</th>{row.values.map((value) => <td>{value || "–"}</td>)}</tr>)}</tbody>
+      </table>
     </div>
   </section>
 ) : null}

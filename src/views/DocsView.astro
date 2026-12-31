@@ -27,7 +27,7 @@ const first = links.find((link) => !link.external);
         {updated ? <p class="content-meta">{requireCatalogEntry(common, "updated_on")} <time datetime={content.updated_at}>{updated}</time></p> : null}
       </header>
       <div class="content-blocks">
-        {content.blocks.map((block) => <BlockRenderer block={block} />)}
+        {content.blocks.map((block) => <BlockRenderer block={block} translationId={content.translation_id} />)}
       </div>
     </article>
   </div>

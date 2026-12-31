@@ -7,14 +7,6 @@ const legacyVisualDebt: Record<string, number> = {
   "src/styles/global.css": 0,
 };
 const legacyHiddenNavigationDebt = 0;
-const legacyUnstyledBlocks = new Set([
-  "answer-block",
-  "callout-block",
-  "comparison-block",
-  "comparison-grid",
-  "image-block",
-  "steps-block",
-]);
 
 async function sourceFiles(directory: string): Promise<string[]> {
   const entries = await readdir(directory, { withFileTypes: true });
@@ -115,7 +107,7 @@ describe("public UI system boundary", () => {
     expect(growth).toEqual([]);
   });
 
-  it("tracks every unstyled CMS block explicitly", async () => {
+  it("styles every CMS block", async () => {
     const blockFiles = (await sourceFiles(resolve("src/blocks"))).filter((file) => file.endsWith(".astro"));
     const cssFiles = (await sourceFiles(resolve("src/styles"))).filter((file) => file.endsWith(".css"));
     const css = (await Promise.all(cssFiles.map((file) => readFile(file, "utf8")))).join("\n");
@@ -124,7 +116,7 @@ describe("public UI system boundary", () => {
       const source = await readFile(file, "utf8");
       for (const match of source.matchAll(/class="([\w-]+)"/g)) {
         const className = match[1] ?? "";
-        if (!css.includes(`.${className}`) && !legacyUnstyledBlocks.has(className)) missing.push(className);
+        if (!css.includes(`.${className}`)) missing.push(className);
       }
     }
     expect(missing).toEqual([]);

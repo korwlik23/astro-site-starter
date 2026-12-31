@@ -177,6 +177,28 @@ export class PublicAPIClient {
     }
   }
 
+  /** The caller streams the body. Only the wait for an answer is limited, because a slow reader may take longer. */
+  async getImage(translationID: string, assetID: string, etag?: string): Promise<Response> {
+    const abort = new AbortController();
+    const timer = setTimeout(() => abort.abort(), this.timeoutMs);
+    let response: Response;
+    try {
+      const path = `public/media/${encodeURIComponent(translationID)}/${encodeURIComponent(assetID)}`;
+      response = await this.request(new URL(path, `${this.baseUrl}/`), {
+        headers: { accept: "image/*", ...(etag === undefined ? {} : { "if-none-match": etag }) },
+        credentials: "omit",
+        signal: abort.signal,
+      });
+    } catch {
+      throw new APIRequestError("Public API is temporarily unavailable", 503);
+    } finally {
+      clearTimeout(timer);
+    }
+    if (response.ok || response.status === 304) return response;
+    await response.body?.cancel();
+    throw new APIRequestError("Public API request failed", response.status);
+  }
+
   async exchangePreview(token: string): Promise<PreviewExchangeResponse> {
     if (token.trim() === "") throw new APIRequestError("Preview code is not available", 404);
     const response = await this.requestJSON<PreviewExchangeResponse>("/public/previews/exchange", {

@@ -1,18 +1,16 @@
 ---
+import { imageContent } from "./block-content";
 import type { PublicBlock } from "./types";
-import { boundedText, stringField } from "./types";
 
-interface Props { block: PublicBlock }
-const { block } = Astro.props;
-const src = stringField(block.data, "src");
-const alt = stringField(block.data, "alt");
-const width = typeof block.data.width === "number" && Number.isInteger(block.data.width) && block.data.width > 0 ? block.data.width : undefined;
-const height = typeof block.data.height === "number" && Number.isInteger(block.data.height) && block.data.height > 0 ? block.data.height : undefined;
+interface Props { block: PublicBlock; translationId?: string | undefined }
+const image = imageContent(Astro.props.block.data, Astro.props.translationId);
 ---
 
-{src && alt && width && height ? (
+{image ? (
   <figure class="image-block">
-    <img src={src} alt={boundedText(alt, 500)} width={width} height={height} loading="lazy" decoding="async" />
-    {stringField(block.data, "caption") ? <figcaption>{boundedText(stringField(block.data, "caption")!, 1_000)}</figcaption> : null}
+    {image.src
+      ? <img src={image.src} alt={image.alt} width={image.width} height={image.height} loading="lazy" decoding="async" />
+      : <div class="image-block__pending" role="img" aria-label={image.alt}>{image.alt}</div>}
+    {image.caption ? <figcaption>{image.caption}</figcaption> : null}
   </figure>
 ) : null}

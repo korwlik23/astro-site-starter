@@ -1,16 +1,14 @@
 ---
+import { stepsContent } from "./block-content";
 import type { PublicBlock } from "./types";
-import { boundedText, stringArrayField, stringField } from "./types";
 
 interface Props { block: PublicBlock }
-const { block } = Astro.props;
-const items = stringArrayField(block.data, "items");
-const title = stringField(block.data, "title");
+const steps = stepsContent(Astro.props.block.data);
 ---
 
-{items.length > 0 ? (
+{steps ? (
   <section class="steps-block">
-    {title ? <h2>{boundedText(title, 500)}</h2> : null}
-    <ol>{items.map((item) => <li>{boundedText(item)}</li>)}</ol>
+    {steps.title ? <h2>{steps.title}</h2> : null}
+    <ol>{steps.items.map((item) => <li>{item.title ? <strong>{item.title}</strong> : null}<span>{item.text}</span></li>)}</ol>
   </section>
 ) : null}

@@ -28,12 +28,6 @@ export function boundedText(value: string, max = 8_000): string {
   return value.length > max ? `${value.slice(0, max)}…` : value;
 }
 
-export function stringArrayField(data: Readonly<Record<string, unknown>>, key: string): string[] {
-  const value = data[key];
-  if (!Array.isArray(value)) return [];
-  return value.filter((item): item is string => typeof item === "string" && item.trim() !== "").map((item) => boundedText(item));
-}
-
-function isRecord(value: unknown): value is Record<string, unknown> {
+export function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
 }

@@ -7,12 +7,13 @@ import StepsBlock from "./StepsBlock.astro";
 import TextBlock from "./TextBlock.astro";
 import type { PublicBlock } from "./types";
 
-interface Props { block: PublicBlock }
-const { block } = Astro.props;
+/** Without a translation ID, uploaded images show their description: they are public only on published content. */
+interface Props { block: PublicBlock; translationId?: string }
+const { block, translationId } = Astro.props;
 ---
 
 {block.type === "text" ? <TextBlock block={block} /> : null}
-{block.type === "image" ? <ImageBlock block={block} /> : null}
+{block.type === "image" ? <ImageBlock block={block} translationId={translationId} /> : null}
 {block.type === "callout" ? <CalloutBlock block={block} /> : null}
 {block.type === "answer" ? <AnswerBlock block={block} /> : null}
 {block.type === "steps" ? <StepsBlock block={block} /> : null}
