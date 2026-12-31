@@ -51,6 +51,12 @@ export async function auditVisualPage(
         requestAnimationFrame(() => requestAnimationFrame(() => resolve())),
       ),
   );
+  // The ring fades in, so its color is only right once the transition is over.
+  await page.waitForFunction(() =>
+    (document.activeElement?.getAnimations() ?? []).every(
+      (animation) => animation.playState === "finished",
+    ),
+  );
   const visualState = await page.evaluate((selector) => {
     const rootStyle = getComputedStyle(document.documentElement);
     const bodyStyle = getComputedStyle(document.body);
